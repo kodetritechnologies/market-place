@@ -2,19 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "buildCommand": "npm run build --workspace=Backend && npm run build --workspace=Frontend",
-  "outputDirectory": "Frontend/.next",
-  "rewrites": [
-    {
-      "source": "/api/v1/:path*",
-      "destination": "/api/index"
-    },
-    {
-      "source": "/health",
-      "destination": "/api/index"
-    },
-    {
-      "source": "/uploads/public/:path*",
-      "destination": "/api/index"
-    }
-  ]
+  "outputDirectory": "Frontend/.next"
 }

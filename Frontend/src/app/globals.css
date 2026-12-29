@@ -2,9 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-canvas: 250 248 244;
+  --color-surface: 255 255 255;
+  --color-ink: 24 24 27;
+  --color-muted: 87 83 78;
+  --color-border: 229 223 211;
+}
+
+.admin-theme {
+  color-scheme: dark;
+  --color-canvas: 8 5 20;
+  --color-surface: 17 12 36;
+  --color-ink: 248 250 252;
+  --color-muted: 148 163 184;
+  --color-border: 37 27 71;
+}
+
 body {
-  background-color: #FAF8F4;
-  color: #18181B;
+  background-color: rgb(var(--color-canvas));
+  color: rgb(var(--color-ink));
 }
 
 .no-scrollbar {
@@ -13,4 +30,19 @@ body {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+.admin-theme ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.admin-theme ::-webkit-scrollbar-track {
+  background: #080514;
+}
+.admin-theme ::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.35);
+  border-radius: 9999px;
+}
+.admin-theme ::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.55);
 }

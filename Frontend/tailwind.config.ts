@@ -9,16 +9,21 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        canvas: '#FAF8F4',
-        surface: '#FFFFFF',
+        canvas: 'rgb(var(--color-canvas) / <alpha-value>)',
+        surface: 'rgb(var(--color-surface) / <alpha-value>)',
+        sidebar: '#090416',
         sand: '#F2EDE4',
-        ink: '#18181B',
-        muted: '#57534E',
-        border: '#E5DFD3',
+        ink: 'rgb(var(--color-ink) / <alpha-value>)',
+        muted: 'rgb(var(--color-muted) / <alpha-value>)',
+        border: 'rgb(var(--color-border) / <alpha-value>)',
         brand: {
           DEFAULT: '#2B215A',
           light: '#3E327D',
           dark: '#1D1540',
+        },
+        accent: {
+          DEFAULT: '#8B5CF6',
+          light: '#A78BFA',
         },
         marigold: {
           DEFAULT: '#C27816',
