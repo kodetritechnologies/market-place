@@ -9,15 +9,13 @@
   },
   "workspaces": [
     "Backend",
-    "Frontend",
-    "Admin"
+    "Frontend"
   ],
   "scripts": {
-    "dev": "concurrently -n API,WEB,ADMIN -c cyan,magenta,yellow \"npm run dev --workspace=Backend\" \"npm run dev --workspace=Frontend\" \"npm run dev --workspace=Admin\"",
+    "dev": "npm run build --workspace=Backend && npm run dev --workspace=Frontend",
     "dev:api": "npm run dev --workspace=Backend",
     "dev:web": "npm run dev --workspace=Frontend",
-    "dev:admin": "npm run dev --workspace=Admin",
-    "build": "npm run build --workspace=Backend && npm run build --workspace=Frontend && npm run build --workspace=Admin",
+    "build": "npm run build --workspace=Backend && npm run build --workspace=Frontend",
     "seed": "npm run seed --workspace=Backend",
     "test:api": "npm run test --workspace=Backend"
   },
