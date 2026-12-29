@@ -20,31 +20,19 @@ type FastifyLike = {
 let appPromise: Promise<FastifyLike> | null = null;
 let indexesEnsured = false;
 
-async function dynamicImportFromBackend<T = any>(relativeDistPath: string): Promise<T> {
-  const candidates = [
-    path.resolve(process.cwd(), '../Backend/dist', relativeDistPath),
-    path.resolve(process.cwd(), 'Backend/dist', relativeDistPath),
-  ];
-
-  let lastErr: unknown;
-  for (const candidate of candidates) {
-    try {
-      const fileUrl = pathToFileURL(candidate).href;
-      return (await import(/* webpackIgnore: true */ fileUrl)) as T;
-    } catch (err) {
-      lastErr = err;
-    }
-  }
-  throw lastErr;
+async function dynamicImportFromServer<T = any>(relativeDistPath: string): Promise<T> {
+  const target = path.resolve(process.cwd(), 'server-dist', relativeDistPath);
+  const fileUrl = pathToFileURL(target).href;
+  return (await import(/* webpackIgnore: true */ fileUrl)) as T;
 }
 
 async function getFastifyApp(): Promise<FastifyLike> {
   if (!appPromise) {
     appPromise = (async () => {
       const [{ connectToDatabase }, { ensureIndexes }, { buildApp }] = await Promise.all([
-        dynamicImportFromBackend<{ connectToDatabase: () => Promise<unknown> }>('config/database.js'),
-        dynamicImportFromBackend<{ ensureIndexes: () => Promise<unknown> }>('models/indexes.js'),
-        dynamicImportFromBackend<{ buildApp: (opts?: { logger?: boolean }) => Promise<FastifyLike> }>('app.js'),
+        dynamicImportFromServer<{ connectToDatabase: () => Promise<unknown> }>('config/database.js'),
+        dynamicImportFromServer<{ ensureIndexes: () => Promise<unknown> }>('models/indexes.js'),
+        dynamicImportFromServer<{ buildApp: (opts?: { logger?: boolean }) => Promise<FastifyLike> }>('app.js'),
       ]);
 
       await connectToDatabase();

@@ -5,9 +5,9 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   outputFileTracingIncludes: {
-    '/api/v1/**': ['../Backend/dist/**/*'],
-    '/health': ['../Backend/dist/**/*'],
-    '/uploads/public/**': ['../Backend/dist/**/*'],
+    '/api/v1/**': ['./server-dist/**/*'],
+    '/health': ['./server-dist/**/*'],
+    '/uploads/public/**': ['./server-dist/**/*'],
   },
   serverExternalPackages: [
     'mongodb',

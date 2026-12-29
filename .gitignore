@@ -1,6 +1,7 @@
 node_modules/
 .next/
 dist/
+server-dist/
 build/
 *.tsbuildinfo
 .env
@@ -10,11 +11,11 @@ build/
 **/.env.local
 **/.env.production
 **/.env.*.local
-!Backend/.env.example
+!.env.example
 !.env.production.example
-Backend/uploads/*
-!Backend/uploads/public/
-Backend/uploads/public/*
-!Backend/uploads/public/studio-*.jpg
+uploads/*
+!uploads/public/
+uploads/public/*
+!uploads/public/studio-*.jpg
 *.log
 .DS_Store
