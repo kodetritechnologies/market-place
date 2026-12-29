@@ -17,7 +17,7 @@ const EnvSchema = z.object({
   MONGODB_URI: z.string().optional(),
   DB_HOST: z.string().min(1).default('localhost'),
   DB_PORT: z.coerce.number().int().positive().default(27017),
-  DB_NAME: z.string().min(1).default('Sarthak'),
+  DB_NAME: z.string().min(1).default('market_place'),
   DB_USERNAME: z.string().optional().default(''),
   DB_PASSWORD: z.string().optional().default(''),
   DB_PASS: z.string().optional().default(''),

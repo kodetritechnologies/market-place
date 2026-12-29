@@ -17,7 +17,7 @@ async function main() {
 
     const app = await buildApp({ logger: true });
     await app.listen({ port: env.PORT, host: '0.0.0.0' });
-    logger.info('Sarthak Fastify Backend running', { port: env.PORT, prefix: env.API_PREFIX });
+    logger.info('Market Place Fastify Backend running', { port: env.PORT, prefix: env.API_PREFIX });
 
     const shutdown = async () => {
       await app.close();

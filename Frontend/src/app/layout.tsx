@@ -10,7 +10,7 @@ const sansFont = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-sans'
 const serifFont = Playfair_Display({ subsets: ['latin'], variable: '--font-serif' });
 
 export const metadata: Metadata = {
-  title: 'Sarthak Events | Verified Event Vendors & Planning Ecosystem',
+  title: 'Market Place | Verified Event Vendors & Planning Ecosystem',
   description:
     'Discover verified photographers, caterers, decorators, and venues across Indore and India with itemized quotations, atomic slot reservations, and milestone payments.',
   icons: {

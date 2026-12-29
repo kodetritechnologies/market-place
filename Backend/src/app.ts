@@ -49,7 +49,7 @@ export async function buildApp(options: { logger?: boolean } = {}) {
 
   app.get('/health', async () => ({
     status: 'ok',
-    service: 'sarthak-backend',
+    service: 'market-place-backend',
     timestamp: new Date().toISOString(),
   }));
 

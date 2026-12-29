@@ -7,8 +7,8 @@ import './globals.css';
 const interFont = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
-  title: 'Sarthak Admin Console | Governance, KYC & Financial Operations',
-  description: 'Standalone administrative governance panel for Sarthak Event Ecosystem Platform.',
+  title: 'Market Place Admin Console | Governance, KYC & Financial Operations',
+  description: 'Standalone administrative governance panel for Market Place Platform.',
   icons: {
     icon: '/admin/images/sarthak-mark.jpg',
     apple: '/admin/images/sarthak-mark.jpg',
