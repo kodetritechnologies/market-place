@@ -15,7 +15,10 @@ import { registerApiRoutes } from './routes/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const PUBLIC_UPLOAD_DIR = path.resolve(__dirname, '../uploads/public');
+const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const PUBLIC_UPLOAD_DIR = isServerless
+  ? '/tmp/sarthak-uploads/public'
+  : path.resolve(__dirname, '../uploads/public');
 
 export async function buildApp(options: { logger?: boolean } = {}) {
   const app = Fastify({

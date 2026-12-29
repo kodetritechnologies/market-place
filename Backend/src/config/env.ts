@@ -20,6 +20,7 @@ const EnvSchema = z.object({
   DB_NAME: z.string().min(1).default('Sarthak'),
   DB_USERNAME: z.string().optional().default(''),
   DB_PASSWORD: z.string().optional().default(''),
+  DB_PASS: z.string().optional().default(''),
   DB_AUTH_SOURCE: z.string().default('admin'),
 
   JWT_ACCESS_SECRET: z.string().min(16).default('sarthak-dev-access-secret-min-32-characters'),

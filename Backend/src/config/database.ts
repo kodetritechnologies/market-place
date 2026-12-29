@@ -4,9 +4,12 @@ import { env } from './env.js';
 
 let client: MongoClient | null = null;
 let database: Db | null = null;
+let connectPromise: Promise<Db> | null = null;
+
+const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
 
 async function resolveAtlasReplicaHosts(host: string, defaultPort: number): Promise<{ hosts: string; replicaSet?: string }> {
-  // Shard hostnames look like ac-9vyh3ei-shard-00-02.ctfg3lo.mongodb.net -> clusterDomain is ctfg3lo.mongodb.net
+  // Shard hostnames look like ac-dwrpxci-shard-00-00.o4cvr9a.mongodb.net -> clusterDomain is o4cvr9a.mongodb.net
   const parts = host.split('.');
   if (parts.length >= 4 && parts[parts.length - 2] === 'mongodb' && parts[parts.length - 1] === 'net') {
     const clusterDomain = parts.slice(-3).join('.');
@@ -31,7 +34,14 @@ async function resolveAtlasReplicaHosts(host: string, defaultPort: number): Prom
 export async function buildMongoUri(): Promise<string> {
   if (env.MONGODB_URI) return env.MONGODB_URI;
 
-  const { DB_HOST: host, DB_PORT: port, DB_NAME: dbName, DB_USERNAME: username, DB_PASSWORD: password, DB_AUTH_SOURCE: authSource } = env;
+  const {
+    DB_HOST: host,
+    DB_PORT: port,
+    DB_NAME: dbName,
+    DB_USERNAME: username,
+    DB_AUTH_SOURCE: authSource,
+  } = env;
+  const password = env.DB_PASSWORD || env.DB_PASS;
   const isAtlasOrRemoteTls = host.endsWith('.mongodb.net') || host.includes('mongodb.net');
   const credentials = username && password ? `${encodeURIComponent(username)}:${encodeURIComponent(password)}@` : '';
 
@@ -54,34 +64,42 @@ export async function buildMongoUri(): Promise<string> {
 
 export async function connectToDatabase(): Promise<Db> {
   if (database && client) return database;
+  if (connectPromise) return connectPromise;
 
-  const uri = await buildMongoUri();
-  client = new MongoClient(uri, {
-    maxPoolSize: 20,
-    minPoolSize: 2,
-    serverSelectionTimeoutMS: 12000,
-    connectTimeoutMS: 12000,
-  });
+  connectPromise = (async () => {
+    const uri = await buildMongoUri();
+    const nextClient = new MongoClient(uri, {
+      maxPoolSize: isServerless ? 10 : 20,
+      minPoolSize: isServerless ? 0 : 2,
+      serverSelectionTimeoutMS: 12000,
+      connectTimeoutMS: 12000,
+    });
 
-  try {
-    await client.connect();
-    database = client.db(env.DB_NAME);
-    await database.command({ ping: 1 });
-    return database;
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    if (msg.includes('tlsv1 alert internal error') || msg.includes('SSL alert number 80')) {
-      console.error(
-        `\n[MongoDB Atlas Network/Cluster Block]\n` +
-          `Atlas rejected the TLS handshake (SSL alert 80) before authentication.\n` +
-          `Fix in MongoDB Atlas Console:\n` +
-          `  1. Security -> Network Access -> Add your current public IP (or 0.0.0.0/0 for dev).\n` +
-          `  2. Database -> Ensure cluster "ctfg3lo.mongodb.net" is NOT Paused (click Resume if paused).\n` +
-          `Or set MONGODB_URI=mongodb://127.0.0.1:27017/Sarthak in Backend/.env for a local MongoDB instance.\n`
-      );
+    try {
+      await nextClient.connect();
+      const nextDb = nextClient.db(env.DB_NAME);
+      await nextDb.command({ ping: 1 });
+      client = nextClient;
+      database = nextDb;
+      return nextDb;
+    } catch (err) {
+      connectPromise = null;
+      await nextClient.close().catch(() => {});
+      const msg = err instanceof Error ? err.message : String(err);
+      if (msg.includes('tlsv1 alert internal error') || msg.includes('SSL alert number 80')) {
+        console.error(
+          `\n[MongoDB Atlas Network/Cluster Block]\n` +
+            `Atlas rejected the TLS handshake (SSL alert 80) before authentication.\n` +
+            `Fix in MongoDB Atlas Console:\n` +
+            `  1. Security -> Network Access -> Add your current public IP (or 0.0.0.0/0 for serverless/dev).\n` +
+            `  2. Database -> Ensure your Atlas cluster is NOT Paused (click Resume if paused).\n`
+        );
+      }
+      throw err;
     }
-    throw err;
-  }
+  })();
+
+  return connectPromise;
 }
 
 export function getDb(): Db {

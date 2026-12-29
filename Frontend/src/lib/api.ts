@@ -1,6 +1,10 @@
 import { sessionStore } from '@/store/session.store';
 
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+export const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL ||
+  (typeof window !== 'undefined' && window.location.hostname !== 'localhost'
+    ? '/api/v1'
+    : 'http://localhost:4000/api/v1');
 
 export class ApiError extends Error {
   status: number;

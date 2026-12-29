@@ -14,7 +14,10 @@ import { AuthContext } from '../../middlewares/auth.middleware.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const UPLOAD_ROOT = path.resolve(__dirname, '../../../uploads');
+const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const UPLOAD_ROOT = isServerless
+  ? '/tmp/sarthak-uploads'
+  : path.resolve(__dirname, '../../../uploads');
 
 const ALLOWED_MIME = new Map<string, string>([
   ['image/jpeg', '.jpg'],
