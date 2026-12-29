@@ -1,0 +1,27 @@
+{
+  "name": "sarthak-event-ecosystem",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Event Ecosystem Platform - Multi-vendor Marketplace, Vendor Business SaaS & Admin Governance",
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "Backend",
+    "Frontend",
+    "Admin"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB,ADMIN -c cyan,magenta,yellow \"npm run dev --workspace=Backend\" \"npm run dev --workspace=Frontend\" \"npm run dev --workspace=Admin\"",
+    "dev:api": "npm run dev --workspace=Backend",
+    "dev:web": "npm run dev --workspace=Frontend",
+    "dev:admin": "npm run dev --workspace=Admin",
+    "build": "npm run build --workspace=Backend && npm run build --workspace=Frontend && npm run build --workspace=Admin",
+    "seed": "npm run seed --workspace=Backend",
+    "test:api": "npm run test --workspace=Backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

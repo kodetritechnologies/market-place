@@ -1,0 +1,12 @@
+import type { FastifyReply } from 'fastify';
+
+export function sendSuccess<T>(reply: FastifyReply, data: T, statusCode = 200) {
+  return reply.status(statusCode).send({
+    success: true,
+    data,
+  });
+}
+
+export function sendCreated<T>(reply: FastifyReply, data: T) {
+  return sendSuccess(reply, data, 201);
+}
