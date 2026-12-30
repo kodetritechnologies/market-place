@@ -19,3 +19,4 @@ uploads/public/*
 !uploads/public/studio-*.jpg
 *.log
 .DS_Store
+.agents/
