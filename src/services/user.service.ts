@@ -1,4 +1,4 @@
-import { apiRequest } from './api';
+import { apiRequest } from '@/lib/api';
 
 export const userService = {
   getFavorites: () => apiRequest<{ items: any[] }>('/favorites'),

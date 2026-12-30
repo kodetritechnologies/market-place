@@ -1,4 +1,4 @@
-import type { FastifyInstance } from 'fastify';
+import type { ApiRouter } from '../../types/http.js';
 import { FrontendPaymentController } from '../../controllers/frontend/payment.controller.js';
 import { requireAuth } from '../../middlewares/auth.middleware.js';
 import { pipeline, requireBookingAccess } from '../../middlewares/policy.middleware.js';
@@ -9,7 +9,7 @@ import {
   verifyPaymentSchema,
 } from '../../validators/frontend/booking.validator.js';
 
-export async function frontendPaymentRoutes(app: FastifyInstance) {
+export async function frontendPaymentRoutes(app: ApiRouter) {
   app.post(
     '/payments/initiate',
     { preHandler: pipeline(requireAuth, validateBody(initiatePaymentSchema)) },

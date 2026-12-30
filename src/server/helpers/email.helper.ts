@@ -5,5 +5,5 @@ export function maskEmail(email: string): string {
 }
 
 export function formatEmailSubject(title: string): string {
-  return `[Sarthak Events] ${title}`;
+  return `[Aayojan] ${title}`;
 }

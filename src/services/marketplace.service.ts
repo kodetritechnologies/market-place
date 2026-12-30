@@ -1,4 +1,4 @@
-import { apiRequest } from './api';
+import { apiRequest } from '@/lib/api';
 
 export const marketplaceService = {
   getCategories: () => apiRequest<{ categories: any[]; flat: any[] }>('/categories'),

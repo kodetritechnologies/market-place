@@ -1,8 +1,10 @@
-import { forwardToFastify } from '@/lib/server/backendBridge';
-
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-export async function GET(req: Request) {
-  return forwardToFastify(req);
+export async function GET() {
+  return Response.json({
+    status: 'ok',
+    service: 'market-place-nextjs',
+    timestamp: new Date().toISOString(),
+  });
 }

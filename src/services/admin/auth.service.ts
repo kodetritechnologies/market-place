@@ -1,4 +1,4 @@
-import { adminApiRequest } from './api';
+import { adminApiRequest } from '@/lib/admin/api';
 import { adminSessionStore } from '@/store/adminSession.store';
 
 export interface AdminUserPayload {

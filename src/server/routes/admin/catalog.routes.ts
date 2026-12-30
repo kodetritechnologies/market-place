@@ -1,4 +1,4 @@
-import type { FastifyInstance } from 'fastify';
+import type { ApiRouter } from '../../types/http.js';
 import { PERMISSIONS } from '../../constants/roles.js';
 import { AdminCatalogController } from '../../controllers/admin/catalog.controller.js';
 import { requireAdmin } from '../../middlewares/admin.middleware.js';
@@ -13,7 +13,7 @@ import {
   adminUpdateLocationSchema,
 } from '../../validators/admin/admin.validator.js';
 
-export async function adminCatalogRoutes(app: FastifyInstance) {
+export async function adminCatalogRoutes(app: ApiRouter) {
   app.get(
     '/categories',
     { preHandler: pipeline(requireAuth, requireAdmin(PERMISSIONS.ADMIN_MANAGE_CATEGORIES), validateQuery(adminPaginationQuerySchema)) },

@@ -1,4 +1,4 @@
-import type { FastifyRequest, preHandlerHookHandler } from 'fastify';
+import type { ApiRequest, PreHandler } from '../types/http.js';
 import { ObjectId } from 'mongodb';
 import { AppError } from '../constants/messages.js';
 import { PERMISSIONS, PLATFORM_ROLES } from '../constants/roles.js';
@@ -74,8 +74,8 @@ export async function assertEventAccess(auth: AuthContext, eventId: ObjectId) {
 export function requireVendorContext(
   requiredPermission?: string,
   source: 'param_id' | 'active_org' = 'param_id'
-): preHandlerHookHandler {
-  return async (request: FastifyRequest): Promise<void> => {
+): PreHandler {
+  return async (request: ApiRequest): Promise<void> => {
     if (!request.auth) await requireAuth(request);
     if (source === 'param_id') {
       const params = request.params as { id?: string; vendorId?: string };
@@ -96,8 +96,8 @@ export function requireVendorContext(
   };
 }
 
-export function requireEventContext(paramKey = 'id'): preHandlerHookHandler {
-  return async (request: FastifyRequest): Promise<void> => {
+export function requireEventContext(paramKey = 'id'): PreHandler {
+  return async (request: ApiRequest): Promise<void> => {
     if (!request.auth) await requireAuth(request);
     const params = request.params as Record<string, string>;
     const eventId = parseObjectId(params[paramKey], 'eventId');
@@ -108,8 +108,8 @@ export function requireEventContext(paramKey = 'id'): preHandlerHookHandler {
 export function requireServiceOwner(
   entity: 'service' | 'package' | 'portfolio',
   requiredPermission: string
-): preHandlerHookHandler {
-  return async (request: FastifyRequest): Promise<void> => {
+): PreHandler {
+  return async (request: ApiRequest): Promise<void> => {
     if (!request.auth) await requireAuth(request);
     const params = request.params as Record<string, string>;
     let vendorId: ObjectId | null = null;
@@ -134,8 +134,8 @@ export function requireServiceOwner(
   };
 }
 
-export function requireOrgManagerAccess(): preHandlerHookHandler {
-  return async (request: FastifyRequest): Promise<void> => {
+export function requireOrgManagerAccess(): PreHandler {
+  return async (request: ApiRequest): Promise<void> => {
     if (!request.auth) await requireAuth(request);
     const params = request.params as { id: string };
     const orgId = parseObjectId(params.id, 'organizationId');
@@ -162,8 +162,8 @@ export function requireOrgManagerAccess(): preHandlerHookHandler {
 export function requireBookingAccess(
   mode: 'participant' | 'vendor_manage' | 'vendor_read',
   paramKey = 'id'
-): preHandlerHookHandler {
-  return async (request: FastifyRequest): Promise<void> => {
+): PreHandler {
+  return async (request: ApiRequest): Promise<void> => {
     if (!request.auth) await requireAuth(request);
     const params = request.params as Record<string, string>;
     const bookingId = parseObjectId(params[paramKey], 'bookingId');
@@ -204,8 +204,8 @@ export function requireBookingAccess(
   };
 }
 
-export function requireConversationParticipant(): preHandlerHookHandler {
-  return async (request: FastifyRequest): Promise<void> => {
+export function requireConversationParticipant(): PreHandler {
+  return async (request: ApiRequest): Promise<void> => {
     if (!request.auth) await requireAuth(request);
     const params = request.params as { id: string };
     const convId = parseObjectId(params.id, 'conversationId');
@@ -218,6 +218,6 @@ export function requireConversationParticipant(): preHandlerHookHandler {
   };
 }
 
-export function pipeline(...middlewares: preHandlerHookHandler[]): preHandlerHookHandler[] {
+export function pipeline(...middlewares: PreHandler[]): PreHandler[] {
   return middlewares;
 }

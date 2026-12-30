@@ -1,10 +1,10 @@
-import type { FastifyReply, FastifyRequest } from 'fastify';
+import type { ApiReply, ApiRequest } from '../../types/http.js';
 import { AppError } from '../../constants/messages.js';
 import { sendCreated } from '../../helpers/response.helper.js';
 import { resolvePrivateMediaStream, saveUploadedMedia } from '../../services/common/upload.service.js';
 
 export const UploadController = {
-  uploadMedia: async (request: FastifyRequest, reply: FastifyReply) => {
+  uploadMedia: async (request: ApiRequest, reply: ApiReply) => {
     if (!request.uploadedFile) {
       throw AppError.badRequest('Multipart file payload is required');
     }
@@ -17,7 +17,7 @@ export const UploadController = {
     return sendCreated(reply, result);
   },
 
-  streamPrivateMedia: async (request: FastifyRequest, reply: FastifyReply) => {
+  streamPrivateMedia: async (request: ApiRequest, reply: ApiReply) => {
     const params = request.params as { assetId: string };
     const q = request.query as { expires?: string; sig?: string };
     const file = await resolvePrivateMediaStream({

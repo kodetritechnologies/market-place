@@ -1,7 +1,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { ObjectId } from 'mongodb';
 import { env } from '../../config/env.js';
 import { AppError } from '../../constants/messages.js';
@@ -12,12 +11,10 @@ import { col } from '../../models/collections.js';
 import { MediaAssetDoc } from '../../models/types.js';
 import { AuthContext } from '../../middlewares/auth.middleware.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
 const UPLOAD_ROOT = isServerless
-  ? '/tmp/sarthak-uploads'
-  : path.resolve(__dirname, '../../../uploads');
+  ? '/tmp/AAYOJAN-uploads'
+  : path.resolve(process.cwd(), 'uploads');
 
 const ALLOWED_MIME = new Map<string, string>([
   ['image/jpeg', '.jpg'],

@@ -1,5 +1,5 @@
-const TOKEN_KEY = 'sarthak_web_access_token';
-const REFRESH_KEY = 'sarthak_web_refresh_token';
+const TOKEN_KEY = 'AAYOJAN_web_access_token';
+const REFRESH_KEY = 'AAYOJAN_web_refresh_token';
 
 export const sessionStore = {
   getAccessToken(): string | null {

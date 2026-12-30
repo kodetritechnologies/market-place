@@ -1,4 +1,4 @@
-import { adminApiRequest } from './api';
+import { adminApiRequest } from '@/lib/admin/api';
 
 export const adminUserService = {
   listUsers: (params?: { q?: string; status?: string; page?: number }) => {

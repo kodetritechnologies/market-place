@@ -125,7 +125,7 @@ export async function inviteOrganizationMember(
 
   if (!user) {
     const userId = new ObjectId();
-    const passHash = await hashPassword(input.password ?? 'Sarthak@2026');
+    const passHash = await hashPassword(input.password ?? 'Aayojan@2026');
     const mobile = input.mobile?.trim() || `+91${Math.floor(7000000000 + Math.random() * 2999999999)}`;
     await col('users').insertOne({
       _id: userId,

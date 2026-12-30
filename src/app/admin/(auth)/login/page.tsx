@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -33,8 +33,8 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-md bg-surface rounded-2xl overflow-hidden shadow-2xl border border-purple-500/20">
         <div className="bg-[#090416] px-8 py-6 border-b border-purple-500/25 flex items-center justify-between gap-3">
           <img
-            src="/admin/images/sarthak-logo.png"
-            alt="Sarthak â€” Plan, Organize, Celebrate"
+            src="/admin/images/aayojan-logo.svg"
+            alt="AAYOJAN â€” Plan, Organize, Celebrate"
             className="h-11 w-auto block"
           />
           <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-orange-500/15 text-orange-300 border border-orange-400/30 shrink-0">
@@ -44,7 +44,7 @@ export default function AdminLoginPage() {
 
         <div className="p-8 space-y-6">
           <div>
-            <h1 className="font-bold text-xl text-ink">Sarthak Admin Panel</h1>
+            <h1 className="font-bold text-xl text-ink">AAYOJAN Admin Panel</h1>
             <p className="text-xs text-muted mt-0.5">Super Admin &amp; Platform Ops Governance</p>
           </div>
 

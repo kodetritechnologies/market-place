@@ -1,4 +1,4 @@
-import type { FastifyInstance } from 'fastify';
+import type { ApiRouter } from '../../types/http.js';
 import { PERMISSIONS } from '../../constants/roles.js';
 import { FrontendVendorBusinessController } from '../../controllers/frontend/vendorBusiness.controller.js';
 import { requireAuth } from '../../middlewares/auth.middleware.js';
@@ -13,7 +13,7 @@ import {
   updateBookingTaskStatusSchema,
 } from '../../validators/frontend/engagement.validator.js';
 
-export async function frontendVendorBusinessRoutes(app: FastifyInstance) {
+export async function frontendVendorBusinessRoutes(app: ApiRouter) {
   app.get(
     '/vendor-business/dashboard',
     { preHandler: pipeline(requireAuth, requireVendorContext(PERMISSIONS.BOOKING_READ, 'active_org')) },

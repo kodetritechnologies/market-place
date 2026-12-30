@@ -1,4 +1,4 @@
-import type { FastifyInstance } from 'fastify';
+import type { ApiRouter } from '../../types/http.js';
 import { FrontendEventController } from '../../controllers/frontend/event.controller.js';
 import { requireAuth } from '../../middlewares/auth.middleware.js';
 import { pipeline, requireEventContext } from '../../middlewares/policy.middleware.js';
@@ -12,7 +12,7 @@ import {
   updateEventTaskSchema,
 } from '../../validators/frontend/booking.validator.js';
 
-export async function frontendEventRoutes(app: FastifyInstance) {
+export async function frontendEventRoutes(app: ApiRouter) {
   app.get('/', { preHandler: pipeline(requireAuth) }, FrontendEventController.list);
   app.post('/', { preHandler: pipeline(requireAuth, validateBody(createEventSchema)) }, FrontendEventController.create);
   app.get('/:id', { preHandler: pipeline(requireAuth, requireEventContext('id')) }, FrontendEventController.getDetail);

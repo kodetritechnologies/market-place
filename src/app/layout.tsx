@@ -1,19 +1,24 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, Playfair_Display } from 'next/font/google';
+import { DM_Sans, Fraunces } from 'next/font/google';
 import { SiteChrome } from '@/components/layout/SiteChrome';
 import './globals.css';
 
-const sansFont = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-sans' });
-const serifFont = Playfair_Display({ subsets: ['latin'], variable: '--font-serif' });
+const sansFont = DM_Sans({ subsets: ['latin'], variable: '--font-sans', weight: ['400', '500', '600', '700'] });
+const serifFont = Fraunces({
+  subsets: ['latin'],
+  variable: '--font-serif',
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+});
 
 export const metadata: Metadata = {
-  title: 'Market Place | Verified Event Vendors & Planning Ecosystem',
+  title: 'AAYOJAN — Curated Event Vendors & Planning Marketplace',
   description:
     'Discover verified photographers, caterers, decorators, and venues across Indore and India with itemized quotations, atomic slot reservations, and milestone payments.',
   icons: {
-    icon: '/images/sarthak-mark.jpg',
-    apple: '/images/sarthak-mark.jpg',
+    icon: '/images/aayojan-mark.svg',
+    apple: '/images/aayojan-mark.svg',
   },
 };
 

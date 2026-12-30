@@ -36,6 +36,6 @@ export const ADMIN_NAV_GROUPS = [
 ] as const;
 
 export const ADMIN_DEMO_CREDENTIALS = {
-  email: 'admin@sarthakevents.in',
-  password: 'Sarthak@2026',
+  email: 'admin@aayojan.kodetri.com',
+  password: 'Aayojan@2026',
 };

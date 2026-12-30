@@ -128,7 +128,7 @@ export async function registerUser(params: {
         vendor_type: orgType === 'individual_vendor' ? 'individual' : 'company',
         display_name: orgName,
         slug: uniqueSlug(orgName),
-        description: `${orgName} on Sarthak Event Ecosystem Platform.`,
+        description: `${orgName} on AAYOJAN Event Ecosystem Platform.`,
         experience_years: 1,
         verification_status: 'draft',
         average_rating: 0,
@@ -149,7 +149,7 @@ export async function registerUser(params: {
 
   await sendTransactionalEmail({
     to: emailLower,
-    subject: 'Welcome to Sarthak Event Platform',
+    subject: 'Welcome to AAYOJAN Event Platform',
     previewText: `Hi ${userDoc.full_name}, your account has been created.`,
   });
 
@@ -208,7 +208,7 @@ export async function requestOtpCode(params: {
   if (params.channel === 'email') {
     await sendTransactionalEmail({
       to: targetClean,
-      subject: 'Your Sarthak Verification OTP',
+      subject: 'Your AAYOJAN Verification OTP',
       previewText: `Your 6-digit verification code is valid for 10 minutes.`,
     });
   }

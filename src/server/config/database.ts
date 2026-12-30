@@ -32,16 +32,14 @@ async function resolveAtlasReplicaHosts(host: string, defaultPort: number): Prom
 }
 
 export async function buildMongoUri(): Promise<string> {
-  if (env.MONGODB_URI) return env.MONGODB_URI;
-
   const {
     DB_HOST: host,
     DB_PORT: port,
     DB_NAME: dbName,
     DB_USERNAME: username,
+    DB_PASSWORD: password,
     DB_AUTH_SOURCE: authSource,
   } = env;
-  const password = env.DB_PASSWORD || env.DB_PASS;
   const isAtlasOrRemoteTls = host.endsWith('.mongodb.net') || host.includes('mongodb.net');
   const credentials = username && password ? `${encodeURIComponent(username)}:${encodeURIComponent(password)}@` : '';
 

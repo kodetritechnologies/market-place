@@ -1,4 +1,4 @@
-import type { FastifyReply, FastifyRequest } from 'fastify';
+import type { ApiReply, ApiRequest } from '../../types/http.js';
 import { sendCreated, sendSuccess } from '../../helpers/response.helper.js';
 import { getBody, getQuery } from '../../middlewares/validation.middleware.js';
 import {
@@ -10,21 +10,21 @@ import {
 } from '../../services/frontend/booking.service.js';
 
 export const FrontendBookingController = {
-  list: async (request: FastifyRequest, reply: FastifyReply) => {
+  list: async (request: ApiRequest, reply: ApiReply) => {
     const q = getQuery<any>(request);
     return sendSuccess(reply, await listUserBookings(request.auth!, q));
   },
 
-  create: async (request: FastifyRequest, reply: FastifyReply) => {
+  create: async (request: ApiRequest, reply: ApiReply) => {
     const body = getBody<any>(request);
     return sendCreated(reply, await createDirectBooking(request.auth!, body));
   },
 
-  getDetail: async (request: FastifyRequest, reply: FastifyReply) => {
+  getDetail: async (request: ApiRequest, reply: ApiReply) => {
     return sendSuccess(reply, await getBookingDetail(request.bookingContext!));
   },
 
-  accept: async (request: FastifyRequest, reply: FastifyReply) => {
+  accept: async (request: ApiRequest, reply: ApiReply) => {
     const body = getBody<{ reason?: string }>(request);
     return sendSuccess(
       reply,
@@ -32,7 +32,7 @@ export const FrontendBookingController = {
     );
   },
 
-  reject: async (request: FastifyRequest, reply: FastifyReply) => {
+  reject: async (request: ApiRequest, reply: ApiReply) => {
     const body = getBody<{ reason?: string }>(request);
     return sendSuccess(
       reply,
@@ -40,7 +40,7 @@ export const FrontendBookingController = {
     );
   },
 
-  cancel: async (request: FastifyRequest, reply: FastifyReply) => {
+  cancel: async (request: ApiRequest, reply: ApiReply) => {
     const body = getBody<{ reason?: string }>(request);
     return sendSuccess(
       reply,
@@ -48,7 +48,7 @@ export const FrontendBookingController = {
     );
   },
 
-  markInProgress: async (request: FastifyRequest, reply: FastifyReply) => {
+  markInProgress: async (request: ApiRequest, reply: ApiReply) => {
     const body = getBody<{ reason?: string }>(request);
     return sendSuccess(
       reply,
@@ -56,7 +56,7 @@ export const FrontendBookingController = {
     );
   },
 
-  complete: async (request: FastifyRequest, reply: FastifyReply) => {
+  complete: async (request: ApiRequest, reply: ApiReply) => {
     const body = getBody<{ reason?: string }>(request);
     return sendSuccess(
       reply,
@@ -64,7 +64,7 @@ export const FrontendBookingController = {
     );
   },
 
-  toggleChecklist: async (request: FastifyRequest, reply: FastifyReply) => {
+  toggleChecklist: async (request: ApiRequest, reply: ApiReply) => {
     const body = getBody<{ checklist_item_id?: string; checklist_done?: boolean }>(request);
     return sendSuccess(
       reply,

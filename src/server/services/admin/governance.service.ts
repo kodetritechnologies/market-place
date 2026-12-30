@@ -263,8 +263,22 @@ export async function listAdminRoles() {
   return col('roles').find().sort({ scope: 1, name: 1 }).toArray();
 }
 
+const SECRET_SETTING_KEYS = new Set(['razorpay_key_secret', 'razorpay_webhook_secret']);
+
 export async function listAdminSettings() {
-  return col('platform_settings').find().sort({ key: 1 }).toArray();
+  const docs = await col('platform_settings').find().sort({ key: 1 }).toArray();
+  return docs.map((d) => {
+    if (SECRET_SETTING_KEYS.has(d.key)) {
+      const hasValue = Boolean(String(d.value ?? '').trim());
+      return {
+        ...d,
+        value: hasValue ? '••••••••' : '',
+        is_secret: true,
+        is_configured: hasValue,
+      };
+    }
+    return d;
+  });
 }
 
 export async function updateAdminSetting(
@@ -272,6 +286,7 @@ export async function updateAdminSetting(
   input: { key: string; value: unknown; description?: string }
 ) {
   const now = new Date();
+  const isSecret = SECRET_SETTING_KEYS.has(input.key);
   await col('platform_settings').updateOne(
     { key: input.key },
     {
@@ -291,7 +306,12 @@ export async function updateAdminSetting(
     action: 'setting.updated',
     entityType: 'platform_setting',
     entityId: input.key,
-    newValues: { value: input.value },
+    newValues: { value: isSecret ? '[REDACTED]' : input.value },
   });
-  return col('platform_settings').findOne({ key: input.key });
+  const saved = await col('platform_settings').findOne({ key: input.key });
+  if (saved && isSecret) {
+    const hasValue = Boolean(String(saved.value ?? '').trim());
+    return { ...saved, value: hasValue ? '••••••••' : '', is_secret: true, is_configured: hasValue };
+  }
+  return saved;
 }

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 88" fill="none" role="img" aria-label="Aayojan — Plan, Gather, Celebrate">
+  <!-- Minimal Architectural Monogram -->
+  <g transform="translate(4, 10)">
+    <rect width="68" height="68" rx="16" fill="#FAF8F4"/>
+    <path
+      d="M34 12 L50.5 52 H43.3 L39.4 42.2 H28.6 L24.7 52 H17.5 L34 12 Z M34 25 L30.5 35.8 H37.5 L34 25 Z"
+      fill="#111114"
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+    />
+    <path d="M34 45.2 L36.9 48.1 L34 51 L31.1 48.1 Z" fill="#C84B31"/>
+  </g>
+  <!-- Crisp Editorial Serif Wordmark -->
+  <text x="88" y="48" fill="#FAF8F4" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="600" letter-spacing="-0.6">
+    Aayojan<tspan fill="#C84B31">.</tspan>
+  </text>
+  <text x="90" y="66" fill="#9E9CA3" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" letter-spacing="3.2">
+    CURATED EVENTS
+  </text>
+</svg>

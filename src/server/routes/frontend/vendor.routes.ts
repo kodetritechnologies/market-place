@@ -1,4 +1,4 @@
-import type { FastifyInstance } from 'fastify';
+import type { ApiRouter } from '../../types/http.js';
 import { PERMISSIONS } from '../../constants/roles.js';
 import { FrontendVendorController } from '../../controllers/frontend/vendor.controller.js';
 import { optionalAuth, requireAuth } from '../../middlewares/auth.middleware.js';
@@ -17,7 +17,7 @@ import {
   updateVendorProfileSchema,
 } from '../../validators/frontend/vendor.validator.js';
 
-export async function frontendVendorRoutes(app: FastifyInstance) {
+export async function frontendVendorRoutes(app: ApiRouter) {
   app.get('/vendors/me', { preHandler: pipeline(requireAuth) }, FrontendVendorController.getMine);
   app.get('/vendors/:slugOrId', { preHandler: pipeline(optionalAuth) }, FrontendVendorController.getDetail);
   app.post(

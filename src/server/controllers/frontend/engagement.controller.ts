@@ -1,4 +1,4 @@
-import type { FastifyReply, FastifyRequest } from 'fastify';
+import type { ApiReply, ApiRequest } from '../../types/http.js';
 import { sendCreated, sendSuccess } from '../../helpers/response.helper.js';
 import { getBody } from '../../middlewares/validation.middleware.js';
 import {
@@ -15,52 +15,52 @@ import {
 } from '../../services/frontend/engagement.service.js';
 
 export const FrontendEngagementController = {
-  listConversations: async (request: FastifyRequest, reply: FastifyReply) => {
+  listConversations: async (request: ApiRequest, reply: ApiReply) => {
     return sendSuccess(reply, await listUserConversations(request.auth!));
   },
 
-  createConversation: async (request: FastifyRequest, reply: FastifyReply) => {
+  createConversation: async (request: ApiRequest, reply: ApiReply) => {
     const body = getBody<any>(request);
     return sendCreated(reply, await createOrFindConversation(request.auth!, body));
   },
 
-  listMessages: async (request: FastifyRequest, reply: FastifyReply) => {
+  listMessages: async (request: ApiRequest, reply: ApiReply) => {
     return sendSuccess(reply, await listConversationMessages(request.conversationContext!));
   },
 
-  sendMessage: async (request: FastifyRequest, reply: FastifyReply) => {
+  sendMessage: async (request: ApiRequest, reply: ApiReply) => {
     const body = getBody<any>(request);
     return sendCreated(reply, await sendConversationMessage(request.auth!, request.conversationContext!, body));
   },
 
-  createReview: async (request: FastifyRequest, reply: FastifyReply) => {
+  createReview: async (request: ApiRequest, reply: ApiReply) => {
     const body = getBody<any>(request);
     return sendCreated(reply, await createVerifiedReview(request.auth!, body));
   },
 
-  respondReview: async (request: FastifyRequest, reply: FastifyReply) => {
+  respondReview: async (request: ApiRequest, reply: ApiReply) => {
     const params = request.params as { id: string };
     const body = getBody<{ vendor_response: string }>(request);
     return sendSuccess(reply, await respondToReview(request.auth!, params.id, body.vendor_response));
   },
 
-  reportReview: async (request: FastifyRequest, reply: FastifyReply) => {
+  reportReview: async (request: ApiRequest, reply: ApiReply) => {
     const params = request.params as { id: string };
     const body = getBody<{ reported_reason: string }>(request);
     return sendSuccess(reply, await reportReview(params.id, body.reported_reason));
   },
 
-  createDispute: async (request: FastifyRequest, reply: FastifyReply) => {
+  createDispute: async (request: ApiRequest, reply: ApiReply) => {
     const body = getBody<any>(request);
     return sendCreated(reply, await createBookingDispute(request.auth!, body));
   },
 
-  createSupportTicket: async (request: FastifyRequest, reply: FastifyReply) => {
+  createSupportTicket: async (request: ApiRequest, reply: ApiReply) => {
     const body = getBody<any>(request);
     return sendCreated(reply, await createSupportTicket(request.auth, body));
   },
 
-  listSupportTickets: async (request: FastifyRequest, reply: FastifyReply) => {
+  listSupportTickets: async (request: ApiRequest, reply: ApiReply) => {
     return sendSuccess(reply, await listUserSupportTickets(request.auth!));
   },
 };

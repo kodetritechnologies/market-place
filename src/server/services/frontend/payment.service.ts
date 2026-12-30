@@ -1,6 +1,5 @@
 import { ObjectId } from 'mongodb';
 import { withTransaction } from '../../config/database.js';
-import { env } from '../../config/env.js';
 import { AppError } from '../../constants/messages.js';
 import { parseObjectId } from '../../helpers/objectId.helper.js';
 import { generateCode } from '../../helpers/slug.helper.js';
@@ -9,6 +8,7 @@ import { col } from '../../models/collections.js';
 import {
   computeGatewaySignature,
   createGatewayOrder,
+  getPaymentGatewayConfig,
   verifyGatewaySignature,
   verifyWebhookSignature,
 } from '../common/payment.service.js';
@@ -59,7 +59,7 @@ export async function initiatePaymentOrder(
   if (amountPaise <= 0) throw AppError.badRequest('Payment amount must be positive in paise');
 
   const receipt = generateCode('RCPT');
-  const gwOrder = createGatewayOrder({ amountPaise, receipt });
+  const gwOrder = await createGatewayOrder({ amountPaise, receipt });
   const now = new Date();
 
   const paymentDoc = {
@@ -99,7 +99,7 @@ async function settleVerifiedPaymentTransaction(params: {
     return { payment, already_verified: true };
   }
 
-  const valid = verifyGatewaySignature({
+  const valid = await verifyGatewaySignature({
     orderId: params.orderId,
     paymentId: params.paymentId,
     signature: params.signature,
@@ -205,7 +205,7 @@ async function settleVerifiedPaymentTransaction(params: {
             booking_id: booking._id,
             payment_id: payment._id,
             invoice_number: generateCode('INV'),
-            issuer: { name: vendor?.display_name ?? 'Sarthak Vendor' },
+            issuer: { name: vendor?.display_name ?? 'AAYOJAN Vendor' },
             recipient: { name: customer?.full_name ?? 'Customer', email: customer?.email },
             line_items: [
               {
@@ -259,25 +259,26 @@ export async function verifyClientPayment(input: {
 }
 
 export async function completeSandboxTestPayment(orderId: string) {
-  if (env.PAYMENT_GATEWAY_MODE !== 'sandbox') {
-    throw AppError.forbidden('Sandbox payment helper is only enabled when PAYMENT_GATEWAY_MODE=sandbox');
+  const cfg = await getPaymentGatewayConfig();
+  if (cfg.mode !== 'sandbox') {
+    throw AppError.forbidden('Sandbox payment helper is only enabled when payment gateway mode is sandbox');
   }
   const payment = await col('payments').findOne({ gateway_order_id: orderId });
   if (!payment) throw AppError.notFound('Payment order not found');
   const fakePaymentId = `pay_sbx_${Date.now()}`;
-  const sig = computeGatewaySignature(orderId, fakePaymentId, payment.gateway);
+  const sig = await computeGatewaySignature(orderId, fakePaymentId, payment.gateway);
   return settleVerifiedPaymentTransaction({ orderId, paymentId: fakePaymentId, signature: sig });
 }
 
 export async function handlePaymentWebhook(rawBody: string, headerSignature: string, payload: any) {
-  if (!verifyWebhookSignature(rawBody, headerSignature)) {
+  if (!(await verifyWebhookSignature(rawBody, headerSignature))) {
     throw AppError.forbidden('Invalid webhook signature');
   }
   const entity = payload?.payload?.payment?.entity;
   if (entity?.order_id && entity?.id && payload?.event === 'payment.captured') {
     const payment = await col('payments').findOne({ gateway_order_id: entity.order_id });
     if (payment) {
-      const sig = computeGatewaySignature(entity.order_id, entity.id, payment.gateway);
+      const sig = await computeGatewaySignature(entity.order_id, entity.id, payment.gateway);
       return settleVerifiedPaymentTransaction({ orderId: entity.order_id, paymentId: entity.id, signature: sig });
     }
   }

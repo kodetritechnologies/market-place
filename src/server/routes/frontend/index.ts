@@ -1,4 +1,4 @@
-import type { FastifyInstance } from 'fastify';
+import type { ApiRouter } from '../../types/http.js';
 import { frontendAuthRoutes } from './auth.routes.js';
 import { frontendBookingRoutes } from './booking.routes.js';
 import { frontendEngagementRoutes } from './engagement.routes.js';
@@ -12,7 +12,7 @@ import { frontendUserRoutes } from './user.routes.js';
 import { frontendVendorRoutes } from './vendor.routes.js';
 import { frontendVendorBusinessRoutes } from './vendorBusiness.routes.js';
 
-export async function registerFrontendRoutes(app: FastifyInstance) {
+export async function registerFrontendRoutes(app: ApiRouter) {
   await app.register(frontendAuthRoutes, { prefix: '/auth' });
   await app.register(frontendUserRoutes);
   await app.register(frontendOrganizationRoutes);

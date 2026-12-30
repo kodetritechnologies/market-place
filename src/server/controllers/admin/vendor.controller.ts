@@ -1,4 +1,4 @@
-import type { FastifyReply, FastifyRequest } from 'fastify';
+import type { ApiReply, ApiRequest } from '../../types/http.js';
 import { sendSuccess } from '../../helpers/response.helper.js';
 import { getBody, getQuery } from '../../middlewares/validation.middleware.js';
 import {
@@ -8,19 +8,19 @@ import {
 } from '../../services/admin/vendor.service.js';
 
 export const AdminVendorController = {
-  listVendors: async (request: FastifyRequest, reply: FastifyReply) => {
+  listVendors: async (request: ApiRequest, reply: ApiReply) => {
     const query = getQuery<{ page?: number; limit?: number; q?: string; verification_status?: string; status?: string }>(request);
     const result = await listAdminVendors(query);
     return sendSuccess(reply, result);
   },
 
-  listPendingVendors: async (request: FastifyRequest, reply: FastifyReply) => {
+  listPendingVendors: async (request: ApiRequest, reply: ApiReply) => {
     const query = getQuery<{ page?: number; limit?: number; q?: string }>(request);
     const result = await listAdminVendors({ ...query, verification_status: 'submitted' });
     return sendSuccess(reply, result);
   },
 
-  markUnderReview: async (request: FastifyRequest, reply: FastifyReply) => {
+  markUnderReview: async (request: ApiRequest, reply: ApiReply) => {
     const params = request.params as { id: string };
     const body = getBody<{ notes?: string }>(request);
     const result = await transitionVendorVerification(
@@ -32,7 +32,7 @@ export const AdminVendorController = {
     return sendSuccess(reply, result);
   },
 
-  approve: async (request: FastifyRequest, reply: FastifyReply) => {
+  approve: async (request: ApiRequest, reply: ApiReply) => {
     const params = request.params as { id: string };
     const body = getBody<{ notes?: string }>(request);
     const result = await transitionVendorVerification(
@@ -44,7 +44,7 @@ export const AdminVendorController = {
     return sendSuccess(reply, result);
   },
 
-  reject: async (request: FastifyRequest, reply: FastifyReply) => {
+  reject: async (request: ApiRequest, reply: ApiReply) => {
     const params = request.params as { id: string };
     const body = getBody<{ notes?: string }>(request);
     const result = await transitionVendorVerification(
@@ -56,7 +56,7 @@ export const AdminVendorController = {
     return sendSuccess(reply, result);
   },
 
-  requestChanges: async (request: FastifyRequest, reply: FastifyReply) => {
+  requestChanges: async (request: ApiRequest, reply: ApiReply) => {
     const params = request.params as { id: string };
     const body = getBody<{ notes?: string }>(request);
     const result = await transitionVendorVerification(
@@ -68,7 +68,7 @@ export const AdminVendorController = {
     return sendSuccess(reply, result);
   },
 
-  suspend: async (request: FastifyRequest, reply: FastifyReply) => {
+  suspend: async (request: ApiRequest, reply: ApiReply) => {
     const params = request.params as { id: string };
     const body = getBody<{ notes?: string }>(request);
     const result = await transitionVendorVerification(
@@ -80,7 +80,7 @@ export const AdminVendorController = {
     return sendSuccess(reply, result);
   },
 
-  toggleFeatured: async (request: FastifyRequest, reply: FastifyReply) => {
+  toggleFeatured: async (request: ApiRequest, reply: ApiReply) => {
     const params = request.params as { id: string };
     const body = getBody<{ is_featured: boolean; featured_days?: number }>(request);
     const result = await toggleVendorFeatured(request.auth!, params.id, body, request.ip);

@@ -88,7 +88,7 @@ export default function VendorStudioPage() {
   if (!user) {
     return (
       <div className="max-w-xl mx-auto px-4 py-20 text-center space-y-4">
-        <h1 className="font-serif text-3xl font-bold">Sarthak Vendor Studio</h1>
+        <h1 className="font-serif text-3xl font-bold">AAYOJAN Vendor Studio</h1>
         <p className="text-sm text-muted">Sign in with your vendor business or crew staff account.</p>
         <Link href="/login" className="inline-block px-5 py-2.5 rounded-xl bg-brand text-white text-sm font-semibold">Sign In</Link>
       </div>
@@ -164,7 +164,7 @@ export default function VendorStudioPage() {
         <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-sm text-amber-900">
           <ShieldAlert className="w-5 h-5 shrink-0 mt-0.5" />
           <div>
-            <strong>Verification Status: {vendor.verification_status.replace(/_/g, ' ')}.</strong> Public listing stays hidden until approved by Sarthak Admins.
+            <strong>Verification Status: {vendor.verification_status.replace(/_/g, ' ')}.</strong> Public listing stays hidden until approved by AAYOJAN Admins.
           </div>
         </div>
       )}

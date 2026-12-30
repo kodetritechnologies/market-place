@@ -2,11 +2,19 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { BadgeCheck, Clock, MapPin, Sparkles, Star } from 'lucide-react';
+import { BadgeCheck, Star } from 'lucide-react';
 import { formatINR, resolveMediaUrl, resolveStudioFallbackUrl } from '@/lib/format';
 import { StudioMonogram } from '@/components/ui/UiPrimitives';
 
-export function VendorCard({ vendor, view = 'grid' }: { vendor: any; view?: 'grid' | 'list' }) {
+export function VendorCard({
+  vendor,
+  view = 'grid',
+  tone = 'light',
+}: {
+  vendor: any;
+  view?: 'grid' | 'list';
+  tone?: 'light' | 'dark';
+}) {
   const firstPortfolioMedia = vendor.portfolio_preview?.[0]?.media_assets?.[0]?.url;
   const primaryUrl = resolveMediaUrl(vendor.cover_image || firstPortfolioMedia);
   const mirrorUrl = resolveStudioFallbackUrl(vendor.slug);
@@ -14,102 +22,92 @@ export function VendorCard({ vendor, view = 'grid' }: { vendor: any; view?: 'gri
   const [imgFailed, setImgFailed] = useState(false);
   const serviceSummary = vendor.services?.slice(0, 2).map((s: any) => s.title).join(' · ');
 
+  const isDark = tone === 'dark';
+
   return (
     <Link
       href={`/vendors/${vendor.slug || vendor._id}`}
-      className={`group bg-surface border border-border rounded-2xl overflow-hidden hover:border-brand/40 hover:shadow-lg transition-all duration-300 ${
-        view === 'list' ? 'flex flex-col sm:flex-row' : 'flex flex-col'
+      className={`group transition-all duration-300 ${
+        view === 'list' ? 'flex flex-col sm:flex-row gap-5 items-stretch' : 'flex flex-col gap-3.5'
       }`}
     >
+      {/* Pure Photography-First Frame (Airbnb / Gallery Style) */}
       <div
-        className={`relative bg-sand flex items-center justify-center overflow-hidden ${
-          view === 'list' ? 'sm:w-72 h-52 sm:h-auto shrink-0' : 'h-56 w-full'
-        }`}
+        className={`relative rounded-2xl overflow-hidden flex items-center justify-center shrink-0 ${
+          isDark ? 'bg-white/5' : 'bg-sand'
+        } ${view === 'list' ? 'sm:w-80 aspect-[4/3]' : 'aspect-[4/3] w-full'}`}
       >
         {imgSrc && !imgFailed ? (
-          <>
-            <img
-              src={imgSrc}
-              alt={vendor.display_name}
-              onError={() => {
-                if (mirrorUrl && imgSrc !== mirrorUrl) {
-                  setImgSrc(mirrorUrl);
-                } else {
-                  setImgFailed(true);
-                }
-              }}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent pointer-events-none" />
-          </>
+          <img
+            src={imgSrc}
+            alt={vendor.display_name}
+            loading="lazy"
+            onError={() => {
+              if (mirrorUrl && imgSrc !== mirrorUrl) {
+                setImgSrc(mirrorUrl);
+              } else {
+                setImgFailed(true);
+              }
+            }}
+            className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-700 ease-out"
+          />
         ) : (
-          <div className="flex flex-col items-center gap-2 text-center px-4">
-            <StudioMonogram name={vendor.display_name} size="lg" />
-            <span className="text-xs text-muted">Vendor Studio Profile</span>
-          </div>
+          <StudioMonogram name={vendor.display_name} size="lg" />
         )}
 
-        {vendor.is_featured && (
-          <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100/95 backdrop-blur text-amber-950 border border-amber-300 shadow-xs">
-            <Sparkles className="w-3 h-3" />
-            Sponsored
-          </span>
-        )}
+        {/* Single quiet corner pill */}
         {vendor.verification_status === 'approved' && (
-          <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/95 backdrop-blur text-emerald-800 border border-emerald-200 shadow-xs">
-            <BadgeCheck className="w-3.5 h-3.5 text-emerald-600" />
+          <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/95 backdrop-blur-sm text-ink shadow-soft">
+            <BadgeCheck className="w-3.5 h-3.5 text-verified" />
             Verified
           </span>
         )}
-
-        {imgSrc && !imgFailed && (
-          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] text-white/95 font-medium pointer-events-none">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/40 backdrop-blur-xs">
-              <MapPin className="w-3 h-3 text-amber-300" />
-              {vendor.primary_city_name || 'Indore'}
-            </span>
-            {vendor.response_metrics?.avg_response_minutes && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/40 backdrop-blur-xs">
-                <Clock className="w-3 h-3 text-amber-300" />
-                ~{vendor.response_metrics.avg_response_minutes}m reply
-              </span>
-            )}
-          </div>
+        {vendor.is_featured && (
+          <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-marigold text-white shadow-soft">
+            Featured
+          </span>
         )}
       </div>
 
-      <div className="p-5 flex-1 flex flex-col justify-between gap-3">
-        <div>
-          <div className="flex items-start justify-between gap-2">
-            <h3 className="font-serif text-lg font-semibold text-ink group-hover:text-brand line-clamp-1">
+      {/* Minimal Gallery Caption Beneath Photo */}
+      <div className={`flex-1 flex flex-col justify-between gap-2 ${view === 'list' ? 'py-1' : 'px-0.5'}`}>
+        <div className="space-y-1">
+          <div className="flex items-start justify-between gap-3">
+            <h3
+              className={`font-serif text-[19px] font-medium leading-snug line-clamp-1 group-hover:underline underline-offset-4 decoration-1 ${
+                isDark ? 'text-white' : 'text-ink'
+              }`}
+            >
               {vendor.display_name}
             </h3>
-            <div className="inline-flex items-center gap-1 text-xs font-semibold bg-amber-50 text-amber-900 px-2.5 py-0.5 rounded-full border border-amber-200/70 shrink-0">
-              <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+            <span
+              className={`inline-flex items-center gap-1 text-xs font-semibold shrink-0 pt-1 tabular-nums ${
+                isDark ? 'text-stone-200' : 'text-ink'
+              }`}
+            >
+              <Star className={`w-3.5 h-3.5 ${isDark ? 'fill-amber-400 text-amber-400' : 'fill-ink text-ink'}`} />
               {vendor.average_rating > 0 ? vendor.average_rating.toFixed(1) : 'New'}
-              {vendor.rating_count > 0 ? ` (${vendor.rating_count})` : ''}
-            </div>
+            </span>
           </div>
 
-          <p className="mt-1 flex items-center gap-1 text-xs text-muted">
-            <MapPin className="w-3.5 h-3.5 text-marigold shrink-0" />
+          <p className={`text-xs ${isDark ? 'text-stone-400' : 'text-muted'}`}>
             {vendor.primary_city_name || 'Indore'}
             {vendor.experience_years ? ` · ${vendor.experience_years}+ yrs exp` : ''}
           </p>
 
-          <p className="mt-2 text-sm text-muted line-clamp-2">{vendor.description}</p>
-          {serviceSummary && <p className="mt-2 text-xs font-medium text-brand/90">{serviceSummary}</p>}
+          {(view === 'list' || serviceSummary) && (
+            <p className={`text-xs line-clamp-1 ${isDark ? 'text-stone-300/80' : 'text-muted'}`}>
+              {view === 'list' ? vendor.description : serviceSummary}
+            </p>
+          )}
         </div>
 
-        <div className="pt-3 border-t border-border/70 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span className="text-[11px] uppercase tracking-wide text-muted block">Starting at</span>
-            <span className="text-base font-bold text-ink">{formatINR(vendor.starting_price_paise)}</span>
-          </div>
-          <span className="px-3 py-1.5 rounded-xl bg-canvas group-hover:bg-brand group-hover:text-white text-xs font-semibold text-brand transition-colors shrink-0">
-            View Portfolio &rarr;
+        <p className={`text-sm pt-1 tabular-nums ${isDark ? 'text-stone-300' : 'text-muted'}`}>
+          From{' '}
+          <span className={`font-semibold ${isDark ? 'text-white' : 'text-ink'}`}>
+            {formatINR(vendor.starting_price_paise)}
           </span>
-        </div>
+        </p>
       </div>
     </Link>
   );

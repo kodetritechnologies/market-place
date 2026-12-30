@@ -1,4 +1,4 @@
-import { apiRequest } from './api';
+import { apiRequest } from '@/lib/api';
 import { sessionStore } from '@/store/session.store';
 
 export interface UserSessionPayload {

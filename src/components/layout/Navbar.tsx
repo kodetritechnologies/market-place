@@ -8,9 +8,9 @@ import { useAuth } from '@/hooks/useAuth';
 import { APP_CONSTANTS } from '@/constants/navigation';
 
 const NAV_ITEMS = [
-  { href: '/vendors', label: 'Vendors' },
+  { href: '/vendors', label: 'Explore Studios' },
   { href: '/categories', label: 'Categories' },
-  { href: '/guide', label: 'Planning Guides' },
+  { href: '/guide', label: 'Editorial' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Support' },
 ] as const;
@@ -26,24 +26,34 @@ export function Navbar() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
 
-  const isVendor = user?.vendor_profile || user?.active_org_role?.includes('vendor') || user?.active_org_role === 'company_owner';
+  const isVendor =
+    user?.vendor_profile || user?.active_org_role?.includes('vendor') || user?.active_org_role === 'company_owner';
   const isAdmin = user?.platform_role === 'super_admin' || user?.platform_role === 'platform_ops';
 
   return (
-    <header className="sticky top-0 z-40 bg-[#090416]/95 backdrop-blur-md border-b border-purple-500/20 text-slate-200 shadow-[0_4px_24px_rgba(9,4,22,0.35)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-[70px] flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-3 group shrink-0" aria-current={pathname === '/' ? 'page' : undefined}>
+    <header className="sticky top-0 z-40 bg-white/92 backdrop-blur-xl border-b border-border/80 text-ink">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
+        {/* Minimal Editorial Brand Lockup */}
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 group shrink-0"
+          aria-current={pathname === '/' ? 'page' : undefined}
+        >
           <img
-            src="/images/sarthak-logo.png"
-            alt="Sarthak — Plan, Organize, Celebrate"
-            className="h-9 sm:h-11 w-auto block transition-transform duration-200 group-hover:scale-[1.02]"
+            src="/images/aayojan-mark.svg"
+            alt="AAYOJAN"
+            className="w-8 h-8 rounded-lg object-cover shadow-soft transition-transform duration-200 group-hover:scale-105"
           />
-          <span className="hidden lg:inline-flex items-center text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-orange-500/15 text-orange-300 border border-orange-400/25">
-            Indore Launch
+          <span className="font-serif text-[22px] font-bold tracking-tight text-ink leading-none">
+            AAYOJAN<span className="text-marigold">.</span>
+          </span>
+          <span className="hidden lg:inline-flex items-center text-[10px] font-semibold uppercase tracking-[0.14em] px-2 py-0.5 rounded-full bg-sand text-muted ml-1">
+            Indore
           </span>
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1.5 text-sm font-medium">
+        {/* Centered Editorial Nav */}
+        <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1 text-[13px] font-medium">
           {NAV_ITEMS.map((item) => {
             const active = isRouteActive(pathname, item.href);
             return (
@@ -51,24 +61,19 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`relative px-3.5 py-2 rounded-xl transition-all whitespace-nowrap ${
+                className={`px-3.5 py-2 rounded-full transition-colors whitespace-nowrap ${
                   active
-                    ? 'text-white font-semibold bg-white/12 border border-purple-400/35 shadow-[0_0_16px_rgba(168,85,247,0.2)]'
-                    : 'text-slate-300 hover:text-white hover:bg-white/5 border border-transparent'
+                    ? 'bg-sand text-ink font-semibold'
+                    : 'text-muted hover:text-ink hover:bg-sand/50'
                 }`}
               >
                 {item.label}
-                {active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#C084FC] to-[#F97316]"
-                  />
-                )}
               </Link>
             );
           })}
         </nav>
 
+        {/* Account & Actions */}
         <div className="hidden md:flex items-center gap-2.5 shrink-0">
           {user ? (
             <>
@@ -77,9 +82,9 @@ export function Navbar() {
                   aria-label="Switch active organization"
                   value={user.active_organization_id ?? ''}
                   onChange={(e) => void switchOrganization(e.target.value || null)}
-                  className="text-xs border border-purple-500/30 rounded-lg px-2.5 py-1.5 bg-[#130A26] text-slate-100 focus:outline-none focus:border-orange-400/50"
+                  className="text-xs border border-border rounded-full px-3 py-1.5 bg-sand/60 text-ink focus:outline-none focus:border-ink"
                 >
-                  <option value="">Personal Context</option>
+                  <option value="">Personal</option>
                   {user.organizations.map((org) => (
                     <option key={org.organization_id} value={org.organization_id}>
                       {org.name} ({org.role_name})
@@ -90,11 +95,10 @@ export function Navbar() {
 
               <Link
                 href="/dashboard"
-                aria-current={isRouteActive(pathname, '/dashboard') ? 'page' : undefined}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold transition-colors border ${
                   isRouteActive(pathname, '/dashboard')
-                    ? 'bg-orange-500/20 text-orange-200 border border-orange-400/50 shadow-[0_0_12px_rgba(249,115,22,0.2)]'
-                    : 'bg-white/10 text-slate-100 hover:bg-white/15 border border-white/10'
+                    ? 'bg-ink text-white border-ink'
+                    : 'bg-surface text-ink border-border hover:border-ink/40'
                 }`}
               >
                 <Calendar className="w-3.5 h-3.5" />
@@ -104,15 +108,14 @@ export function Navbar() {
               {isVendor && (
                 <Link
                   href="/vendor"
-                  aria-current={isRouteActive(pathname, '/vendor') ? 'page' : undefined}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold transition-colors ${
                     isRouteActive(pathname, '/vendor')
-                      ? 'bg-gradient-to-r from-[#7C3AED] to-[#F97316] text-white ring-2 ring-orange-300/60'
-                      : 'bg-purple-600/85 text-white hover:bg-purple-500 border border-purple-400/30'
+                      ? 'bg-marigold text-white'
+                      : 'bg-marigold-soft text-marigold-dark hover:bg-marigold hover:text-white'
                   }`}
                 >
                   <Store className="w-3.5 h-3.5" />
-                  Vendor Studio
+                  Studio
                 </Link>
               )}
 
@@ -121,16 +124,16 @@ export function Navbar() {
                   href={APP_CONSTANTS.ADMIN_APP_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-200 border border-amber-400/35 hover:bg-amber-500/25 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold bg-sand text-ink hover:bg-ink hover:text-white transition-colors"
                 >
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  Admin Panel
+                  Admin
                 </a>
               )}
 
-              <div className="flex items-center gap-2 pl-2.5 border-l border-purple-500/25">
-                <span className="text-xs font-medium text-slate-200 max-w-[120px] truncate flex items-center gap-1.5">
-                  <User className="w-3.5 h-3.5 text-purple-300 shrink-0" />
+              <div className="flex items-center gap-2 pl-2.5 ml-1 border-l border-border">
+                <span className="text-xs font-medium text-ink max-w-[110px] truncate flex items-center gap-1.5">
+                  <User className="w-3.5 h-3.5 text-muted shrink-0" />
                   {user.full_name}
                 </span>
                 <button
@@ -140,7 +143,8 @@ export function Navbar() {
                     router.push('/');
                   }}
                   title="Log out"
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-rose-300 hover:bg-rose-500/15 transition-colors"
+                  aria-label="Log out"
+                  className="p-1.5 rounded-full text-muted hover:text-rose-600 hover:bg-rose-50 transition-colors"
                 >
                   <LogOut className="w-4 h-4" />
                 </button>
@@ -150,31 +154,24 @@ export function Navbar() {
             <>
               <Link
                 href="/login"
-                aria-current={isRouteActive(pathname, '/login') ? 'page' : undefined}
-                className={`text-sm font-medium px-3.5 py-2 rounded-xl transition-all ${
-                  isRouteActive(pathname, '/login')
-                    ? 'text-white bg-white/12 border border-orange-400/45 shadow-[0_0_14px_rgba(249,115,22,0.18)]'
-                    : 'text-slate-200 hover:text-white hover:bg-white/10 border border-transparent'
-                }`}
+                className="text-[13px] font-medium px-4 py-2 rounded-full text-ink hover:bg-sand/70 transition-colors"
               >
                 Sign In
               </Link>
               <Link
                 href="/register"
-                aria-current={isRouteActive(pathname, '/register') ? 'page' : undefined}
-                className={`text-sm font-semibold px-4 py-2 rounded-xl bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#F97316] text-white hover:brightness-110 shadow-[0_2px_14px_rgba(124,58,237,0.35)] transition-all ${
-                  isRouteActive(pathname, '/register') ? 'ring-2 ring-orange-300/80 ring-offset-2 ring-offset-[#090416]' : ''
-                }`}
+                className="text-[13px] font-semibold px-5 py-2.5 rounded-full bg-ink text-white hover:bg-marigold transition-colors"
               >
-                Get Started
+                List Your Studio
               </Link>
             </>
           )}
         </div>
 
+        {/* Mobile Menu Toggle */}
         <button
           type="button"
-          className="md:hidden p-2 rounded-lg border border-purple-500/30 text-slate-200 hover:bg-white/10"
+          className="md:hidden p-2 rounded-full border border-border text-ink hover:bg-sand/60 transition-colors"
           onClick={() => setOpen((o) => !o)}
           aria-label="Toggle navigation"
           aria-expanded={open}
@@ -183,8 +180,9 @@ export function Navbar() {
         </button>
       </div>
 
+      {/* Mobile Drawer */}
       {open && (
-        <div className="md:hidden border-t border-purple-500/20 bg-[#0F0722] px-4 py-4 space-y-1.5 text-sm">
+        <div className="md:hidden border-t border-border bg-white px-4 py-5 space-y-1 text-sm shadow-lift">
           {NAV_ITEMS.map((item) => {
             const active = isRouteActive(pathname, item.href);
             return (
@@ -192,42 +190,21 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                aria-current={active ? 'page' : undefined}
-                className={`block py-2 px-3 rounded-lg transition-colors ${
-                  active
-                    ? 'bg-purple-500/20 text-white font-semibold border-l-2 border-[#F97316]'
-                    : 'text-slate-300 hover:text-white hover:bg-white/5 font-medium'
+                className={`block py-2.5 px-4 rounded-xl transition-colors ${
+                  active ? 'bg-sand text-ink font-semibold' : 'text-muted hover:text-ink hover:bg-sand/50 font-medium'
                 }`}
               >
                 {item.label}
               </Link>
             );
           })}
+
           {user ? (
-            <div className="pt-3 mt-2 border-t border-purple-500/20 space-y-2">
-              {user.organizations.length > 1 && (
-                <select
-                  aria-label="Switch active organization"
-                  value={user.active_organization_id ?? ''}
-                  onChange={(e) => void switchOrganization(e.target.value || null)}
-                  className="w-full text-xs border border-purple-500/30 rounded-lg px-3 py-2 bg-[#130A26] text-slate-100"
-                >
-                  <option value="">Personal Context</option>
-                  {user.organizations.map((org) => (
-                    <option key={org.organization_id} value={org.organization_id}>
-                      {org.name} ({org.role_name})
-                    </option>
-                  ))}
-                </select>
-              )}
+            <div className="pt-3 mt-3 border-t border-border space-y-2">
               <Link
                 href="/dashboard"
                 onClick={() => setOpen(false)}
-                className={`block py-2 px-3 rounded-lg font-semibold ${
-                  isRouteActive(pathname, '/dashboard')
-                    ? 'bg-orange-500/20 text-orange-200 border-l-2 border-[#F97316]'
-                    : 'text-purple-200 hover:bg-white/5'
-                }`}
+                className="block py-2.5 px-4 rounded-xl font-semibold text-ink hover:bg-sand/50"
               >
                 Customer Dashboard
               </Link>
@@ -235,11 +212,7 @@ export function Navbar() {
                 <Link
                   href="/vendor"
                   onClick={() => setOpen(false)}
-                  className={`block py-2 px-3 rounded-lg font-semibold ${
-                    isRouteActive(pathname, '/vendor')
-                      ? 'bg-purple-500/25 text-white border-l-2 border-[#F97316]'
-                      : 'text-purple-200 hover:bg-white/5'
-                  }`}
+                  className="block py-2.5 px-4 rounded-xl font-semibold text-marigold-dark hover:bg-marigold-soft"
                 >
                   Vendor Studio
                 </Link>
@@ -250,7 +223,7 @@ export function Navbar() {
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setOpen(false)}
-                  className="block py-2 px-3 rounded-lg font-semibold text-amber-200 bg-amber-500/15 border border-amber-400/25"
+                  className="block py-2.5 px-4 rounded-xl font-semibold text-ink bg-sand"
                 >
                   Admin Panel
                 </a>
@@ -262,28 +235,24 @@ export function Navbar() {
                   setOpen(false);
                   router.push('/');
                 }}
-                className="px-3 py-1.5 text-rose-400 font-medium"
+                className="px-4 py-2 text-rose-600 font-medium"
               >
                 Log out
               </button>
             </div>
           ) : (
-            <div className="pt-3 mt-2 border-t border-purple-500/20 grid grid-cols-2 gap-3">
+            <div className="pt-4 mt-3 border-t border-border grid grid-cols-2 gap-3">
               <Link
                 href="/login"
                 onClick={() => setOpen(false)}
-                className={`text-center px-4 py-2.5 rounded-xl border font-medium ${
-                  isRouteActive(pathname, '/login')
-                    ? 'border-orange-400/60 bg-white/10 text-white'
-                    : 'border-purple-500/35 text-slate-200'
-                }`}
+                className="text-center px-4 py-2.5 rounded-full border border-border text-ink font-semibold"
               >
                 Sign In
               </Link>
               <Link
                 href="/register"
                 onClick={() => setOpen(false)}
-                className="text-center px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#F97316] text-white font-semibold"
+                className="text-center px-4 py-2.5 rounded-full bg-ink text-white font-semibold"
               >
                 Get Started
               </Link>

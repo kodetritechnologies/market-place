@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { BookOpen } from 'lucide-react';
 import { marketplaceService } from '@/services/marketplace.service';
 import { formatDateIN } from '@/lib/format';
 
@@ -16,31 +17,39 @@ export default function GuidePage() {
   }, []);
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-8">
-      <div>
-        <span className="text-xs font-semibold uppercase tracking-widest text-marigold">Sarthak Editorial</span>
-        <h1 className="font-serif text-4xl font-bold text-ink mt-1">Indore Planning Guides &amp; Playbooks</h1>
-        <p className="text-sm text-muted mt-1">Editorial guides clearly separated from paid vendor discovery</p>
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
+      <div className="space-y-2 border-b border-border pb-6">
+        <span className="eyebrow">AAYOJAN Editorial</span>
+        <h1 className="font-serif text-3xl sm:text-5xl font-bold text-ink">Indore Planning Guides &amp; Playbooks</h1>
+        <p className="text-sm sm:text-base text-muted">
+          Practical editorial guides clearly separated from paid vendor discovery.
+        </p>
       </div>
 
       {loading ? (
         <div className="space-y-4 animate-pulse">
-          <div className="h-36 bg-sand rounded-2xl" />
-          <div className="h-36 bg-sand rounded-2xl" />
+          <div className="h-40 bg-sand rounded-2xl" />
+          <div className="h-40 bg-sand rounded-2xl" />
         </div>
       ) : (
         <div className="space-y-6">
           {articles.map((art) => (
-            <article key={art._id} className="bg-surface border border-border rounded-2xl p-6 space-y-3">
-              <div className="flex items-center justify-between gap-2 text-xs text-muted">
-                <span className="uppercase font-semibold text-brand">{art.category}</span>
-                <span>{formatDateIN(art.published_at || art.updated_at)}</span>
+            <article
+              key={art._id}
+              className="bg-surface border border-border rounded-2xl p-6 sm:p-8 space-y-4 shadow-soft hover:border-brand/25 transition-colors"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-brand font-semibold uppercase tracking-wide text-[11px]">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  {art.category}
+                </span>
+                <span className="text-muted">{formatDateIN(art.published_at || art.updated_at)}</span>
               </div>
-              <h2 className="font-serif text-2xl font-bold text-ink">{art.title}</h2>
-              <p className="text-sm font-medium text-muted">{art.summary}</p>
-              <p className="text-sm text-ink/90 whitespace-pre-line leading-relaxed pt-2 border-t border-border/60">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug">{art.title}</h2>
+              <p className="text-sm font-medium text-muted leading-relaxed">{art.summary}</p>
+              <div className="text-sm text-ink/90 whitespace-pre-line leading-relaxed pt-4 border-t border-border/70">
                 {art.body}
-              </p>
+              </div>
             </article>
           ))}
         </div>

@@ -138,7 +138,7 @@ export async function sendConversationMessage(
       await createNotification({
         userId: recipientId,
         type: 'new_message',
-        title: 'New message on Sarthak',
+        title: 'New message on AAYOJAN',
         message: input.content.slice(0, 120),
         referenceType: 'conversation',
         referenceId: conv._id,
@@ -276,7 +276,7 @@ export async function createSupportTicket(
     ticket_number: generateCode('TKT'),
     user_id: auth?.userId ?? null,
     name: input.name ?? user?.full_name ?? 'Guest User',
-    email: input.email ?? user?.email ?? 'support@sarthakevents.in',
+    email: input.email ?? user?.email ?? 'support@aayojan.kodetri.com',
     subject: input.subject,
     category: input.category,
     description: input.description,

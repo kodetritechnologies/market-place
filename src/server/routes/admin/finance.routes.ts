@@ -1,4 +1,4 @@
-import type { FastifyInstance } from 'fastify';
+import type { ApiRouter } from '../../types/http.js';
 import { PERMISSIONS } from '../../constants/roles.js';
 import { AdminFinanceController } from '../../controllers/admin/finance.controller.js';
 import { requireAdmin } from '../../middlewares/admin.middleware.js';
@@ -11,7 +11,7 @@ import {
   adminSubscriptionPlanSchema,
 } from '../../validators/admin/admin.validator.js';
 
-export async function adminFinanceRoutes(app: FastifyInstance) {
+export async function adminFinanceRoutes(app: ApiRouter) {
   app.get('/events', { preHandler: pipeline(requireAuth, requireAdmin(), validateQuery(adminPaginationQuerySchema)) }, AdminFinanceController.listEvents);
   app.get('/bookings', { preHandler: pipeline(requireAuth, requireAdmin(), validateQuery(adminPaginationQuerySchema)) }, AdminFinanceController.listBookings);
   app.get('/quotations', { preHandler: pipeline(requireAuth, requireAdmin(), validateQuery(adminPaginationQuerySchema)) }, AdminFinanceController.listQuotations);

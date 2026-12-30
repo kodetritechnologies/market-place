@@ -380,7 +380,7 @@ export async function seedDatabase(): Promise<void> {
     { key: 'default_gst_bps', value: 1800, description: 'Default GST rate on services (18% = 1800 bps)' },
     { key: 'featured_listing_weekly_paise', value: 149900, description: 'Weekly sponsored featured listing fee' },
     { key: 'launch_city', value: 'Indore', description: 'Primary launch city' },
-    { key: 'support_email', value: 'support@sarthakevents.in', description: 'Platform support email' },
+    { key: 'support_email', value: 'support@aayojan.kodetri.com', description: 'Platform support email' },
   ]) {
     await col('platform_settings').updateOne({ key: s.key }, { $setOnInsert: { _id: new ObjectId(), ...s, updated_at: now } }, { upsert: true });
   }
@@ -401,11 +401,11 @@ export async function seedDatabase(): Promise<void> {
       body: 'Business customers can register an organization workspace, invite colleagues with controlled permissions, publish unified event requirements, and compare itemized quotations side-by-side before issuing confirmed bookings.',
     },
     {
-      slug: 'about-sarthak-platform',
-      title: 'About Sarthak Event Ecosystem',
+      slug: 'about-AAYOJAN-platform',
+      title: 'About AAYOJAN Event Ecosystem',
       category: 'about' as const,
       summary: 'Connecting verified event professionals and customers with transparent pricing, contracts, and business operations.',
-      body: 'Sarthak brings verified independent professionals and event agencies together with individual families and corporate organizers. Launching first in Indore, Madhya Pradesh, every vendor undergoes document verification before appearing in public search, and every booking is backed by server-verified availability locks and clear payment milestones.',
+      body: 'AAYOJAN brings verified independent professionals and event agencies together with individual families and corporate organizers. Launching first in Indore, Madhya Pradesh, every vendor undergoes document verification before appearing in public search, and every booking is backed by server-verified availability locks and clear payment milestones.',
     },
   ]) {
     await col('cms_contents').updateOne(
@@ -481,7 +481,7 @@ export async function seedDatabase(): Promise<void> {
     },
   ];
 
-  const existingAdmin = await col('users').findOne({ email: 'admin@sarthakevents.in' });
+  const existingAdmin = await col('users').findOne({ email: 'admin@aayojan.kodetri.com' });
   if (existingAdmin) {
     // Backfill real vendor cover images & sample vendor-supplied portfolio showcase on existing databases
     for (const art of STUDIO_IMAGE_MAP) {
@@ -513,7 +513,7 @@ export async function seedDatabase(): Promise<void> {
   }
 
   const indoreId = cityIdMap.get('Indore')!;
-  const demoPassHash = await hashPassword('Sarthak@2026');
+  const demoPassHash = await hashPassword('Aayojan@2026');
 
   const adminId = new ObjectId();
   const customerId = new ObjectId();
@@ -528,17 +528,17 @@ export async function seedDatabase(): Promise<void> {
   const staffUserId = new ObjectId();
 
   await col('users').insertMany([
-    { _id: adminId, full_name: 'Aarav Kulkarni (Admin)', email: 'admin@sarthakevents.in', mobile: '9826000001', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.SUPER_ADMIN, status: 'active', created_at: now, updated_at: now },
-    { _id: customerId, full_name: 'Ananya Sharma', email: 'customer@sarthakevents.in', mobile: '9826000002', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
-    { _id: corpUserId, full_name: 'Rohan Deshmukh (TechCorp)', email: 'corporate@sarthakevents.in', mobile: '9826000003', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
-    { _id: photoOwnerId, full_name: 'Vikramaditya Joshi', email: 'malwalens@sarthakevents.in', mobile: '9826000004', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
-    { _id: decorOwnerId, full_name: 'Meera Patidar', email: 'narmadadecor@sarthakevents.in', mobile: '9826000005', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
-    { _id: caterOwnerId, full_name: 'Harshvardhan Tiwari', email: 'indorizayka@sarthakevents.in', mobile: '9826000006', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
-    { _id: djOwnerId, full_name: 'Kabir Verma (DJ K)', email: 'djkabir@sarthakevents.in', mobile: '9826000007', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
-    { _id: venueOwnerId, full_name: 'Siddharth Holkar', email: 'malwaheritage@sarthakevents.in', mobile: '9826000008', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
-    { _id: makeupOwnerId, full_name: 'Nandini Agrawal', email: 'nandinibridal@sarthakevents.in', mobile: '9826000009', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
-    { _id: pendingVendorOwnerId, full_name: 'Devendra Rathore', email: 'kalyanitents@sarthakevents.in', mobile: '9826000010', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
-    { _id: staffUserId, full_name: 'Prashant Chouhan (Lead Cinematographer)', email: 'staff@sarthakevents.in', mobile: '9826000011', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
+    { _id: adminId, full_name: 'Aarav Kulkarni (Admin)', email: 'admin@aayojan.kodetri.com', mobile: '9826000001', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.SUPER_ADMIN, status: 'active', created_at: now, updated_at: now },
+    { _id: customerId, full_name: 'Ananya Sharma', email: 'customer@aayojan.kodetri.com', mobile: '9826000002', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
+    { _id: corpUserId, full_name: 'Rohan Deshmukh (TechCorp)', email: 'corporate@aayojan.kodetri.com', mobile: '9826000003', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
+    { _id: photoOwnerId, full_name: 'Vikramaditya Joshi', email: 'malwalens@aayojan.kodetri.com', mobile: '9826000004', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
+    { _id: decorOwnerId, full_name: 'Meera Patidar', email: 'narmadadecor@aayojan.kodetri.com', mobile: '9826000005', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
+    { _id: caterOwnerId, full_name: 'Harshvardhan Tiwari', email: 'indorizayka@aayojan.kodetri.com', mobile: '9826000006', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
+    { _id: djOwnerId, full_name: 'Kabir Verma (DJ K)', email: 'djkabir@aayojan.kodetri.com', mobile: '9826000007', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
+    { _id: venueOwnerId, full_name: 'Siddharth Holkar', email: 'malwaheritage@aayojan.kodetri.com', mobile: '9826000008', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
+    { _id: makeupOwnerId, full_name: 'Nandini Agrawal', email: 'nandinibridal@aayojan.kodetri.com', mobile: '9826000009', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
+    { _id: pendingVendorOwnerId, full_name: 'Devendra Rathore', email: 'kalyanitents@aayojan.kodetri.com', mobile: '9826000010', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
+    { _id: staffUserId, full_name: 'Prashant Chouhan (Lead Cinematographer)', email: 'staff@aayojan.kodetri.com', mobile: '9826000011', password_hash: demoPassHash, email_verified: true, mobile_verified: true, platform_role: PLATFORM_ROLES.CUSTOMER, status: 'active', created_at: now, updated_at: now },
   ]);
 
   await col('customer_profiles').insertMany([
@@ -776,7 +776,7 @@ export async function seedDatabase(): Promise<void> {
       owner_user_id: v.ownerId,
       address: `${v.locality}, Indore, Madhya Pradesh`,
       city_id: indoreId,
-      business_details: { business_email: `${v.slug}@sarthakevents.in` },
+      business_details: { business_email: `${v.slug}@aayojan.kodetri.com` },
       status: 'active',
       created_at: now,
       updated_at: now,
@@ -828,7 +828,7 @@ export async function seedDatabase(): Promise<void> {
       primary_city_id: indoreId,
       primary_city_name: 'Indore',
       response_metrics: { response_count: v.verificationStatus === 'approved' ? 14 : 0, avg_response_minutes: v.verificationStatus === 'approved' ? 38 : null, response_rate_pct: v.verificationStatus === 'approved' ? 92 : null },
-      contact_options: { business_email: `${v.slug}@sarthakevents.in`, whatsapp_opt_in: true },
+      contact_options: { business_email: `${v.slug}@aayojan.kodetri.com`, whatsapp_opt_in: true },
       is_featured: v.featured,
       featured_until: v.featured ? new Date(Date.now() + 30 * 86400_000) : null,
       direct_booking_enabled: true,
@@ -1228,7 +1228,7 @@ export async function seedDatabase(): Promise<void> {
     created_at: now,
   });
 
-  console.log('Sarthak MongoDB seed completed successfully.');
+  console.log('AAYOJAN MongoDB seed completed successfully.');
 }
 
 const isDirect = process.argv[1]?.includes('seed');

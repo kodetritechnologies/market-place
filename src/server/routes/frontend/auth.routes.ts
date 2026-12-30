@@ -1,4 +1,4 @@
-import type { FastifyInstance } from 'fastify';
+import type { ApiRouter } from '../../types/http.js';
 import { FrontendAuthController } from '../../controllers/frontend/auth.controller.js';
 import { optionalAuth, requireAuth } from '../../middlewares/auth.middleware.js';
 import { pipeline } from '../../middlewares/policy.middleware.js';
@@ -12,7 +12,7 @@ import {
   switchContextSchema,
 } from '../../validators/frontend/auth.validator.js';
 
-export async function frontendAuthRoutes(app: FastifyInstance) {
+export async function frontendAuthRoutes(app: ApiRouter) {
   app.post('/register', { preHandler: pipeline(validateBody(registerSchema)) }, FrontendAuthController.register);
   app.post('/login', { preHandler: pipeline(validateBody(loginSchema)) }, FrontendAuthController.login);
   app.post(

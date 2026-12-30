@@ -1,4 +1,4 @@
-import type { FastifyReply, FastifyRequest } from 'fastify';
+import type { ApiReply, ApiRequest } from '../../types/http.js';
 import { sendSuccess } from '../../helpers/response.helper.js';
 import { getQuery } from '../../middlewares/validation.middleware.js';
 import {
@@ -9,20 +9,20 @@ import {
 } from '../../services/frontend/search.service.js';
 
 export const FrontendSearchController = {
-  categories: async (_request: FastifyRequest, reply: FastifyReply) => {
+  categories: async (_request: ApiRequest, reply: ApiReply) => {
     return sendSuccess(reply, await getCategoryTree());
   },
 
-  locations: async (_request: FastifyRequest, reply: FastifyReply) => {
+  locations: async (_request: ApiRequest, reply: ApiReply) => {
     return sendSuccess(reply, await listPublicLocations());
   },
 
-  searchVendors: async (request: FastifyRequest, reply: FastifyReply) => {
+  searchVendors: async (request: ApiRequest, reply: ApiReply) => {
     const query = getQuery<any>(request);
     return sendSuccess(reply, await searchApprovedVendors(query));
   },
 
-  cms: async (request: FastifyRequest, reply: FastifyReply) => {
+  cms: async (request: ApiRequest, reply: ApiReply) => {
     const q = request.query as { category?: string };
     return sendSuccess(reply, await listPublicCms(q.category));
   },

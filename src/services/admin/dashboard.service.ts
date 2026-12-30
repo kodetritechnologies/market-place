@@ -1,4 +1,4 @@
-import { adminApiRequest } from './api';
+import { adminApiRequest } from '@/lib/admin/api';
 import { adminService } from './admin.service';
 
 export const dashboardService = {

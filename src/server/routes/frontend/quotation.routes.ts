@@ -1,4 +1,4 @@
-import type { FastifyInstance } from 'fastify';
+import type { ApiRouter } from '../../types/http.js';
 import { FrontendQuotationController } from '../../controllers/frontend/quotation.controller.js';
 import { requireAuth } from '../../middlewares/auth.middleware.js';
 import { pipeline } from '../../middlewares/policy.middleware.js';
@@ -10,7 +10,7 @@ import {
   reviseQuotationSchema,
 } from '../../validators/frontend/booking.validator.js';
 
-export async function frontendQuotationRoutes(app: FastifyInstance) {
+export async function frontendQuotationRoutes(app: ApiRouter) {
   app.get('/leads', { preHandler: pipeline(requireAuth) }, FrontendQuotationController.listLeads);
   app.post('/leads', { preHandler: pipeline(requireAuth, validateBody(createLeadSchema)) }, FrontendQuotationController.createLead);
   app.post(

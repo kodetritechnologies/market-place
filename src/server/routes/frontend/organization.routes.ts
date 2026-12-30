@@ -1,4 +1,4 @@
-import type { FastifyInstance } from 'fastify';
+import type { ApiRouter } from '../../types/http.js';
 import { FrontendOrganizationController } from '../../controllers/frontend/organization.controller.js';
 import { requireAuth } from '../../middlewares/auth.middleware.js';
 import { pipeline, requireOrgManagerAccess } from '../../middlewares/policy.middleware.js';
@@ -9,7 +9,7 @@ import {
   updateMemberRoleSchema,
 } from '../../validators/frontend/user.validator.js';
 
-export async function frontendOrganizationRoutes(app: FastifyInstance) {
+export async function frontendOrganizationRoutes(app: ApiRouter) {
   app.get('/organizations', { preHandler: pipeline(requireAuth) }, FrontendOrganizationController.listMine);
   app.post(
     '/organizations',

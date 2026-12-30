@@ -2,34 +2,42 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import {
-  Building2,
-  CalendarCheck,
-  Camera,
-  Car,
-  MapPin,
-  Music,
-  Package,
-  Palette,
-  Sparkles,
-  Speaker,
-  Utensils,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { marketplaceService } from '@/services/marketplace.service';
 import { VendorCard } from '@/components/common/VendorCard';
 
-const CATEGORY_ICON_MAP: Record<string, { icon: React.ComponentType<{ className?: string }>; tone: string }> = {
-  'event-management': { icon: CalendarCheck, tone: 'bg-indigo-50 text-brand border-indigo-200/60' },
-  'photography-videography': { icon: Camera, tone: 'bg-amber-50 text-amber-800 border-amber-200/70' },
-  'music-entertainment': { icon: Music, tone: 'bg-purple-50 text-purple-800 border-purple-200/70' },
-  'decoration-design': { icon: Sparkles, tone: 'bg-rose-50 text-rose-800 border-rose-200/70' },
-  'food-catering': { icon: Utensils, tone: 'bg-orange-50 text-orange-800 border-orange-200/70' },
-  'beauty-personal-services': { icon: Palette, tone: 'bg-pink-50 text-pink-800 border-pink-200/70' },
-  'venue-accommodation': { icon: Building2, tone: 'bg-emerald-50 text-emerald-800 border-emerald-200/70' },
-  'sound-lighting-equipment': { icon: Speaker, tone: 'bg-sky-50 text-sky-800 border-sky-200/70' },
-  transportation: { icon: Car, tone: 'bg-slate-100 text-slate-800 border-slate-200' },
-  'other-event-services': { icon: Package, tone: 'bg-stone-100 text-stone-800 border-stone-200' },
-};
+const FEATURED_CATEGORY_PHOTOS = [
+  {
+    slug: 'photography-videography',
+    label: 'Photography & Cinema',
+    image: '/images/studios/studio-malwa-lens.jpg',
+    span: 'md:col-span-6 lg:col-span-6 aspect-[16/10]',
+  },
+  {
+    slug: 'decoration-design',
+    label: 'Decor & Mandap Design',
+    image: '/images/studios/studio-narmada-decor.jpg',
+    span: 'md:col-span-6 lg:col-span-6 aspect-[16/10]',
+  },
+  {
+    slug: 'venue-accommodation',
+    label: 'Heritage Venues',
+    image: '/images/studios/studio-malwa-heritage.jpg',
+    span: 'md:col-span-4 aspect-[4/3]',
+  },
+  {
+    slug: 'food-catering',
+    label: 'Culinary & Catering',
+    image: '/images/studios/studio-indori-zayka.jpg',
+    span: 'md:col-span-4 aspect-[4/3]',
+  },
+  {
+    slug: 'beauty-personal-services',
+    label: 'Bridal & Styling',
+    image: '/images/studios/studio-nandini-bridal.jpg',
+    span: 'md:col-span-4 aspect-[4/3]',
+  },
+];
 
 export default function HomeClientPreview() {
   const [categories, setCategories] = useState<any[]>([]);
@@ -54,138 +62,186 @@ export default function HomeClientPreview() {
 
   if (loading) {
     return (
-      <div className="space-y-8 animate-pulse">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-          {Array.from({ length: 10 }).map((_, idx) => (
-            <div key={idx} className="h-28 rounded-2xl bg-sand" />
-          ))}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10 animate-pulse py-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="h-72 rounded-3xl bg-sand" />
+          <div className="h-72 rounded-3xl bg-sand" />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {Array.from({ length: 3 }).map((_, idx) => (
-            <div key={idx} className="h-80 rounded-2xl bg-sand" />
-          ))}
+          <div className="h-80 rounded-2xl bg-sand" />
+          <div className="h-80 rounded-2xl bg-sand" />
+          <div className="h-80 rounded-2xl bg-sand" />
         </div>
       </div>
     );
   }
 
   return (
-    <div className="space-y-14">
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5">
-        {categories.map((cat) => {
-          const meta = CATEGORY_ICON_MAP[cat.slug] ?? {
-            icon: Sparkles,
-            tone: 'bg-indigo-50 text-brand border-indigo-200/60',
-          };
-          const IconComponent = meta.icon;
-          return (
+    <div className="space-y-0">
+      {/* Horizontal Category Pill Rail + Indore Corridors */}
+      <section className="border-y border-border bg-sand/40 py-5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-2.5 overflow-x-auto no-scrollbar">
+          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted shrink-0 pr-2">
+            Verticals
+          </span>
+          {categories.map((cat) => (
             <Link
               key={cat._id}
               href={`/vendors?category=${encodeURIComponent(cat.slug)}`}
-              className="group bg-surface border border-border rounded-2xl p-4 hover:border-brand/50 hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3"
+              className="px-4 py-2 rounded-full bg-white border border-border text-xs font-medium text-ink hover:bg-ink hover:text-white hover:border-ink transition-colors whitespace-nowrap shrink-0"
             >
-              <div className={`w-10 h-10 rounded-xl border flex items-center justify-center ${meta.tone}`}>
-                <IconComponent className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="font-serif font-semibold text-base text-ink group-hover:text-brand leading-snug">
-                  {cat.name}
-                </h3>
-                <p className="text-xs text-muted mt-1">{cat.subcategories?.length ?? 0} specialties</p>
-              </div>
+              {cat.name}
             </Link>
-          );
-        })}
-      </div>
-
-      {localities.length > 0 && (
-        <div className="bg-gradient-to-r from-sand via-amber-50/60 to-sand border border-border rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-marigold-soft text-marigold-dark flex items-center justify-center shrink-0">
-              <MapPin className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="font-serif text-xl font-semibold text-ink">Indore Launch Corridors</h3>
-              <p className="text-xs text-muted mt-0.5">Pinpoint verified studios &amp; zero-surcharge neighborhoods across the city</p>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {localities.map((loc) => (
-              <Link
-                key={loc._id}
-                href={`/vendors?city=Indore&locality=${encodeURIComponent(loc.name)}`}
-                className="px-3.5 py-1.5 rounded-full bg-surface border border-border text-xs font-semibold text-ink hover:border-brand hover:text-brand shadow-2xs transition-colors"
-              >
-                {loc.name}
-              </Link>
-            ))}
-          </div>
+          ))}
         </div>
-      )}
+      </section>
 
-      <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-widest text-marigold">Curated Showcase</span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">Featured &amp; Verified Studios</h2>
-            <p className="text-sm text-muted mt-1">Only KYC-verified vendors with authentic work appear on Sarthak</p>
+      {/* Bento Photographic Categories */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-24 space-y-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-2">
+            <span className="eyebrow">Explore by Craft</span>
+            <h2 className="font-serif text-3xl sm:text-5xl font-normal text-ink leading-[1.08]">
+              Curated disciplines for every event.
+            </h2>
           </div>
-          <Link href="/vendors" className="text-sm font-semibold text-brand hover:underline shrink-0">
-            Explore Full Directory &rarr;
+          <Link
+            href="/categories"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-marigold transition-colors shrink-0"
+          >
+            All 10 categories
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {vendors.map((v) => (
-            <VendorCard key={v._id} vendor={v} />
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+          {FEATURED_CATEGORY_PHOTOS.map((tile) => (
+            <Link
+              key={tile.slug}
+              href={`/vendors?category=${encodeURIComponent(tile.slug)}`}
+              className={`group relative rounded-3xl overflow-hidden bg-sand ${tile.span}`}
+            >
+              <img
+                src={tile.image}
+                alt={tile.label}
+                loading="lazy"
+                className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-700 ease-out"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+              <div className="absolute inset-x-6 bottom-5 flex items-end justify-between gap-3 text-white">
+                <h3 className="font-serif text-xl sm:text-2xl font-medium leading-tight">{tile.label}</h3>
+                <span className="w-9 h-9 rounded-full bg-white/95 text-ink flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <ArrowUpRight className="w-4 h-4" />
+                </span>
+              </div>
+            </Link>
           ))}
         </div>
-      </div>
 
-      {/* Inspiration Visual Showcase Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
-        <div className="relative rounded-3xl overflow-hidden min-h-[280px] group border border-border">
-          <img
-            src="/images/studios/studio-narmada-decor.jpg"
-            alt="Weddings & Social Celebrations"
-            className="w-full h-full object-cover absolute inset-0 group-hover:scale-105 transition-transform duration-700"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/15" />
-          <div className="relative z-10 p-7 sm:p-8 flex flex-col justify-end h-full text-white space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-widest text-amber-300">Weddings &amp; Celebrations</span>
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold">Mandap, Decor &amp; Candid Stories</h3>
-            <p className="text-xs sm:text-sm text-stone-200 max-w-md">
-              Build one unified celebration timeline, lock dates transactionally, and track milestone payments across photographers, decorators, and caterers.
+        {/* Indore Hubs Index */}
+        {localities.length > 0 && (
+          <div className="pt-8 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted shrink-0">
+              Indore Neighborhoods
             </p>
-            <div className="pt-2">
-              <Link href="/vendors?category=decoration-design" className="inline-block px-4 py-2 rounded-xl bg-marigold hover:bg-amber-600 text-xs font-semibold">
-                Explore Wedding Artisans &rarr;
-              </Link>
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+              {localities.map((loc) => (
+                <Link
+                  key={loc._id}
+                  href={`/vendors?city=Indore&locality=${encodeURIComponent(loc.name)}`}
+                  className="text-sm font-medium text-ink hover:text-marigold underline-offset-4 hover:underline transition-colors"
+                >
+                  {loc.name}
+                </Link>
+              ))}
             </div>
           </div>
-        </div>
+        )}
+      </section>
 
-        <div className="relative rounded-3xl overflow-hidden min-h-[280px] group border border-border">
-          <img
-            src="/images/editorial-corporate-summit.jpg"
-            alt="Corporate Events & Summits"
-            className="w-full h-full object-cover absolute inset-0 group-hover:scale-105 transition-transform duration-700"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/55 to-brand-dark/20" />
-          <div className="relative z-10 p-7 sm:p-8 flex flex-col justify-end h-full text-white space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-widest text-amber-300">Corporate &amp; Summits</span>
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold">Conferences, Galas &amp; AV Production</h3>
-            <p className="text-xs sm:text-sm text-indigo-100 max-w-md">
-              Create an organization workspace, compare itemized GST quotations side-by-side, and collaborate seamlessly with procurement teammates.
-            </p>
-            <div className="pt-2">
-              <Link href="/vendors?category=sound-lighting-equipment" className="inline-block px-4 py-2 rounded-xl bg-white text-brand hover:bg-indigo-50 text-xs font-semibold">
-                Browse Production Teams &rarr;
-              </Link>
+      {/* High-Contrast Obsidian Featured Studios Band */}
+      <section className="bg-brand-dark text-white py-20 sm:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-300">
+                Verified Directory
+              </span>
+              <h2 className="font-serif text-3xl sm:text-5xl font-normal leading-[1.08]">
+                Featured <em className="italic text-stone-300">Indore</em> Studios
+              </h2>
             </div>
+            <Link
+              href="/vendors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/25 text-white hover:bg-white hover:text-ink text-xs font-semibold transition-colors shrink-0"
+            >
+              Browse full directory
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-11">
+            {vendors.map((v) => (
+              <VendorCard key={v._id} vendor={v} tone="dark" />
+            ))}
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* Editorial Collections Split */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-20 sm:pt-28">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Link
+            href="/vendors?category=decoration-design"
+            className="group relative rounded-[2rem] overflow-hidden min-h-[380px] flex flex-col justify-end p-8 sm:p-10 text-white"
+          >
+            <img
+              src="/images/studios/studio-kabir-sangeet.jpg"
+              alt="Weddings and Sangeet Nights"
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+            <div className="relative z-10 space-y-2 max-w-md">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-300">
+                Weddings &amp; Sangeet
+              </span>
+              <h3 className="font-serif text-3xl sm:text-4xl font-normal leading-tight">
+                Craft multi-day celebrations without chaos.
+              </h3>
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold pt-2 group-hover:translate-x-1 transition-transform">
+                Explore wedding artisans
+                <ArrowRight className="w-4 h-4" />
+              </span>
+            </div>
+          </Link>
+
+          <Link
+            href="/vendors?category=sound-lighting-equipment"
+            className="group relative rounded-[2rem] overflow-hidden min-h-[380px] flex flex-col justify-end p-8 sm:p-10 text-white"
+          >
+            <img
+              src="/images/editorial-corporate-summit.jpg"
+              alt="Corporate Events and Summits"
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+            <div className="relative z-10 space-y-2 max-w-md">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-300">
+                Corporate &amp; Summits
+              </span>
+              <h3 className="font-serif text-3xl sm:text-4xl font-normal leading-tight">
+                Production teams built for stage &amp; scale.
+              </h3>
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold pt-2 group-hover:translate-x-1 transition-transform">
+                Browse AV &amp; production
+                <ArrowRight className="w-4 h-4" />
+              </span>
+            </div>
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

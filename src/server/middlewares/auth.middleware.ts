@@ -1,16 +1,9 @@
-import type { FastifyRequest } from 'fastify';
+import type { ApiRequest } from '../types/http.js';
 import { ObjectId } from 'mongodb';
 import { AppError, MESSAGES } from '../constants/messages.js';
 import { PERMISSIONS, PLATFORM_ROLES } from '../constants/roles.js';
 import { verifyAccessToken } from '../helpers/token.helper.js';
 import { col } from '../models/collections.js';
-import type {
-  BookingDoc,
-  ConversationDoc,
-  EventDoc,
-  OrganizationMemberDoc,
-  VendorProfileDoc,
-} from '../models/types.js';
 
 export interface AuthContext {
   userId: ObjectId;
@@ -22,30 +15,11 @@ export interface AuthContext {
   sessionId: ObjectId | null;
 }
 
-declare module 'fastify' {
-  interface FastifyRequest {
-    auth?: AuthContext;
-    validatedBody?: unknown;
-    validatedQuery?: unknown;
-    validatedParams?: unknown;
-    vendorContext?: VendorProfileDoc;
-    vendorMembership?: OrganizationMemberDoc | null;
-    eventContext?: EventDoc;
-    bookingContext?: BookingDoc;
-    conversationContext?: ConversationDoc;
-    uploadedFile?: {
-      originalName: string;
-      mimeType: string;
-      buffer: Buffer;
-    };
-  }
-}
-
-export function extractBearerToken(request: FastifyRequest): string | null {
+export function extractBearerToken(request: ApiRequest): string | null {
   const header = request.headers.authorization;
   if (header?.startsWith('Bearer ')) return header.slice(7).trim();
   const cookies = request.cookies as Record<string, string> | undefined;
-  return cookies?.sarthak_access_token ?? null;
+  return cookies?.AAYOJAN_access_token ?? null;
 }
 
 export async function resolveAuthContext(token: string, overrideOrgId: string | null = null): Promise<AuthContext> {
@@ -110,7 +84,7 @@ export async function resolveAuthContext(token: string, overrideOrgId: string | 
   };
 }
 
-export async function requireAuth(request: FastifyRequest): Promise<void> {
+export async function requireAuth(request: ApiRequest): Promise<void> {
   const token = extractBearerToken(request);
   if (!token) throw AppError.unauthorized(MESSAGES.AUTH_REQUIRED);
   const orgHeader = request.headers['x-organization-id'];
@@ -123,7 +97,7 @@ export async function requireAuth(request: FastifyRequest): Promise<void> {
   }
 }
 
-export async function optionalAuth(request: FastifyRequest): Promise<void> {
+export async function optionalAuth(request: ApiRequest): Promise<void> {
   const token = extractBearerToken(request);
   if (!token) return;
   const orgHeader = request.headers['x-organization-id'];
@@ -144,7 +118,7 @@ export function hasPermission(auth: AuthContext | undefined, permission: string)
 }
 
 export function requirePermission(permission: string) {
-  return async (request: FastifyRequest): Promise<void> => {
+  return async (request: ApiRequest): Promise<void> => {
     if (!request.auth) await requireAuth(request);
     if (!request.auth || !hasPermission(request.auth, permission)) {
       throw AppError.forbidden(`Missing required permission: ${permission}`);

@@ -1,4 +1,4 @@
-import type { FastifyInstance } from 'fastify';
+import type { ApiRouter } from '../../types/http.js';
 import { FrontendEngagementController } from '../../controllers/frontend/engagement.controller.js';
 import { optionalAuth, requireAuth } from '../../middlewares/auth.middleware.js';
 import { pipeline, requireConversationParticipant } from '../../middlewares/policy.middleware.js';
@@ -13,7 +13,7 @@ import {
   sendMessageSchema,
 } from '../../validators/frontend/engagement.validator.js';
 
-export async function frontendEngagementRoutes(app: FastifyInstance) {
+export async function frontendEngagementRoutes(app: ApiRouter) {
   app.get('/conversations', { preHandler: pipeline(requireAuth) }, FrontendEngagementController.listConversations);
   app.post(
     '/conversations',

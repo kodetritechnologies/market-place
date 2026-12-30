@@ -1,4 +1,4 @@
-import type { FastifyReply, FastifyRequest } from 'fastify';
+import type { ApiReply, ApiRequest } from '../../types/http.js';
 import { sendSuccess } from '../../helpers/response.helper.js';
 import {
   listUserNotifications,
@@ -8,16 +8,16 @@ import {
 import { getUserFavorites, toggleUserFavorite } from '../../services/frontend/user.service.js';
 
 export const FrontendUserController = {
-  getFavorites: async (request: FastifyRequest, reply: FastifyReply) => {
+  getFavorites: async (request: ApiRequest, reply: ApiReply) => {
     return sendSuccess(reply, await getUserFavorites(request.auth!));
   },
 
-  toggleFavorite: async (request: FastifyRequest, reply: FastifyReply) => {
+  toggleFavorite: async (request: ApiRequest, reply: ApiReply) => {
     const params = request.params as { vendorId: string };
     return sendSuccess(reply, await toggleUserFavorite(request.auth!, params.vendorId));
   },
 
-  listNotifications: async (request: FastifyRequest, reply: FastifyReply) => {
+  listNotifications: async (request: ApiRequest, reply: ApiReply) => {
     const q = request.query as { page?: number; limit?: number; unread_only?: string };
     return sendSuccess(
       reply,
@@ -29,12 +29,12 @@ export const FrontendUserController = {
     );
   },
 
-  markRead: async (request: FastifyRequest, reply: FastifyReply) => {
+  markRead: async (request: ApiRequest, reply: ApiReply) => {
     const params = request.params as { id: string };
     return sendSuccess(reply, await markNotificationRead(request.auth!.userId.toHexString(), params.id));
   },
 
-  markAllRead: async (request: FastifyRequest, reply: FastifyReply) => {
+  markAllRead: async (request: ApiRequest, reply: ApiReply) => {
     return sendSuccess(reply, await markAllNotificationsRead(request.auth!.userId.toHexString()));
   },
 };

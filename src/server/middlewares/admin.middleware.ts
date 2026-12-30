@@ -1,10 +1,10 @@
-import type { FastifyRequest } from 'fastify';
+import type { ApiRequest } from '../types/http.js';
 import { AppError, MESSAGES } from '../constants/messages.js';
 import { PLATFORM_ROLES } from '../constants/roles.js';
 import { AuthContext, hasPermission, requireAuth } from './auth.middleware.js';
 
 export function requireAdmin(permission?: string) {
-  return async (request: FastifyRequest): Promise<void> => {
+  return async (request: ApiRequest): Promise<void> => {
     if (!request.auth) await requireAuth(request);
     const auth = request.auth!;
     const isAdminRole =

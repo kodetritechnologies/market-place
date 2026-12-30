@@ -1,5 +1,5 @@
-const ADMIN_TOKEN_KEY = 'sarthak_admin_access_token';
-const ADMIN_REFRESH_KEY = 'sarthak_admin_refresh_token';
+const ADMIN_TOKEN_KEY = 'AAYOJAN_admin_access_token';
+const ADMIN_REFRESH_KEY = 'AAYOJAN_admin_refresh_token';
 
 export const adminSessionStore = {
   getAccessToken(): string | null {

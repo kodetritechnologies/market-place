@@ -1,4 +1,4 @@
-import type { FastifyInstance } from 'fastify';
+import type { ApiRouter } from '../../types/http.js';
 import { AdminVendorController } from '../../controllers/admin/vendor.controller.js';
 import { PERMISSIONS } from '../../constants/roles.js';
 import { requireAdmin } from '../../middlewares/admin.middleware.js';
@@ -11,7 +11,7 @@ import {
   adminVerificationDecisionSchema,
 } from '../../validators/admin/admin.validator.js';
 
-export async function adminVendorRoutes(app: FastifyInstance) {
+export async function adminVendorRoutes(app: ApiRouter) {
   app.get(
     '/',
     { preHandler: pipeline(requireAuth, requireAdmin(), validateQuery(adminVendorQuerySchema)) },

@@ -1,4 +1,4 @@
-import type { FastifyRequest } from 'fastify';
+import type { ApiRequest } from '../types/http.js';
 import { AppError } from '../constants/messages.js';
 
 const ALLOWED_UPLOAD_MIME = new Set([
@@ -9,7 +9,7 @@ const ALLOWED_UPLOAD_MIME = new Set([
   'application/pdf',
 ]);
 
-export async function parseMultipartUpload(request: FastifyRequest): Promise<void> {
+export async function parseMultipartUpload(request: ApiRequest): Promise<void> {
   const file = await request.file();
   if (!file) throw AppError.badRequest('No file uploaded');
   if (!ALLOWED_UPLOAD_MIME.has(file.mimetype)) {

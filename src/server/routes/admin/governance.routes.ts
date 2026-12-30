@@ -1,4 +1,4 @@
-import type { FastifyInstance } from 'fastify';
+import type { ApiRouter } from '../../types/http.js';
 import { PERMISSIONS } from '../../constants/roles.js';
 import { AdminGovernanceController } from '../../controllers/admin/governance.controller.js';
 import { requireAdmin } from '../../middlewares/admin.middleware.js';
@@ -15,7 +15,7 @@ import {
   adminUpdateTicketSchema,
 } from '../../validators/admin/admin.validator.js';
 
-export async function adminGovernanceRoutes(app: FastifyInstance) {
+export async function adminGovernanceRoutes(app: ApiRouter) {
   app.get('/reviews', { preHandler: pipeline(requireAuth, requireAdmin(PERMISSIONS.ADMIN_MODERATE), validateQuery(adminPaginationQuerySchema)) }, AdminGovernanceController.listReviews);
   app.patch('/reviews/:id/moderate', { preHandler: pipeline(requireAuth, requireAdmin(PERMISSIONS.ADMIN_MODERATE), validateBody(adminModerateItemSchema)) }, AdminGovernanceController.moderateReview);
 

@@ -269,7 +269,7 @@ export async function createDirectBooking(
         inclusions: pkg?.inclusions ?? [service.description],
         exclusions: pkg?.exclusions ?? [],
         deliverables: pkg?.deliverables ?? [],
-        terms: pkg?.terms ?? service.pricing_disclosures ?? 'Standard Sarthak event booking terms apply.',
+        terms: pkg?.terms ?? service.pricing_disclosures ?? 'Standard AAYOJAN event booking terms apply.',
         cancellation_policy: 'Refund tiers calculated as per days prior to event date.',
       },
       commissionRateBps,

@@ -1,4 +1,4 @@
-import type { FastifyReply, FastifyRequest } from 'fastify';
+import type { ApiReply, ApiRequest } from '../../types/http.js';
 import { sendSuccess } from '../../helpers/response.helper.js';
 import { getBody, getQuery } from '../../middlewares/validation.middleware.js';
 import {
@@ -20,78 +20,78 @@ import {
 } from '../../services/admin/governance.service.js';
 
 export const AdminGovernanceController = {
-  listReviews: async (request: FastifyRequest, reply: FastifyReply) => {
+  listReviews: async (request: ApiRequest, reply: ApiReply) => {
     const q = getQuery<{ page?: number; limit?: number; status?: string }>(request);
     return sendSuccess(reply, await listAdminReviews(q));
   },
 
-  moderateReview: async (request: FastifyRequest, reply: FastifyReply) => {
+  moderateReview: async (request: ApiRequest, reply: ApiReply) => {
     const params = request.params as { id: string };
     const body = getBody<any>(request);
     return sendSuccess(reply, await moderateAdminReview(request.auth!, params.id, body));
   },
 
-  listPortfolio: async (request: FastifyRequest, reply: FastifyReply) => {
+  listPortfolio: async (request: ApiRequest, reply: ApiReply) => {
     const q = getQuery<{ page?: number; limit?: number; status?: string }>(request);
     return sendSuccess(reply, await listAdminPortfolio(q));
   },
 
-  moderatePortfolio: async (request: FastifyRequest, reply: FastifyReply) => {
+  moderatePortfolio: async (request: ApiRequest, reply: ApiReply) => {
     const params = request.params as { id: string };
     const body = getBody<any>(request);
     return sendSuccess(reply, await moderateAdminPortfolio(request.auth!, params.id, body));
   },
 
-  listDisputes: async (request: FastifyRequest, reply: FastifyReply) => {
+  listDisputes: async (request: ApiRequest, reply: ApiReply) => {
     const q = getQuery<{ page?: number; limit?: number; status?: string }>(request);
     return sendSuccess(reply, await listAdminDisputes(q));
   },
 
-  updateDispute: async (request: FastifyRequest, reply: FastifyReply) => {
+  updateDispute: async (request: ApiRequest, reply: ApiReply) => {
     const params = request.params as { id: string };
     const body = getBody<any>(request);
     return sendSuccess(reply, await updateAdminDispute(request.auth!, params.id, body));
   },
 
-  listTickets: async (request: FastifyRequest, reply: FastifyReply) => {
+  listTickets: async (request: ApiRequest, reply: ApiReply) => {
     const q = getQuery<{ page?: number; limit?: number; status?: string }>(request);
     return sendSuccess(reply, await listAdminSupportTickets(q));
   },
 
-  updateTicket: async (request: FastifyRequest, reply: FastifyReply) => {
+  updateTicket: async (request: ApiRequest, reply: ApiReply) => {
     const params = request.params as { id: string };
     const body = getBody<any>(request);
     return sendSuccess(reply, await updateAdminSupportTicket(request.auth!, params.id, body));
   },
 
-  listCms: async (_request: FastifyRequest, reply: FastifyReply) => {
+  listCms: async (_request: ApiRequest, reply: ApiReply) => {
     return sendSuccess(reply, await listAdminCms());
   },
 
-  upsertCms: async (request: FastifyRequest, reply: FastifyReply) => {
+  upsertCms: async (request: ApiRequest, reply: ApiReply) => {
     const body = getBody<any>(request);
     return sendSuccess(reply, await upsertAdminCms(request.auth!, body));
   },
 
-  broadcast: async (request: FastifyRequest, reply: FastifyReply) => {
+  broadcast: async (request: ApiRequest, reply: ApiReply) => {
     const body = getBody<any>(request);
     return sendSuccess(reply, await broadcastAdminNotification(request.auth!, body));
   },
 
-  listAuditLogs: async (request: FastifyRequest, reply: FastifyReply) => {
+  listAuditLogs: async (request: ApiRequest, reply: ApiReply) => {
     const q = getQuery<{ page?: number; limit?: number }>(request);
     return sendSuccess(reply, await listAdminAuditLogs(q));
   },
 
-  listRoles: async (_request: FastifyRequest, reply: FastifyReply) => {
+  listRoles: async (_request: ApiRequest, reply: ApiReply) => {
     return sendSuccess(reply, await listAdminRoles());
   },
 
-  listSettings: async (_request: FastifyRequest, reply: FastifyReply) => {
+  listSettings: async (_request: ApiRequest, reply: ApiReply) => {
     return sendSuccess(reply, await listAdminSettings());
   },
 
-  updateSetting: async (request: FastifyRequest, reply: FastifyReply) => {
+  updateSetting: async (request: ApiRequest, reply: ApiReply) => {
     const body = getBody<any>(request);
     return sendSuccess(reply, await updateAdminSetting(request.auth!, body));
   },

@@ -57,8 +57,8 @@ export function AdminSidebar() {
       {/* Pinned Brand Header */}
       <div className="h-14 px-4 bg-[#090416] border-b border-purple-500/20 flex items-center justify-between gap-2 shrink-0">
         <img
-          src="/admin/images/sarthak-logo.png"
-          alt="Sarthak"
+          src="/admin/images/aayojan-logo.svg"
+          alt="AAYOJAN"
           className="h-8 w-auto block"
         />
         <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-orange-500/15 text-orange-300 border border-orange-400/25 shrink-0">

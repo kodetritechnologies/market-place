@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import { formatINR } from '@/lib/admin/format';
@@ -377,7 +377,7 @@ export function CategoryRateBarChart({ categories }: { categories: CategoryMetri
           <div className="bg-[#0B061B] border border-border/80 rounded-xl p-3">
             <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-56 overflow-visible" role="img" aria-label="Category base rate vertical column graph">
               <defs>
-                <linearGradient id="colGradSarthak" x1="0" y1="0" x2="0" y2="1">
+                <linearGradient id="colGradAAYOJAN" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#F97316" />
                   <stop offset="50%" stopColor="#A855F7" />
                   <stop offset="100%" stopColor="#5B21B6" />
@@ -420,7 +420,7 @@ export function CategoryRateBarChart({ categories }: { categories: CategoryMetri
                       width={barW}
                       height={barH}
                       rx={6}
-                      fill={isHover ? 'url(#colGradHover)' : 'url(#colGradSarthak)'}
+                      fill={isHover ? 'url(#colGradHover)' : 'url(#colGradAAYOJAN)'}
                       opacity={hoveredIdx !== null && !isHover ? 0.65 : 1}
                     />
                     <text
