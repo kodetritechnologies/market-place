@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 
 export function Footer() {
   return (
-    <footer className="bg-brand-dark text-stone-300 mt-24 overflow-hidden">
+    <footer className="bg-brand-dark text-[#EFE6EA] mt-24 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-16 border-b border-white/10">
           <div className="md:col-span-5 space-y-5">

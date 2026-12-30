@@ -34,7 +34,7 @@ export const authService = {
     full_name: string;
     email: string;
     mobile: string;
-    password: string;
+    password?: string;
     account_type: 'customer_individual' | 'customer_business' | 'individual_vendor' | 'vendor_company';
     organization_name?: string;
     city_name?: string;
@@ -57,7 +57,16 @@ export const authService = {
   },
 
   async verifyOtp(target: string, purpose: 'register' | 'login' | 'verify_contact', code: string) {
-    return apiRequest('/auth/otp/verify', { method: 'POST', body: { target, purpose, code } });
+    const data = await apiRequest<{
+      access_token?: string;
+      refresh_token?: string;
+      user?: UserSessionPayload;
+      verified?: boolean;
+    }>('/auth/otp/verify', { method: 'POST', body: { target, purpose, code } });
+    if (data.access_token) {
+      sessionStore.setTokens(data.access_token, data.refresh_token);
+    }
+    return data;
   },
 
   async me() {

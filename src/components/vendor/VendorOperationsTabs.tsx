@@ -107,7 +107,7 @@ export function VendorOperationsTabs({
       <div className="space-y-4">
         <h3 className="font-serif text-xl font-semibold">Marketplace Lead Requests ({leads.length})</h3>
         {quoteLeadId && (
-          <form onSubmit={handleSubmitQuote} className="bg-indigo-50/70 border border-brand/30 rounded-2xl p-5 space-y-3">
+          <form onSubmit={handleSubmitQuote} className="bg-sand/80 border border-ink/20 rounded-2xl p-5 space-y-3">
             <div className="flex justify-between">
               <h4 className="font-semibold text-brand">Send Itemized Quotation</h4>
               <button type="button" onClick={() => setQuoteLeadId('')} className="text-xs underline">Cancel</button>

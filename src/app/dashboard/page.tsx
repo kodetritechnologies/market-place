@@ -124,12 +124,13 @@ function CustomerDashboardContent() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-ink">Welcome back, {user.full_name}</h1>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-border">
+        <div className="space-y-1">
+          <span className="eyebrow">Customer Workspace</span>
+          <h1 className="font-serif text-2xl sm:text-4xl font-medium text-ink">Welcome back, {user.full_name}</h1>
           <p className="text-sm text-muted">Coordinate celebrations, review itemized quotes, and track milestones.</p>
         </div>
-        <Link href="/vendors" className="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl bg-brand text-white text-xs font-semibold shrink-0">
+        <Link href="/vendors" className="btn-primary text-xs px-5 py-2.5 w-full sm:w-auto shrink-0">
           + Discover Indore Vendors
         </Link>
       </div>
@@ -137,10 +138,10 @@ function CustomerDashboardContent() {
       {toast && <ToastBanner message={toast.msg} type={toast.type} onClose={() => setToast(null)} />}
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <KpiCard label="Planned Events" value={events.length} />
-        <KpiCard label="Active Bookings" value={bookings.length} />
-        <KpiCard label="Quotes Received" value={quotations.length} />
-        <KpiCard label="Alerts & Messages" value={notifications.filter((n) => !n.read_at).length + conversations.length} />
+        <KpiCard label="Planned Events" value={events.length} tone="accent" />
+        <KpiCard label="Active Bookings" value={bookings.length} tone="verified" />
+        <KpiCard label="Quotes Received" value={quotations.length} tone="neutral" />
+        <KpiCard label="Alerts & Messages" value={notifications.filter((n) => !n.read_at).length + conversations.length} tone="neutral" />
       </div>
 
       <div className="flex gap-2 overflow-x-auto no-scrollbar border-b border-border pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
@@ -157,8 +158,8 @@ function CustomerDashboardContent() {
             key={k}
             type="button"
             onClick={() => setTab(k)}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 ${
-              tab === k ? 'bg-brand text-white' : 'bg-surface border border-border text-muted hover:text-ink'
+            className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+              tab === k ? 'bg-ink text-canvas' : 'bg-surface border border-border text-muted hover:text-ink hover:border-ink/30'
             }`}
           >
             {label}
@@ -215,7 +216,7 @@ function CustomerDashboardContent() {
       {tab === 'bookings' && (
         <div className="space-y-4">
           {reviewTarget && (
-            <div className="bg-indigo-50 border border-brand/30 rounded-2xl p-5 space-y-3">
+            <div className="bg-sand border border-ink/20 rounded-2xl p-5 space-y-3">
               <div className="flex justify-between">
                 <h4 className="font-semibold text-brand">Submit Verified Review for {reviewTarget.booking_number}</h4>
                 <button type="button" onClick={() => setReviewTarget(null)} className="text-xs underline">Cancel</button>
@@ -385,7 +386,7 @@ function CustomerDashboardContent() {
                 type="button"
                 onClick={() => void openConversation(c)}
                 className={`w-full text-left p-3 rounded-xl border text-xs ${
-                  selectedConv?._id === c._id ? 'border-brand bg-indigo-50' : 'border-border bg-canvas'
+                  selectedConv?._id === c._id ? 'border-ink bg-sand' : 'border-border bg-canvas'
                 }`}
               >
                 <p className="font-semibold flex items-center gap-1.5">
@@ -456,7 +457,7 @@ function CustomerDashboardContent() {
             </button>
           </div>
           {notifications.map((n) => (
-            <div key={n._id} className={`border rounded-xl p-4 ${n.read_at ? 'bg-surface border-border' : 'bg-indigo-50/70 border-brand/30'}`}>
+            <div key={n._id} className={`border rounded-xl p-4 ${n.read_at ? 'bg-surface border-border' : 'bg-marigold-soft border-marigold/30'}`}>
               <p className="font-semibold text-sm text-ink">{n.title}</p>
               <p className="text-xs text-muted mt-0.5">{n.message}</p>
             </div>

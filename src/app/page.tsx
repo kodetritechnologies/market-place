@@ -3,14 +3,16 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Star } from 'lucide-react';
 import { HeroSearchBar } from '@/components/common/HeroSearchBar';
 import HomeClientPreview from '@/components/common/HomeClientPreview';
+import { RevealOnScroll } from '@/components/ui/MotionPrimitives';
 
 export default function HomePage() {
   return (
     <div className="bg-canvas text-ink">
-      {/* 1. Gallery-White Asymmetric Editorial Hero */}
+      {/* 1. Clean Warm Editorial Hero */}
+      <div className="bg-surface-elevated/60 border-b border-border/60">
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-16 sm:pt-14 sm:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         <div className="lg:col-span-6 space-y-7 animate-fade-up">
-          <div className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-marigold">
+          <div className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-marigold-dark">
             <span className="w-6 h-px bg-marigold" aria-hidden="true" />
             Indore&apos;s Curated Event Marketplace
           </div>
@@ -44,16 +46,16 @@ export default function HomePage() {
         </div>
 
         {/* Right: Full-Color Asymmetric Editorial Photo Collage */}
-        <div className="lg:col-span-6 animate-fade-up-delay-1">
+        <div className="lg:col-span-6 animate-soft-scale">
           <div className="grid grid-cols-12 gap-3 sm:gap-4 items-stretch">
             {/* Main Tall Frame */}
-            <div className="col-span-7 relative rounded-[2rem] overflow-hidden aspect-[4/5] bg-sand shadow-lift">
+            <div className="col-span-7 relative rounded-[2rem] overflow-hidden aspect-[4/5] bg-sand shadow-lift group">
               <img
                 src="/images/hero-indore-celebration.jpg"
                 alt="Evening wedding courtyard celebration in Indore"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
-              <div className="absolute inset-x-4 bottom-4 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 shadow-soft flex items-center justify-between gap-2">
+              <div className="absolute inset-x-4 bottom-4 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 shadow-soft flex items-center justify-between gap-2 animate-float-soft">
                 <div className="min-w-0">
                   <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-marigold">Indore Launch</p>
                   <p className="font-serif text-sm font-semibold text-ink truncate">Curated Celebrations</p>
@@ -85,8 +87,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </div>
 
-      {/* 2. Dynamic Sections (Categories + Dark Contrast Featured Studios + Split Collections) */}
+      {/* 2. Dynamic Sections (Categories + Colorful Featured Studios + Split Collections) */}
       <HomeClientPreview />
 
       {/* 3. Editorial Process — Hairline-Ruled, Zero Heavy Boxes */}
@@ -124,34 +127,41 @@ export default function HomePage() {
               title: 'Atomic Date Locks',
               desc: 'Reserve your date with transactional holds that prevent double-booking conflicts and lock your agreed contract terms.',
             },
-          ].map((item) => (
-            <div key={item.num} className="space-y-4">
-              <span className="font-serif italic text-3xl text-marigold">{item.num}</span>
+          ].map((item, idx) => (
+            <RevealOnScroll key={item.num} delayMs={idx * 90} className="space-y-4">
+              <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-marigold-soft border border-marigold/25 text-marigold-dark font-serif italic text-lg font-semibold">
+                {item.num}
+              </span>
               <h3 className="font-serif text-2xl font-medium text-ink">{item.title}</h3>
               <p className="text-sm text-muted leading-relaxed max-w-sm">{item.desc}</p>
-            </div>
+            </RevealOnScroll>
           ))}
         </div>
       </section>
 
-      {/* 4. Minimalist Vendor CTA Band */}
+      {/* 4. Solid Anchor Vendor CTA Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-8">
-        <div className="rounded-[2.25rem] bg-sand border border-border p-8 sm:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="rounded-[2.25rem] bg-brand text-white p-8 sm:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-lift">
           <div className="lg:col-span-8 space-y-3">
-            <span className="eyebrow">For Studios &amp; Agencies</span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-normal text-ink leading-[1.08]">
+            <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-200">
+              For Studios &amp; Agencies
+            </span>
+            <h2 className="font-serif text-3xl sm:text-5xl font-normal text-white leading-[1.08]">
               Your craft deserves a calmer way to manage bookings.
             </h2>
-            <p className="text-sm sm:text-base text-muted max-w-xl leading-relaxed">
+            <p className="text-sm sm:text-base text-white/75 max-w-xl leading-relaxed">
               Receive qualified Indore leads, lock crew calendars, send GST-ready quotations, and track milestone payouts in one workspace.
             </p>
           </div>
           <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
-            <Link href="/register" className="btn-primary">
+            <Link href="/register" className="btn-accent">
               List Your Studio
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link href="/dashboard" className="btn-secondary">
+            <Link
+              href="/dashboard"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-white/30 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+            >
               Plan an Event
             </Link>
           </div>

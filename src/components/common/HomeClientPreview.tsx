@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { marketplaceService } from '@/services/marketplace.service';
 import { VendorCard } from '@/components/common/VendorCard';
+import { RevealOnScroll } from '@/components/ui/MotionPrimitives';
 
 const FEATURED_CATEGORY_PHOTOS = [
   {
@@ -78,8 +79,8 @@ export default function HomeClientPreview() {
 
   return (
     <div className="space-y-0">
-      {/* Horizontal Category Pill Rail + Indore Corridors */}
-      <section className="border-y border-border bg-sand/40 py-5">
+      {/* Clean Unified Category Pill Rail */}
+      <section className="border-b border-border bg-white py-5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-2.5 overflow-x-auto no-scrollbar">
           <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted shrink-0 pr-2">
             Verticals
@@ -88,7 +89,7 @@ export default function HomeClientPreview() {
             <Link
               key={cat._id}
               href={`/vendors?category=${encodeURIComponent(cat.slug)}`}
-              className="px-4 py-2 rounded-full bg-white border border-border text-xs font-medium text-ink hover:bg-ink hover:text-white hover:border-ink transition-colors whitespace-nowrap shrink-0"
+              className="px-4 py-2 rounded-full bg-surface-elevated border border-border text-xs font-medium text-ink hover:bg-brand hover:text-white hover:border-brand transition-colors whitespace-nowrap shrink-0"
             >
               {cat.name}
             </Link>
@@ -115,26 +116,27 @@ export default function HomeClientPreview() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
-          {FEATURED_CATEGORY_PHOTOS.map((tile) => (
-            <Link
-              key={tile.slug}
-              href={`/vendors?category=${encodeURIComponent(tile.slug)}`}
-              className={`group relative rounded-3xl overflow-hidden bg-sand ${tile.span}`}
-            >
-              <img
-                src={tile.image}
-                alt={tile.label}
-                loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-700 ease-out"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
-              <div className="absolute inset-x-6 bottom-5 flex items-end justify-between gap-3 text-white">
-                <h3 className="font-serif text-xl sm:text-2xl font-medium leading-tight">{tile.label}</h3>
-                <span className="w-9 h-9 rounded-full bg-white/95 text-ink flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                  <ArrowUpRight className="w-4 h-4" />
-                </span>
-              </div>
-            </Link>
+          {FEATURED_CATEGORY_PHOTOS.map((tile, idx) => (
+            <RevealOnScroll key={tile.slug} delayMs={idx * 60} className={tile.span}>
+              <Link
+                href={`/vendors?category=${encodeURIComponent(tile.slug)}`}
+                className="group relative block w-full h-full rounded-3xl overflow-hidden bg-sand hover-lift hover:shadow-lift"
+              >
+                <img
+                  src={tile.image}
+                  alt={tile.label}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-700 ease-out"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+                <div className="absolute inset-x-6 bottom-5 flex items-end justify-between gap-3 text-white">
+                  <h3 className="font-serif text-xl sm:text-2xl font-medium leading-tight">{tile.label}</h3>
+                  <span className="w-9 h-9 rounded-full bg-white/95 text-ink flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
+                </div>
+              </Link>
+            </RevealOnScroll>
           ))}
         </div>
 
@@ -159,21 +161,19 @@ export default function HomeClientPreview() {
         )}
       </section>
 
-      {/* High-Contrast Obsidian Featured Studios Band */}
-      <section className="bg-brand-dark text-white py-20 sm:py-28">
+      {/* Warm Cream Featured Studios Band */}
+      <section className="bg-sand/75 border-y border-border py-20 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
-              <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-300">
-                Verified Directory
-              </span>
-              <h2 className="font-serif text-3xl sm:text-5xl font-normal leading-[1.08]">
-                Featured <em className="italic text-stone-300">Indore</em> Studios
+              <span className="eyebrow">Verified Directory</span>
+              <h2 className="font-serif text-3xl sm:text-5xl font-normal text-ink leading-[1.08]">
+                Featured <em className="italic text-marigold">Indore</em> Studios
               </h2>
             </div>
             <Link
               href="/vendors"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/25 text-white hover:bg-white hover:text-ink text-xs font-semibold transition-colors shrink-0"
+              className="btn-secondary text-xs px-5 py-2.5 shrink-0"
             >
               Browse full directory
               <ArrowRight className="w-3.5 h-3.5" />
@@ -181,8 +181,10 @@ export default function HomeClientPreview() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-11">
-            {vendors.map((v) => (
-              <VendorCard key={v._id} vendor={v} tone="dark" />
+            {vendors.map((v, idx) => (
+              <RevealOnScroll key={v._id} delayMs={idx * 70}>
+                <VendorCard vendor={v} tone="light" />
+              </RevealOnScroll>
             ))}
           </div>
         </div>

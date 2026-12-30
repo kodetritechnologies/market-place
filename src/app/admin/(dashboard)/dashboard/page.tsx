@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -20,7 +20,9 @@ export default function AdminDashboardPage() {
     dashboardService.getFullTelemetry().then(setTelemetry).catch(() => null);
   }, []);
 
-  if (!telemetry?.overview) return <div className="text-sm text-muted">Loading overview telemetry...</div>;
+  if (!telemetry?.overview) {
+    return <div className="text-sm text-muted">Loading overview telemetry...</div>;
+  }
 
   const { overview: data, reports, bookings, vendors, quotations } = telemetry;
   const m = data.metrics;
@@ -31,19 +33,20 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-surface border border-border rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-ink">Platform Executive Overview</h1>
-          <p className="text-xs text-muted mt-0.5">
+      <div className="bg-surface border border-border rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-soft">
+        <div className="space-y-1">
+          <span className="eyebrow">Executive Governance</span>
+          <h1 className="font-serif text-2xl sm:text-3xl font-medium text-ink">Platform Executive Overview</h1>
+          <p className="text-xs text-muted">
             Indore Marketplace Liquidity, KYC Pipeline, Category Telemetry &amp; Commission Ledger
           </p>
         </div>
         {m.pending_verifications > 0 && (
           <Link
-            href="/verification"
-            className="px-4 py-2 rounded-xl bg-orange-500/15 text-orange-300 border border-orange-400/35 hover:bg-orange-500/25 text-xs font-semibold transition-colors shrink-0"
+            href="/admin/verification"
+            className="btn-accent text-xs px-4 py-2.5 shrink-0"
           >
-            Review {m.pending_verifications} Pending KYC Submissions &rarr;
+            Review {m.pending_verifications} Pending KYC &rarr;
           </Link>
         )}
       </div>
@@ -53,30 +56,30 @@ export default function AdminDashboardPage() {
           label="Verified GMV"
           value={formatINR(m.gmv_verified_paise)}
           sub={`Contracted volume: ${formatINR(contractedPaise)}`}
-          tone="emerald"
+          tone="verified"
         />
         <StatCard
           label="Commissions Accrued"
           value={formatINR(m.commission_accrued_paise)}
           sub="Platform marketplace fee"
-          tone="purple"
+          tone="accent"
         />
         <StatCard
           label="Approved Vendors"
           value={`${m.approved_vendors} / ${m.total_vendors}`}
           sub={`${m.pending_verifications} in KYC queue`}
-          tone="orange"
+          tone="accent"
         />
         <StatCard
-          label="Bookings Confirmed / Done"
+          label="Confirmed / Done"
           value={m.confirmed_bookings + m.completed_bookings}
           sub={`${m.total_bookings} total orders`}
-          tone="sky"
+          tone="neutral"
         />
-        <StatCard label="Total Users" value={m.total_users} sub="Customers, vendors & ops" tone="purple" />
-        <StatCard label="Active Events" value={m.total_events} sub="Planned workspaces" tone="sky" />
-        <StatCard label="Open Disputes" value={m.open_disputes} sub="Escalations requiring review" tone="orange" />
-        <StatCard label="Support Tickets" value={m.open_support_tickets} sub="Open help desk queue" tone="emerald" />
+        <StatCard label="Total Users" value={m.total_users} sub="Customers, vendors & ops" tone="neutral" />
+        <StatCard label="Active Events" value={m.total_events} sub="Planned workspaces" tone="neutral" />
+        <StatCard label="Open Disputes" value={m.open_disputes} sub="Escalations requiring review" tone="danger" />
+        <StatCard label="Support Tickets" value={m.open_support_tickets} sub="Open help desk queue" tone="verified" />
       </div>
 
       {/* Executive Trajectory & Category Graphs */}
@@ -103,10 +106,10 @@ export default function AdminDashboardPage() {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-surface border border-border rounded-2xl p-5 space-y-3 shadow-sm">
+        <div className="bg-surface border border-border rounded-2xl p-5 space-y-3 shadow-soft">
           <div className="flex items-center justify-between">
-            <h2 className="font-bold text-sm text-ink">Recent Bookings</h2>
-            <Link href="/bookings" className="text-[11px] font-semibold text-accent-light hover:underline">
+            <h2 className="font-serif text-base font-medium text-ink">Recent Bookings</h2>
+            <Link href="/admin/bookings" className="text-[11px] font-semibold text-marigold-dark hover:underline">
               View All &rarr;
             </Link>
           </div>
@@ -114,11 +117,11 @@ export default function AdminDashboardPage() {
             {data.recent_bookings?.map((b: any) => (
               <div
                 key={b._id}
-                className="flex justify-between items-center text-xs bg-[#161030] border border-border/80 px-3.5 py-2.5 rounded-xl"
+                className="flex justify-between items-center text-xs bg-surface-elevated border border-border px-3.5 py-2.5 rounded-xl"
               >
                 <div>
-                  <span className="font-mono font-semibold text-purple-300">{b.booking_number}</span>
-                  <span className="ml-2.5 text-slate-300 tabular-nums">{formatINR(b.price_snapshot?.total_paise)}</span>
+                  <span className="font-mono font-semibold text-marigold-dark">{b.booking_number}</span>
+                  <span className="ml-2.5 text-ink tabular-nums">{formatINR(b.price_snapshot?.total_paise)}</span>
                 </div>
                 <AdminStatusBadge status={b.booking_status} />
               </div>
@@ -126,10 +129,10 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="bg-surface border border-border rounded-2xl p-5 space-y-3 shadow-sm">
+        <div className="bg-surface border border-border rounded-2xl p-5 space-y-3 shadow-soft">
           <div className="flex items-center justify-between">
-            <h2 className="font-bold text-sm text-ink">Latest Governance Audit Trail</h2>
-            <Link href="/audit" className="text-[11px] font-semibold text-accent-light hover:underline">
+            <h2 className="font-serif text-base font-medium text-ink">Latest Governance Audit Trail</h2>
+            <Link href="/admin/audit" className="text-[11px] font-semibold text-marigold-dark hover:underline">
               Audit Logs &rarr;
             </Link>
           </div>
@@ -137,7 +140,7 @@ export default function AdminDashboardPage() {
             {data.recent_audit_logs?.map((log: any) => (
               <div
                 key={log._id}
-                className="flex justify-between items-center text-xs bg-[#161030] border border-border/80 px-3.5 py-2.5 rounded-xl gap-2"
+                className="flex justify-between items-center text-xs bg-surface-elevated border border-border px-3.5 py-2.5 rounded-xl gap-2"
               >
                 <div className="min-w-0">
                   <span className="font-mono font-semibold text-ink">{log.action}</span>

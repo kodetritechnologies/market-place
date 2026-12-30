@@ -140,18 +140,19 @@ export default function VendorStudioPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       {vendor && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-border">
+          <div className="space-y-1">
+            <span className="eyebrow">Vendor Studio</span>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="font-serif text-2xl sm:text-3xl font-bold text-ink">{vendor.display_name}</h1>
+              <h1 className="font-serif text-2xl sm:text-4xl font-medium text-ink">{vendor.display_name}</h1>
               <StatusBadge status={vendor.verification_status} />
             </div>
-            <p className="text-sm text-muted mt-0.5">
+            <p className="text-sm text-muted">
               Role: <strong className="text-ink">{user.active_org_role || 'Owner'}</strong> · {vendor.primary_city_name}
             </p>
           </div>
           {vendor.verification_status === 'approved' && (
-            <Link href={`/vendors/${vendor.slug}`} className="w-fit px-4 py-2 rounded-xl border border-brand text-brand text-xs font-semibold shrink-0">
+            <Link href={`/vendors/${vendor.slug}`} className="btn-secondary text-xs px-4 py-2 w-fit shrink-0">
               View Public Storefront &rarr;
             </Link>
           )}
@@ -161,8 +162,8 @@ export default function VendorStudioPage() {
       {toast && <ToastBanner message={toast.msg} type={toast.type} onClose={() => setToast(null)} />}
 
       {vendor && vendor.verification_status !== 'approved' && (
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-sm text-amber-900">
-          <ShieldAlert className="w-5 h-5 shrink-0 mt-0.5" />
+        <div className="bg-marigold-soft border border-marigold/30 rounded-2xl p-4 flex items-start gap-3 text-sm text-marigold-dark">
+          <ShieldAlert className="w-5 h-5 shrink-0 mt-0.5 text-marigold" />
           <div>
             <strong>Verification Status: {vendor.verification_status.replace(/_/g, ' ')}.</strong> Public listing stays hidden until approved by AAYOJAN Admins.
           </div>
@@ -171,11 +172,11 @@ export default function VendorStudioPage() {
 
       {kpis && (
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-          <KpiCard label="Total Bookings" value={kpis.total_bookings} />
-          <KpiCard label="Confirmed" value={kpis.confirmed_bookings} />
-          <KpiCard label="Collected Gross" value={formatINR(kpis.gross_collected_paise)} />
-          <KpiCard label="Net Payable" value={formatINR(kpis.net_payable_paise)} />
-          <KpiCard label="CRM Clients" value={kpis.crm_customers_count} />
+          <KpiCard label="Total Bookings" value={kpis.total_bookings} tone="neutral" />
+          <KpiCard label="Confirmed" value={kpis.confirmed_bookings} tone="verified" />
+          <KpiCard label="Collected Gross" value={formatINR(kpis.gross_collected_paise)} tone="accent" />
+          <KpiCard label="Net Payable" value={formatINR(kpis.net_payable_paise)} tone="verified" />
+          <KpiCard label="CRM Clients" value={kpis.crm_customers_count} tone="neutral" />
         </div>
       )}
 

@@ -27,7 +27,7 @@ export function VendorCard({
   return (
     <Link
       href={`/vendors/${vendor.slug || vendor._id}`}
-      className={`group transition-all duration-300 ${
+      className={`group hover-lift ${
         view === 'list' ? 'flex flex-col sm:flex-row gap-5 items-stretch' : 'flex flex-col gap-3.5'
       }`}
     >

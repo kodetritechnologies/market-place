@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { AdminAuthContext } from '@/context/AdminAuthContext';
@@ -31,13 +31,19 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
     return res.user;
   }, []);
 
+  const loginWithOtp = useCallback(async (identifier: string, code: string) => {
+    const res = await adminAuthService.verifyOtp(identifier, code);
+    setAdmin(res.user);
+    return res.user;
+  }, []);
+
   const logout = useCallback(async () => {
     await adminAuthService.logout();
     setAdmin(null);
   }, []);
 
   return (
-    <AdminAuthContext.Provider value={{ admin, loading, login, logout }}>
+    <AdminAuthContext.Provider value={{ admin, loading, login, loginWithOtp, logout }}>
       {children}
     </AdminAuthContext.Provider>
   );

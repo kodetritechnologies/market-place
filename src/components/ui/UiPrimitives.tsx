@@ -4,6 +4,12 @@ import React from 'react';
 import { getInitials } from '@/lib/format';
 import { X } from 'lucide-react';
 
+/**
+ * AAYOJAN Unified UI Primitives
+ * Single component library shared by Customer Marketplace, Vendor Studio, and Admin Console.
+ * Uses CSS custom-property semantic tokens so light and dark (.admin-theme) modes stay in harmony.
+ */
+
 export function StatusBadge({
   status,
   className = '',
@@ -13,20 +19,26 @@ export function StatusBadge({
 }) {
   const s = (status || 'unknown').toLowerCase();
   const styles: Record<string, string> = {
-    approved: 'bg-emerald-50/90 text-emerald-900 border-emerald-200/90',
-    confirmed: 'bg-emerald-50/90 text-emerald-900 border-emerald-200/90',
-    completed: 'bg-indigo-50/90 text-brand border-indigo-200/80',
-    verified: 'bg-emerald-50/90 text-emerald-900 border-emerald-200/90',
-    active: 'bg-emerald-50/90 text-emerald-900 border-emerald-200/90',
-    accepted: 'bg-sky-50/90 text-sky-900 border-sky-200/90',
-    submitted: 'bg-marigold-soft text-marigold-dark border-amber-200/90',
-    under_review: 'bg-marigold-soft text-marigold-dark border-amber-200/90',
-    awaiting_payment: 'bg-marigold-soft text-marigold-dark border-amber-200/90',
-    awaiting_vendor: 'bg-marigold-soft text-marigold-dark border-amber-200/90',
-    more_info_required: 'bg-orange-50 text-orange-900 border-orange-200/90',
-    rejected: 'bg-rose-50 text-rose-900 border-rose-200/90',
-    cancelled: 'bg-rose-50 text-rose-900 border-rose-200/90',
-    suspended: 'bg-rose-50 text-rose-900 border-rose-200/90',
+    approved: 'bg-verified-soft text-verified border-verified/25',
+    confirmed: 'bg-verified-soft text-verified border-verified/25',
+    verified: 'bg-verified-soft text-verified border-verified/25',
+    active: 'bg-verified-soft text-verified border-verified/25',
+    processed: 'bg-verified-soft text-verified border-verified/25',
+    resolved: 'bg-verified-soft text-verified border-verified/25',
+    completed: 'bg-brand text-[#FAF7F2] border-brand',
+    accepted: 'bg-sand text-ink border-ink/20',
+    submitted: 'bg-marigold-soft text-marigold-dark border-marigold/30',
+    under_review: 'bg-marigold-soft text-marigold-dark border-marigold/30',
+    awaiting_payment: 'bg-marigold-soft text-marigold-dark border-marigold/30',
+    awaiting_vendor: 'bg-marigold-soft text-marigold-dark border-marigold/30',
+    tentative: 'bg-marigold-soft text-marigold-dark border-marigold/30',
+    open: 'bg-marigold-soft text-marigold-dark border-marigold/30',
+    investigating: 'bg-marigold-soft text-marigold-dark border-marigold/30',
+    more_info_required: 'bg-marigold-soft text-marigold border-marigold/40',
+    rejected: 'bg-danger-soft text-danger border-danger/25',
+    cancelled: 'bg-danger-soft text-danger border-danger/25',
+    suspended: 'bg-danger-soft text-danger border-danger/25',
+    flagged: 'bg-danger-soft text-danger border-danger/25',
     draft: 'bg-sand text-muted border-border',
   };
 
@@ -49,26 +61,45 @@ export function StudioMonogram({ name, size = 'md' }: { name?: string | null; si
   };
   return (
     <div
-      className={`${sizes[size]} bg-brand text-amber-100 font-serif font-semibold flex items-center justify-center shrink-0 border border-brand-light/40 shadow-soft`}
+      className={`${sizes[size]} bg-brand-dark text-[#FAF8F4] font-serif font-semibold flex items-center justify-center shrink-0 border border-marigold/40 shadow-soft`}
     >
       {getInitials(name)}
     </div>
   );
 }
 
+export type KpiTone = 'neutral' | 'accent' | 'verified' | 'danger' | 'purple' | 'orange' | 'emerald' | 'sky';
+
 export function KpiCard({
   label,
   value,
   hint,
+  tone = 'neutral',
 }: {
   label: string;
   value: string | number;
   hint?: string;
+  tone?: KpiTone;
 }) {
+  // Clean solid accent lines unified across Customer, Vendor & Admin
+  const topBarClass: Record<KpiTone, string> = {
+    neutral: 'bg-brand/25',
+    accent: 'bg-marigold',
+    verified: 'bg-verified',
+    danger: 'bg-danger',
+    purple: 'bg-brand/40',
+    orange: 'bg-marigold',
+    emerald: 'bg-verified',
+    sky: 'bg-muted/40',
+  };
+
   return (
-    <div className="bg-surface border border-border/90 rounded-2xl p-4 sm:p-5 shadow-soft min-w-0">
+    <div className="relative bg-surface border border-border rounded-2xl p-4 sm:p-5 shadow-soft min-w-0 overflow-hidden transition-colors hover:border-ink/25">
+      <div className={`absolute top-0 inset-x-0 h-[2px] ${topBarClass[tone]}`} />
       <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">{label}</p>
-      <p className="mt-2 text-xl sm:text-2xl font-serif font-bold text-ink break-words tabular-nums">{value}</p>
+      <p className="mt-2 text-xl sm:text-2xl font-serif font-semibold text-ink break-words tabular-nums">
+        {value}
+      </p>
       {hint && <p className="mt-1 text-xs text-muted leading-snug">{hint}</p>}
     </div>
   );
@@ -85,9 +116,9 @@ export function ToastBanner({
 }) {
   if (!message) return null;
   const tones = {
-    info: 'bg-indigo-50/90 text-brand border-indigo-200/80',
-    success: 'bg-emerald-50/90 text-emerald-950 border-emerald-200/90',
-    error: 'bg-rose-50/95 text-rose-950 border-rose-200/90',
+    info: 'bg-sand text-ink border-border',
+    success: 'bg-verified-soft text-verified border-verified/30',
+    error: 'bg-danger-soft text-danger border-danger/30',
   };
   return (
     <div
@@ -100,11 +131,48 @@ export function ToastBanner({
           type="button"
           onClick={onClose}
           aria-label="Dismiss message"
-          className="p-1 rounded-lg hover:bg-black/5 shrink-0 transition-colors"
+          className="p-1 rounded-lg hover:bg-black/10 shrink-0 transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
       )}
+    </div>
+  );
+}
+
+export function PageHeader({
+  eyebrow,
+  title,
+  description,
+  actions,
+}: {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  actions?: React.ReactNode;
+}) {
+  return (
+    <div className="bg-surface border border-border rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-soft">
+      <div className="space-y-1 min-w-0">
+        {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+        <h1 className="font-serif text-2xl sm:text-3xl font-medium text-ink leading-tight">{title}</h1>
+        {description && <p className="text-xs sm:text-sm text-muted leading-relaxed">{description}</p>}
+      </div>
+      {actions && <div className="flex flex-wrap items-center gap-2.5 shrink-0">{actions}</div>}
+    </div>
+  );
+}
+
+export function SectionCard({
+  children,
+  className = '',
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={`bg-surface border border-border rounded-2xl p-5 sm:p-6 shadow-soft ${className}`}>
+      {children}
     </div>
   );
 }

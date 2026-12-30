@@ -255,7 +255,7 @@ export function VendorServicesAndPortfolio({
         </div>
 
         {pkgTargetId && (
-          <form onSubmit={handleCreatePackage} className="bg-indigo-50/70 border border-brand/30 rounded-2xl p-5 space-y-3">
+          <form onSubmit={handleCreatePackage} className="bg-sand/80 border border-ink/20 rounded-2xl p-5 space-y-3">
             <div className="flex justify-between items-center">
               <h4 className="font-semibold text-brand">Add Package Tier</h4>
               <button type="button" onClick={() => setPkgTargetId('')} className="text-xs underline">Cancel</button>

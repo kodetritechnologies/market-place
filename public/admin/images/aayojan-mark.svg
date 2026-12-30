@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="Aayojan">
-  <rect width="128" height="128" rx="28" fill="#111114"/>
+  <rect width="128" height="128" rx="28" fill="#D84A2F"/>
   <path
     d="M64 23 L95 98 H81.5 L74.2 79.5 H53.8 L46.5 98 H33 L64 23 Z M64 47.5 L57.5 67.5 H70.5 L64 47.5 Z"
-    fill="#FAF8F4"
+    fill="#FFFFFF"
     fill-rule="evenodd"
     clip-rule="evenodd"
   />
-  <path d="M64 85.5 L69 90.5 L64 95.5 L59 90.5 Z" fill="#C84B31"/>
+  <path d="M64 85.5 L69.5 91 L64 96.5 L58.5 91 Z" fill="#FDE68A"/>
 </svg>

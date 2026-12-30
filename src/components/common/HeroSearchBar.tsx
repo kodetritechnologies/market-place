@@ -55,7 +55,7 @@ export function HeroSearchBar() {
       <button
         type="submit"
         aria-label="Search studios"
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3.5 rounded-2xl sm:rounded-full bg-marigold hover:bg-marigold-dark text-white text-sm font-semibold transition-colors shrink-0"
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl sm:rounded-full bg-marigold hover:bg-marigold-dark text-white text-sm font-semibold transition-colors shrink-0"
       >
         <Search className="w-4 h-4" />
         <span>Search</span>

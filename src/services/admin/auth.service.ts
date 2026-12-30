@@ -20,6 +20,22 @@ export const adminAuthService = {
     return data;
   },
 
+  async requestOtp(identifier: string) {
+    return adminApiRequest<{ sent: boolean; debug_otp?: string }>('/admin/auth/otp/request', {
+      method: 'POST',
+      body: { identifier },
+    });
+  },
+
+  async verifyOtp(identifier: string, code: string) {
+    const data = await adminApiRequest<{ access_token: string; refresh_token: string; user: AdminUserPayload }>(
+      '/admin/auth/otp/verify',
+      { method: 'POST', body: { identifier, code } }
+    );
+    adminSessionStore.setTokens(data.access_token, data.refresh_token);
+    return data;
+  },
+
   me: () => adminApiRequest<AdminUserPayload>('/admin/auth/me'),
 
   async logout() {

@@ -39,7 +39,7 @@ export default function GuidePage() {
               className="bg-surface border border-border rounded-2xl p-6 sm:p-8 space-y-4 shadow-soft hover:border-brand/25 transition-colors"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-brand font-semibold uppercase tracking-wide text-[11px]">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-marigold-soft text-marigold-dark font-semibold uppercase tracking-wide text-[11px]">
                   <BookOpen className="w-3.5 h-3.5" />
                   {art.category}
                 </span>

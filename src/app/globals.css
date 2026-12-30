@@ -2,30 +2,75 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  /* Atelier Editorial Palette — Crisp Gallery White, Obsidian & Terracotta */
-  --color-canvas: 255 255 255;       /* #FFFFFF Pure Gallery White */
-  --color-surface: 255 255 255;      /* #FFFFFF */
-  --color-sand: 244 242 237;         /* #F4F2ED Soft Warm Plaster */
-  --color-ink: 17 17 20;             /* #111114 Deep Obsidian */
-  --color-muted: 102 100 108;        /* #66646C Editorial Taupe */
-  --color-border: 229 227 222;       /* #E5E3DE Hairline Stone */
+/* ============================================================================
+   AAYOJAN UNIFIED DESIGN SYSTEM — CLEAN WARM BRAND (NON-GRADIENT)
+   One confident brand color (Vermilion Coral #D84A2F), Deep Plum-Charcoal
+   anchor (#2B1922), clean sunlit ivory canvas (#FFFCF8), and Emerald trust.
+   Zero rainbow gradients — built to look handcrafted, warm, and real.
+   ============================================================================ */
 
-  /* Brand & Accent */
-  --color-brand: 17 17 20;           /* #111114 Obsidian */
-  --color-brand-light: 39 39 46;     /* #27272E */
-  --color-brand-dark: 10 10 13;      /* #0A0A0D */
-  --color-marigold: 200 75 49;       /* #C84B31 Editorial Vermilion / Terracotta */
-  --color-marigold-dark: 158 55 33;  /* #9E3721 */
+:root {
+  --color-canvas: 255 252 248;           /* #FFFCF8 Warm Clean Off-White */
+  --color-surface: 255 255 255;          /* #FFFFFF Pure White Card */
+  --color-surface-elevated: 251 245 238; /* #FBF5EE Soft Warm Tint */
+  --color-sidebar: 43 25 34;             /* #2B1922 Deep Plum-Charcoal */
+  --color-sand: 247 239 230;             /* #F7EFE6 Subtle Warm Sand */
+  --color-ink: 35 23 28;                 /* #23171C Warm Deep Ink */
+  --color-muted: 108 92 98;              /* #6C5C62 Calm Warm Gray */
+  --color-border: 234 224 214;           /* #EAE0D6 Subtle Hairline */
+
+  /* Deep Anchor Brand */
+  --color-brand: 43 25 34;               /* #2B1922 Deep Plum-Charcoal */
+  --color-brand-light: 66 41 53;         /* #422935 Hover */
+  --color-brand-dark: 32 18 25;          /* #201219 Footer */
+
+  /* Primary Energetic Brand Accent: Solid Vermilion Coral */
+  --color-marigold: 216 74 47;           /* #D84A2F Vermilion Coral */
+  --color-marigold-light: 230 99 73;     /* #E66349 */
+  --color-marigold-dark: 185 58 34;      /* #B93A22 Hover / AA Text */
+  --color-marigold-soft: 253 241 237;    /* #FDF1ED Soft Coral Tint */
+
+  /* Secondary Warm Highlight (used sparingly for stars & featured badges) */
+  --color-gold: 180 116 14;              /* #B4740E Warm Amber Gold */
+  --color-gold-soft: 255 244 224;        /* #FFF4E0 Soft Saffron Tint */
+
+  /* Trust / Verified */
+  --color-verified: 21 128 61;           /* #15803D Forest Emerald */
+  --color-verified-soft: 236 253 243;    /* #ECFDF3 */
+
+  /* Destructive */
+  --color-danger: 190 18 60;             /* #BE123C Rose */
+  --color-danger-soft: 255 241 242;      /* #FFF1F2 */
+
+  --radius-card: 1rem;
+  --radius-control: 0.75rem;
 }
 
 .admin-theme {
-  color-scheme: dark;
-  --color-canvas: 8 5 20;
-  --color-surface: 17 12 36;
-  --color-ink: 248 250 252;
-  --color-muted: 148 163 184;
-  --color-border: 37 27 71;
+  color-scheme: light;
+  --color-canvas: 250 248 245;           /* #FAF8F5 Clean Warm Admin Canvas */
+  --color-surface: 255 255 255;          /* #FFFFFF Crisp White Cards */
+  --color-surface-elevated: 247 239 230; /* #F7EFE6 Subtle Panel */
+  --color-sidebar: 43 25 34;             /* #2B1922 Deep Plum-Charcoal Rail */
+  --color-sand: 247 239 230;
+  --color-ink: 35 23 28;
+  --color-muted: 108 92 98;
+  --color-border: 234 224 214;
+
+  --color-brand: 43 25 34;
+  --color-brand-light: 66 41 53;
+  --color-brand-dark: 32 18 25;
+  --color-marigold: 216 74 47;
+  --color-marigold-light: 230 99 73;
+  --color-marigold-dark: 185 58 34;
+  --color-marigold-soft: 253 241 237;
+
+  --color-gold: 180 116 14;
+  --color-gold-soft: 255 244 224;
+  --color-verified: 21 128 61;
+  --color-verified-soft: 236 253 243;
+  --color-danger: 190 18 60;
+  --color-danger-soft: 255 241 242;
 }
 
 @layer base {
@@ -54,7 +99,7 @@
 
 @layer components {
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-marigold;
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-marigold-dark;
   }
 
   .card-editorial {
@@ -75,11 +120,11 @@
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-surface border border-border text-ink text-sm font-semibold hover:border-ink/40 hover:bg-sand/60 active:scale-[0.98] transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-surface border border-border text-ink text-sm font-semibold hover:border-ink/40 hover:bg-sand/70 active:scale-[0.98] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed;
   }
 
   .input-field {
-    @apply w-full px-4 py-2.5 rounded-xl border border-border bg-sand/50 text-sm text-ink placeholder:text-muted/80 focus:bg-surface focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/10 transition-colors;
+    @apply w-full px-4 py-2.5 rounded-xl border border-border bg-white text-sm text-ink placeholder:text-muted/80 focus:border-marigold focus:outline-none focus:ring-2 focus:ring-marigold/15 transition-colors;
   }
 }
 
@@ -94,18 +139,90 @@
   }
 }
 
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes softScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .animate-fade-up {
   animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-fade-up-delay-1 {
-  animation: fadeUp 0.65s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeUp 0.65s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUp 0.7s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out both;
+}
+
+.animate-soft-scale {
+  animation: softScaleIn 0.6s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-soft {
+  animation: floatSoft 5.5s ease-in-out infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hover-lift {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.22s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-3px);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
-  .animate-fade-up-delay-1 {
+  .animate-fade-up-delay-1,
+  .animate-fade-up-delay-2,
+  .animate-fade-in,
+  .animate-soft-scale,
+  .animate-float-soft {
     animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .hover-lift:hover {
+    transform: none !important;
   }
 }
 
@@ -122,12 +239,12 @@
   height: 6px;
 }
 .admin-theme ::-webkit-scrollbar-track {
-  background: #080514;
+  background: rgb(var(--color-canvas));
 }
 .admin-theme ::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.35);
+  background: rgba(43, 25, 34, 0.22);
   border-radius: 9999px;
 }
 .admin-theme ::-webkit-scrollbar-thumb:hover {
-  background: rgba(167, 139, 250, 0.55);
+  background: rgba(216, 74, 47, 0.45);
 }

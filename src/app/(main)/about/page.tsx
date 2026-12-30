@@ -17,7 +17,7 @@ export default function AboutPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="bg-surface border border-border rounded-2xl p-7 space-y-3 shadow-soft">
-          <div className="w-11 h-11 rounded-xl bg-indigo-50 text-brand flex items-center justify-center">
+          <div className="w-11 h-11 rounded-xl bg-marigold-soft text-marigold flex items-center justify-center">
             <Award className="w-5 h-5" />
           </div>
           <h3 className="font-serif text-xl font-bold text-ink">Mandatory KYC Gate</h3>

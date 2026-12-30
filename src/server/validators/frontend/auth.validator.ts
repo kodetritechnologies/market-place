@@ -4,7 +4,7 @@ export const registerSchema = z.object({
   full_name: z.string().trim().min(2).max(120),
   email: z.string().trim().email(),
   mobile: z.string().trim().min(8).max(16),
-  password: z.string().min(6).max(100),
+  password: z.string().min(6).max(100).optional(),
   account_type: z
     .enum(['customer_individual', 'customer_business', 'individual_vendor', 'vendor_company'])
     .default('customer_individual'),

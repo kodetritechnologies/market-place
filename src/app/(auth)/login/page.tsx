@@ -4,22 +4,23 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, KeyRound, ShieldCheck } from 'lucide-react';
-import { DEMO_ACCOUNTS, APP_CONSTANTS } from '@/constants/navigation';
+import { DEMO_ACCOUNTS } from '@/constants/navigation';
 import { useAuth } from '@/hooks/useAuth';
 import { authService } from '@/services/auth.service';
+import { OtpInput } from '@/components/ui/OtpInput';
 import { ToastBanner } from '@/components/ui/UiPrimitives';
 
 export default function LoginPage() {
-  const { login } = useAuth();
+  const { refreshUser } = useAuth();
   const router = useRouter();
-  const [identifier, setIdentifier] = useState('customer@aayojan.kodetri.com');
-  const [password, setPassword] = useState(APP_CONSTANTS.DEMO_PASSWORD);
-  const [otpTarget, setOtpTarget] = useState('');
+  const [target, setTarget] = useState('customer@aayojan.kodetri.com');
   const [otpCode, setOtpCode] = useState('');
+  const [otpSent, setOtpSent] = useState(false);
   const [debugOtp, setDebugOtp] = useState<string | null>(null);
-  const [mode, setMode] = useState<'password' | 'otp'>('password');
+  const [sending, setSending] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   function redirectByUser(u: any) {
     if (u.vendor_profile || u.active_org_role?.includes('vendor') || u.active_org_role === 'company_owner') {
@@ -29,20 +30,41 @@ export default function LoginPage() {
     }
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSendOtp() {
+    if (!target.trim()) {
+      setError('Please enter your registered email or mobile number');
+      return;
+    }
+    setSending(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const channel = target.includes('@') ? 'email' : 'mobile';
+      const res = await authService.requestOtp(target.trim(), channel, 'login');
+      setOtpSent(true);
+      setDebugOtp(res.debug_otp ?? null);
+      setNotice(`6-digit OTP sent to ${target.trim()}.`);
+    } catch (err: any) {
+      setError(err.message || 'Could not send OTP');
+    } finally {
+      setSending(false);
+    }
+  }
+
+  async function handleVerify(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
     setError(null);
     try {
-      if (mode === 'password') {
-        const user = await login(identifier, password);
-        redirectByUser(user);
+      const res = await authService.verifyOtp(target.trim(), 'login', otpCode.trim());
+      if (res.user) {
+        await refreshUser();
+        redirectByUser(res.user);
       } else {
-        const res: any = await authService.verifyOtp(otpTarget, 'login', otpCode);
-        if (res.user) redirectByUser(res.user);
+        setError('No account found for this email or mobile. Please register first.');
       }
     } catch (err: any) {
-      setError(err.message || 'Authentication failed');
+      setError(err.message || 'OTP verification failed');
     } finally {
       setLoading(false);
     }
@@ -52,119 +74,72 @@ export default function LoginPage() {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <div className="lg:col-span-6 bg-surface border border-border rounded-3xl overflow-hidden shadow-soft">
         <div className="bg-brand-dark px-6 sm:px-8 py-5 border-b border-white/10 flex items-center justify-between gap-3">
-          <img src="/images/aayojan-logo.svg" alt="AAYOJAN" className="h-9 sm:h-10 w-auto block" />
+          <img src="/images/aayojan-logo.svg" alt="Aayojan" className="h-9 sm:h-10 w-auto block" />
           <span className="text-[10px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 rounded-full bg-white/[0.08] text-amber-200 border border-white/10 shrink-0">
-            Account Access
+            OTP Login
           </span>
         </div>
 
         <div className="p-6 sm:p-8 space-y-6">
           <div>
-            <h1 className="font-serif text-3xl font-bold text-ink">Sign in to AAYOJAN</h1>
+            <h1 className="font-serif text-3xl font-bold text-ink">Sign in to Aayojan</h1>
             <p className="text-sm text-muted mt-1">
-              Manage your event workspace, bookings, quotes, or vendor studio.
+              Enter your registered email or mobile number to sign in with a one-time password.
             </p>
           </div>
 
-          <div className="flex gap-1.5 bg-canvas p-1 rounded-xl border border-border">
-            <button
-              type="button"
-              onClick={() => setMode('password')}
-              className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-all ${
-                mode === 'password' ? 'bg-surface text-brand shadow-soft' : 'text-muted hover:text-ink'
-              }`}
-            >
-              Password Login
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('otp')}
-              className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-all ${
-                mode === 'otp' ? 'bg-surface text-brand shadow-soft' : 'text-muted hover:text-ink'
-              }`}
-            >
-              OTP Login
-            </button>
-          </div>
-
           {error && <ToastBanner message={error} type="error" onClose={() => setError(null)} />}
+          {notice && <ToastBanner message={notice} type="success" onClose={() => setNotice(null)} />}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {mode === 'password' ? (
-              <>
-                <div>
-                  <label className="block text-xs font-semibold text-ink mb-1.5">Email or Mobile</label>
-                  <input
-                    required
-                    value={identifier}
-                    onChange={(e) => setIdentifier(e.target.value)}
-                    className="input-field"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-ink mb-1.5">Password</label>
-                  <input
-                    required
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="input-field"
-                  />
-                </div>
-              </>
-            ) : (
-              <>
-                <div className="flex gap-2">
-                  <input
-                    required
-                    placeholder="Registered email or mobile"
-                    value={otpTarget}
-                    onChange={(e) => setOtpTarget(e.target.value)}
-                    className="input-field flex-1"
-                  />
-                  <button
-                    type="button"
-                    onClick={async () => {
-                      try {
-                        const res = await authService.requestOtp(
-                          otpTarget,
-                          otpTarget.includes('@') ? 'email' : 'mobile',
-                          'login'
-                        );
-                        if (res.debug_otp) setDebugOtp(res.debug_otp);
-                      } catch (err: any) {
-                        setError(err.message);
-                      }
-                    }}
-                    className="btn-secondary text-xs shrink-0"
-                  >
-                    Send OTP
-                  </button>
-                </div>
-                {debugOtp && (
-                  <p className="text-xs text-verified bg-verified-soft px-3 py-2 rounded-lg font-mono">
-                    Dev OTP code: {debugOtp}
-                  </p>
-                )}
+          <form onSubmit={handleVerify} className="space-y-4">
+            <div>
+              <label className="block text-xs font-semibold text-ink mb-1.5">Email or Mobile</label>
+              <div className="flex gap-2">
                 <input
                   required
-                  placeholder="Enter 6-digit OTP"
-                  value={otpCode}
-                  onChange={(e) => setOtpCode(e.target.value)}
-                  className="input-field"
+                  placeholder="you@example.com or 9826000002"
+                  value={target}
+                  onChange={(e) => {
+                    setTarget(e.target.value);
+                    setOtpSent(false);
+                    setDebugOtp(null);
+                  }}
+                  className="input-field flex-1"
                 />
-              </>
+                <button
+                  type="button"
+                  disabled={sending}
+                  onClick={() => void handleSendOtp()}
+                  className="btn-secondary text-xs shrink-0 px-4"
+                >
+                  {sending ? 'Sending...' : otpSent ? 'Resend OTP' : 'Send OTP'}
+                </button>
+              </div>
+            </div>
+
+            {debugOtp && (
+              <p className="text-xs text-verified bg-verified-soft px-3.5 py-2 rounded-xl font-mono">
+                Dev OTP: <strong>{debugOtp}</strong>
+              </p>
             )}
 
-            <button type="submit" disabled={loading} className="btn-primary w-full py-3">
-              {loading ? 'Signing in...' : 'Sign In'}
+            <div>
+              <label className="block text-xs font-semibold text-ink mb-2">6-Digit OTP</label>
+              <OtpInput value={otpCode} onChange={setOtpCode} />
+            </div>
+
+            <button type="submit" disabled={loading || otpCode.length !== 6} className="btn-primary w-full py-3">
+              {loading ? 'Verifying...' : 'Verify & Sign In'}
               {!loading && <ArrowRight className="w-4 h-4" />}
             </button>
           </form>
 
           <p className="text-xs text-muted text-center">
-            New to AAYOJAN?{' '}
-            <Link href="/register" className="text-brand font-semibold hover:text-marigold-dark underline underline-offset-2">
+            New to Aayojan?{' '}
+            <Link
+              href="/register"
+              className="text-brand font-semibold hover:text-marigold-dark underline underline-offset-2"
+            >
               Create Customer or Vendor Account
             </Link>
           </p>
@@ -180,11 +155,9 @@ export default function LoginPage() {
           <div>
             <h2 className="font-serif text-xl font-bold text-ink">One-Click Demo Identities</h2>
             <p className="text-xs text-muted mt-1 leading-relaxed">
-              Click any seeded account below to populate credentials (
-              <code className="font-mono text-ink bg-surface px-1.5 py-0.5 rounded border border-border">
-                {APP_CONSTANTS.DEMO_PASSWORD}
-              </code>
-              ).
+              Click any account below, click <strong>Send OTP</strong>, and enter{' '}
+              <code className="font-mono text-ink bg-surface px-1.5 py-0.5 rounded border border-border">123456</code>{' '}
+              in development mode.
             </p>
           </div>
         </div>
@@ -195,9 +168,12 @@ export default function LoginPage() {
               key={acc.email}
               type="button"
               onClick={() => {
-                setMode('password');
-                setIdentifier(acc.email);
-                setPassword(APP_CONSTANTS.DEMO_PASSWORD);
+                setTarget(acc.email);
+                setOtpSent(false);
+                setDebugOtp(null);
+                setOtpCode('');
+                setNotice(null);
+                setError(null);
               }}
               className="w-full text-left bg-surface hover:border-brand/40 hover:shadow-soft border border-border rounded-2xl p-3.5 flex items-center justify-between gap-3 transition-all"
             >
@@ -214,7 +190,7 @@ export default function LoginPage() {
 
         <div className="flex items-center gap-2 text-xs text-muted pt-2 border-t border-border/70">
           <ShieldCheck className="w-4 h-4 text-verified shrink-0" />
-          <span>Role-based access controls protect customer, vendor, and admin workspaces.</span>
+          <span>Development uses OTP 123456; production generates a random 6-digit OTP.</span>
         </div>
       </div>
     </div>

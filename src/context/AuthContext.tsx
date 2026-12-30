@@ -12,7 +12,7 @@ export interface AuthContextValue {
     full_name: string;
     email: string;
     mobile: string;
-    password: string;
+    password?: string;
     account_type: 'customer_individual' | 'customer_business' | 'individual_vendor' | 'vendor_company';
     organization_name?: string;
     city_name?: string;

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useEffect, useState } from 'react';
 import { dashboardService } from '@/services/admin/dashboard.service';
@@ -20,7 +20,9 @@ export default function AdminReportsPage() {
     dashboardService.getFullTelemetry().then(setTelemetry).catch(() => null);
   }, []);
 
-  if (!telemetry?.reports) return <div className="text-sm text-muted">Aggregating analytics reports...</div>;
+  if (!telemetry?.reports) {
+    return <div className="text-sm text-muted">Aggregating analytics reports...</div>;
+  }
 
   const { overview, reports, bookings, vendors, quotations } = telemetry;
   const metrics = overview?.metrics;
@@ -41,15 +43,16 @@ export default function AdminReportsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-surface border border-border rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-ink">Analytics &amp; Liquidity Reports</h1>
-          <p className="text-xs text-muted mt-0.5">
+      <div className="bg-surface border border-border rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-soft">
+        <div className="space-y-1">
+          <span className="eyebrow">Intelligence</span>
+          <h1 className="font-serif text-2xl sm:text-3xl font-medium text-ink">Analytics &amp; Liquidity Reports</h1>
+          <p className="text-xs text-muted">
             Revenue curves, category column graphs, vendor review benchmarks, conversion funnels, and raw ledgers
           </p>
         </div>
-        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/15 text-purple-200 border border-purple-500/30 shrink-0">
-          {vendors.length} Vendors Â· {bookings.length} Orders Â· {quotations.length} Quotes
+        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-marigold-soft text-marigold-dark border border-marigold/30 shrink-0 tabular-nums">
+          {vendors.length} Vendors · {bookings.length} Orders · {quotations.length} Quotes
         </span>
       </div>
 
@@ -58,25 +61,25 @@ export default function AdminReportsPage() {
           label="Contracted Order Volume"
           value={formatINR(contractedPaise)}
           sub={`Across ${bookings.length} booking contracts`}
-          tone="emerald"
+          tone="verified"
         />
         <StatCard
           label="Quotation Pipeline Value"
           value={formatINR(quotedPaise)}
           sub={`${quotations.length} itemized active quotes`}
-          tone="orange"
+          tone="accent"
         />
         <StatCard
           label="Marketplace Rating Index"
-          value={`â˜… ${avgRating}`}
+          value={`★ ${avgRating}`}
           sub={`${totalReviews} verified client reviews`}
-          tone="purple"
+          tone="accent"
         />
         <StatCard
           label="Peak Category Tariff"
           value={formatINR(Math.round(peakCategory?.avg_price_paise || 0))}
           sub={peakCategory?.category_name || 'N/A'}
-          tone="sky"
+          tone="neutral"
         />
       </div>
 
@@ -105,7 +108,7 @@ export default function AdminReportsPage() {
       />
 
       <div className="space-y-3">
-        <h2 className="font-bold text-sm text-ink">City Vendor Density</h2>
+        <h2 className="font-serif text-base font-medium text-ink">City Vendor Density</h2>
         <AdminDataTable
           rows={reports.city_breakdown ?? []}
           columns={[
@@ -117,7 +120,7 @@ export default function AdminReportsPage() {
       </div>
 
       <div className="space-y-3">
-        <h2 className="font-bold text-sm text-ink">Category Pricing &amp; Supply</h2>
+        <h2 className="font-serif text-base font-medium text-ink">Category Pricing &amp; Supply</h2>
         <AdminDataTable
           rows={reports.category_breakdown ?? []}
           columns={[
@@ -129,7 +132,7 @@ export default function AdminReportsPage() {
       </div>
 
       <div className="space-y-3">
-        <h2 className="font-bold text-sm text-ink">Booking Funnel by Status</h2>
+        <h2 className="font-serif text-base font-medium text-ink">Booking Funnel by Status</h2>
         <AdminDataTable
           rows={reports.booking_status_breakdown ?? []}
           columns={[

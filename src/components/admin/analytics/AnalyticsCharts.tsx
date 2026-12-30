@@ -47,25 +47,25 @@ export interface VendorMetricRow {
 }
 
 const STATUS_COLORS: Record<string, { stroke: string; dot: string; label: string }> = {
-  confirmed: { stroke: '#10B981', dot: 'bg-emerald-400', label: 'Confirmed' },
-  completed: { stroke: '#8B5CF6', dot: 'bg-violet-400', label: 'Completed' },
-  tentative: { stroke: '#F59E0B', dot: 'bg-amber-400', label: 'Tentative Hold' },
-  pending: { stroke: '#F97316', dot: 'bg-orange-400', label: 'Pending' },
+  confirmed: { stroke: '#0F6E52', dot: 'bg-emerald-400', label: 'Confirmed' },
+  completed: { stroke: '#5B1A2B', dot: 'bg-marigold', label: 'Completed' },
+  tentative: { stroke: '#D97706', dot: 'bg-amber-400', label: 'Tentative Hold' },
+  pending: { stroke: '#D97706', dot: 'bg-marigold', label: 'Pending' },
   cancelled: { stroke: '#F43F5E', dot: 'bg-rose-400', label: 'Cancelled' },
 };
 
-const FALLBACK_PALETTE = ['#38BDF8', '#EC4899', '#A855F7', '#F97316'];
+const FALLBACK_PALETTE = ['#2A171C', '#5B1A2B', '#D97706', '#D97706'];
 
 function compactINR(paise: number): string {
   const rupees = Math.round((paise || 0) / 100);
-  if (rupees >= 100000) return `â‚¹${(rupees / 100000).toFixed(rupees % 100000 === 0 ? 1 : 2).replace(/\.0+$/, '')}L`;
-  if (rupees >= 1000) return `â‚¹${Math.round(rupees / 1000)}k`;
-  return `â‚¹${rupees}`;
+  if (rupees >= 100000) return `₹${(rupees / 100000).toFixed(rupees % 100000 === 0 ? 1 : 2).replace(/\.0+$/, '')}L`;
+  if (rupees >= 1000) return `₹${Math.round(rupees / 1000)}k`;
+  return `₹${rupees}`;
 }
 
 function shortLabel(text: string, max = 11): string {
   const first = text.split('&')[0].trim();
-  return first.length > max ? `${first.slice(0, max - 1)}â€¦` : first;
+  return first.length > max ? `${first.slice(0, max - 1)}…` : first;
 }
 
 function buildSmoothPath(pts: Array<{ x: number; y: number }>): string {
@@ -168,18 +168,18 @@ export function BookingAreaLineGraph({
   const yTicks = [0, 0.25, 0.5, 0.75, 1];
 
   return (
-    <div className="bg-surface border border-border rounded-2xl p-5 space-y-4 shadow-sm">
+    <div className="bg-surface border border-border rounded-2xl p-5 space-y-4 shadow-soft">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-sm font-bold text-ink">Contract Revenue &amp; Order Trajectory Graph</h2>
+          <h2 className="text-sm font-serif font-medium text-ink">Contract Revenue &amp; Order Trajectory Graph</h2>
           <p className="text-xs text-muted mt-0.5">Chronological value progression across bookings and active quotations</p>
         </div>
-        <div className="inline-flex rounded-xl bg-[#0A0518] border border-border p-0.5 text-[11px] font-semibold">
+        <div className="inline-flex rounded-xl bg-canvas border border-border p-0.5 text-[11px] font-semibold">
           <button
             type="button"
             onClick={() => { setMode('cumulative'); setHoveredIdx(null); }}
             className={`px-2.5 py-1 rounded-lg transition-colors ${
-              mode === 'cumulative' ? 'bg-purple-600/80 text-white' : 'text-muted hover:text-ink'
+              mode === 'cumulative' ? 'bg-marigold text-white' : 'text-muted hover:text-ink'
             }`}
           >
             Cumulative Curve
@@ -188,7 +188,7 @@ export function BookingAreaLineGraph({
             type="button"
             onClick={() => { setMode('transactions'); setHoveredIdx(null); }}
             className={`px-2.5 py-1 rounded-lg transition-colors ${
-              mode === 'transactions' ? 'bg-purple-600/80 text-white' : 'text-muted hover:text-ink'
+              mode === 'transactions' ? 'bg-marigold text-white' : 'text-muted hover:text-ink'
             }`}
           >
             Orders &amp; Quotes
@@ -202,17 +202,17 @@ export function BookingAreaLineGraph({
         </div>
       ) : (
         <>
-          <div className="bg-[#0B061B] border border-border/80 rounded-xl p-3">
+          <div className="bg-canvas border border-border/80 rounded-xl p-3">
             <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-56 overflow-visible" role="img" aria-label="Revenue trend area and line graph">
               <defs>
-                <linearGradient id="areaGradViolet" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.45" />
-                  <stop offset="65%" stopColor="#F97316" stopOpacity="0.12" />
-                  <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0.0" />
+                <linearGradient id="areaGradTerracotta" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#5B1A2B" stopOpacity="0.22" />
+                  <stop offset="65%" stopColor="#D97706" stopOpacity="0.08" />
+                  <stop offset="100%" stopColor="#5B1A2B" stopOpacity="0.0" />
                 </linearGradient>
                 <linearGradient id="lineGradBrand" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#A78BFA" />
-                  <stop offset="100%" stopColor="#F97316" />
+                  <stop offset="0%" stopColor="#5B1A2B" />
+                  <stop offset="100%" stopColor="#D97706" />
                 </linearGradient>
               </defs>
 
@@ -226,18 +226,18 @@ export function BookingAreaLineGraph({
                       y1={yPos}
                       x2={W - padR}
                       y2={yPos}
-                      stroke="#251B47"
+                      stroke="#EADCCB"
                       strokeDasharray="3 4"
                       strokeWidth="1"
                     />
-                    <text x={padL - 8} y={yPos + 4} textAnchor="end" fill="#94A3B8" fontSize="10" fontFamily="monospace">
+                    <text x={padL - 8} y={yPos + 4} textAnchor="end" fill="#735960" fontSize="10" fontFamily="monospace">
                       {valLabel}
                     </text>
                   </g>
                 );
               })}
 
-              {coords.length > 1 && <path d={areaPath} fill="url(#areaGradViolet)" />}
+              {coords.length > 1 && <path d={areaPath} fill="url(#areaGradTerracotta)" />}
               {coords.length > 1 && (
                 <path
                   d={linePath}
@@ -268,25 +268,25 @@ export function BookingAreaLineGraph({
                       cx={pt.x}
                       cy={pt.y}
                       r={active ? 7 : 5}
-                      fill={pt.kind === 'Quotation' ? '#F97316' : '#8B5CF6'}
-                      stroke="#F8FAFC"
+                      fill={pt.kind === 'Quotation' ? '#D97706' : '#5B1A2B'}
+                      stroke="#FFFFFF"
                       strokeWidth="2"
                     />
                     <text
                       x={pt.x}
                       y={pt.y - 12}
                       textAnchor="middle"
-                      fill={active ? '#FDBA74' : '#E2E8F0'}
+                      fill={active ? '#D97706' : '#E2E8F0'}
                       fontSize="10"
                       fontWeight="600"
                       fontFamily="monospace"
                     >
                       {compactINR(pt.val)}
                     </text>
-                    <text x={pt.x} y={H - 18} textAnchor="middle" fill="#CBD5E1" fontSize="10" fontWeight="600">
+                    <text x={pt.x} y={H - 18} textAnchor="middle" fill="#5C434A" fontSize="10" fontWeight="600">
                       {pt.dateLabel}
                     </text>
-                    <text x={pt.x} y={H - 5} textAnchor="middle" fill="#64748B" fontSize="9">
+                    <text x={pt.x} y={H - 5} textAnchor="middle" fill="#8C7E73" fontSize="9">
                       {shortLabel(pt.label, 14)}
                     </text>
                   </g>
@@ -296,16 +296,16 @@ export function BookingAreaLineGraph({
           </div>
 
           {activePoint && (
-            <div className="bg-[#161030] border border-border/80 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="bg-surface-elevated border border-border/80 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-2">
-                <span className={`w-2 h-2 rounded-full ${activePoint.kind === 'Quotation' ? 'bg-orange-400' : 'bg-purple-400'}`} />
+                <span className={`w-2 h-2 rounded-full ${activePoint.kind === 'Quotation' ? 'bg-marigold' : 'bg-marigold-light'}`} />
                 <span className="font-mono font-semibold text-ink">{activePoint.label}</span>
                 <span className="text-muted">({activePoint.dateLabel})</span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] uppercase bg-white/5 text-purple-200 border border-purple-500/25">
-                  {activePoint.kind} Â· {activePoint.status}
+                <span className="px-2 py-0.5 rounded-full text-[10px] uppercase bg-sand text-marigold-dark border border-marigold/30">
+                  {activePoint.kind} · {activePoint.status}
                 </span>
               </div>
-              <span className="font-mono font-bold text-orange-300 tabular-nums">{formatINR(activePoint.val)}</span>
+              <span className="font-mono font-bold text-marigold-dark tabular-nums">{formatINR(activePoint.val)}</span>
             </div>
           )}
         </>
@@ -339,30 +339,30 @@ export function CategoryRateBarChart({ categories }: { categories: CategoryMetri
   const inspected = hoveredIdx !== null && sorted[hoveredIdx] ? sorted[hoveredIdx] : sorted[0];
 
   return (
-    <div className="bg-surface border border-border rounded-2xl p-5 space-y-4 shadow-sm">
+    <div className="bg-surface border border-border rounded-2xl p-5 space-y-4 shadow-soft">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-sm font-bold text-ink">Category Base Rate &amp; Supply Graph</h2>
+          <h2 className="text-sm font-serif font-medium text-ink">Category Base Rate &amp; Supply Graph</h2>
           <p className="text-xs text-muted mt-0.5">Vertical tariff distribution and listing counts by vertical</p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="inline-flex rounded-xl bg-[#0A0518] border border-border p-0.5 text-[11px] font-semibold">
+          <div className="inline-flex rounded-xl bg-canvas border border-border p-0.5 text-[11px] font-semibold">
             <button
               type="button"
               onClick={() => setView('column')}
-              className={`px-2.5 py-1 rounded-lg transition-colors ${view === 'column' ? 'bg-purple-600/80 text-white' : 'text-muted hover:text-ink'}`}
+              className={`px-2.5 py-1 rounded-lg transition-colors ${view === 'column' ? 'bg-marigold text-white' : 'text-muted hover:text-ink'}`}
             >
               Column Graph
             </button>
             <button
               type="button"
               onClick={() => setView('horizontal')}
-              className={`px-2.5 py-1 rounded-lg transition-colors ${view === 'horizontal' ? 'bg-purple-600/80 text-white' : 'text-muted hover:text-ink'}`}
+              className={`px-2.5 py-1 rounded-lg transition-colors ${view === 'horizontal' ? 'bg-marigold text-white' : 'text-muted hover:text-ink'}`}
             >
               Rank Bars
             </button>
           </div>
-          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-orange-500/15 text-orange-300 border border-orange-400/25">
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-marigold-soft text-marigold-dark border border-marigold/30">
             {categories.length} Verticals
           </span>
         </div>
@@ -374,17 +374,17 @@ export function CategoryRateBarChart({ categories }: { categories: CategoryMetri
         </div>
       ) : view === 'column' ? (
         <>
-          <div className="bg-[#0B061B] border border-border/80 rounded-xl p-3">
+          <div className="bg-canvas border border-border/80 rounded-xl p-3">
             <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-56 overflow-visible" role="img" aria-label="Category base rate vertical column graph">
               <defs>
                 <linearGradient id="colGradAAYOJAN" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#F97316" />
-                  <stop offset="50%" stopColor="#A855F7" />
-                  <stop offset="100%" stopColor="#5B21B6" />
+                  <stop offset="0%" stopColor="#D97706" />
+                  <stop offset="50%" stopColor="#D97706" />
+                  <stop offset="100%" stopColor="#2A171C" />
                 </linearGradient>
                 <linearGradient id="colGradHover" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#FDBA74" />
-                  <stop offset="100%" stopColor="#8B5CF6" />
+                  <stop offset="0%" stopColor="#D97706" />
+                  <stop offset="100%" stopColor="#5B1A2B" />
                 </linearGradient>
               </defs>
 
@@ -392,8 +392,8 @@ export function CategoryRateBarChart({ categories }: { categories: CategoryMetri
                 const y = padT + plotH - t * plotH;
                 return (
                   <g key={t}>
-                    <line x1={padL} y1={y} x2={W - padR} y2={y} stroke="#251B47" strokeDasharray="3 4" />
-                    <text x={padL - 8} y={y + 4} textAnchor="end" fill="#94A3B8" fontSize="10" fontFamily="monospace">
+                    <line x1={padL} y1={y} x2={W - padR} y2={y} stroke="#EADCCB" strokeDasharray="3 4" />
+                    <text x={padL - 8} y={y + 4} textAnchor="end" fill="#735960" fontSize="10" fontFamily="monospace">
                       {compactINR(Math.round(maxRate * t))}
                     </text>
                   </g>
@@ -427,17 +427,17 @@ export function CategoryRateBarChart({ categories }: { categories: CategoryMetri
                       x={x + barW / 2}
                       y={y - 6}
                       textAnchor="middle"
-                      fill={isHover ? '#FDBA74' : '#CBD5E1'}
+                      fill={isHover ? '#D97706' : '#CBD5E1'}
                       fontSize="9.5"
                       fontWeight="600"
                       fontFamily="monospace"
                     >
                       {compactINR(rate)}
                     </text>
-                    <text x={x + barW / 2} y={H - 22} textAnchor="middle" fill="#E2E8F0" fontSize="10" fontWeight="600">
+                    <text x={x + barW / 2} y={H - 22} textAnchor="middle" fill="#2A171C" fontSize="10" fontWeight="600">
                       {shortLabel(name, 9)}
                     </text>
-                    <text x={x + barW / 2} y={H - 8} textAnchor="middle" fill="#64748B" fontSize="9">
+                    <text x={x + barW / 2} y={H - 8} textAnchor="middle" fill="#8C7E73" fontSize="9">
                       {cat.services} list
                     </text>
                   </g>
@@ -447,14 +447,14 @@ export function CategoryRateBarChart({ categories }: { categories: CategoryMetri
           </div>
 
           {inspected && (
-            <div className="bg-[#161030] border border-border/80 rounded-xl px-4 py-2.5 flex items-center justify-between gap-2 text-xs">
+            <div className="bg-surface-elevated border border-border/80 rounded-xl px-4 py-2.5 flex items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-2 min-w-0">
                 <span className="font-semibold text-ink truncate">{inspected.category_name}</span>
-                <span className="px-2 py-0.5 rounded bg-white/5 text-muted text-[10px] border border-border shrink-0">
+                <span className="px-2 py-0.5 rounded bg-sand text-muted text-[10px] border border-border shrink-0">
                   {inspected.services} active {inspected.services === 1 ? 'listing' : 'listings'}
                 </span>
               </div>
-              <span className="font-mono font-bold text-orange-300 tabular-nums shrink-0">
+              <span className="font-mono font-bold text-marigold-dark tabular-nums shrink-0">
                 {formatINR(Math.round(inspected.avg_price_paise || 0))} avg
               </span>
             </div>
@@ -471,17 +471,17 @@ export function CategoryRateBarChart({ categories }: { categories: CategoryMetri
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="font-medium text-ink truncate">{name}</span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#181136] text-muted border border-border shrink-0">
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-surface-elevated text-muted border border-border shrink-0">
                       {cat.services} {cat.services === 1 ? 'listing' : 'listings'}
                     </span>
                   </div>
-                  <span className={`font-mono font-semibold tabular-nums shrink-0 ${idx === 0 ? 'text-orange-300' : 'text-purple-200'}`}>
+                  <span className={`font-mono font-semibold tabular-nums shrink-0 ${idx === 0 ? 'text-marigold-dark' : 'text-marigold-dark'}`}>
                     {formatINR(rate)}
                   </span>
                 </div>
-                <div className="h-2.5 w-full rounded-full bg-[#0A0518] border border-border/60 overflow-hidden">
+                <div className="h-2.5 w-full rounded-full bg-canvas border border-border/60 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#F97316]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#5B1A2B] via-[#D97706] to-[#D97706]"
                     style={{ width: `${pct}%` }}
                   />
                 </div>
@@ -532,13 +532,13 @@ export function BookingFunnelChart({ rows }: { rows: BookingStatusRow[] }) {
   });
 
   return (
-    <div className="bg-surface border border-border rounded-2xl p-5 space-y-4 shadow-sm">
+    <div className="bg-surface border border-border rounded-2xl p-5 space-y-4 shadow-soft">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <h2 className="text-sm font-bold text-ink">Booking Funnel &amp; Status Split</h2>
+          <h2 className="text-sm font-serif font-medium text-ink">Booking Funnel &amp; Status Split</h2>
           <p className="text-xs text-muted mt-0.5">Contract value share across lifecycle stages</p>
         </div>
-        <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-500/15 text-purple-200 border border-purple-500/30">
+        <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-marigold-soft text-marigold-dark border border-marigold/30">
           {totalOrders} Orders
         </span>
       </div>
@@ -553,7 +553,7 @@ export function BookingFunnelChart({ rows }: { rows: BookingStatusRow[] }) {
             <div className="sm:col-span-5 flex items-center justify-center">
               <div className="relative w-40 h-40">
                 <svg viewBox="0 0 144 144" className="w-full h-full -rotate-90" role="img" aria-label="Booking funnel volume donut chart">
-                  <circle cx="72" cy="72" r={radius} fill="none" stroke="#1E163B" strokeWidth="16" />
+                  <circle cx="72" cy="72" r={radius} fill="none" stroke="#EADCCB" strokeWidth="16" />
                   {segments.map((seg) => (
                     <circle
                       key={seg.key}
@@ -571,14 +571,14 @@ export function BookingFunnelChart({ rows }: { rows: BookingStatusRow[] }) {
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-3">
                   <span className="text-[10px] uppercase tracking-wider text-muted font-semibold">Volume</span>
-                  <span className="text-sm font-bold text-ink tabular-nums mt-0.5">{formatINR(totalVolume)}</span>
+                  <span className="text-sm font-serif font-medium text-ink tabular-nums mt-0.5">{formatINR(totalVolume)}</span>
                 </div>
               </div>
             </div>
 
             <div className="sm:col-span-7 space-y-2.5">
               {segments.map((seg) => (
-                <div key={seg.key} className="bg-[#161030] border border-border/80 rounded-xl px-3.5 py-2.5 space-y-1.5">
+                <div key={seg.key} className="bg-surface-elevated border border-border/80 rounded-xl px-3.5 py-2.5 space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
                     <span className="inline-flex items-center gap-2 font-semibold text-ink capitalize">
                       <span className={`w-2.5 h-2.5 rounded-full ${seg.dot}`} />
@@ -587,7 +587,7 @@ export function BookingFunnelChart({ rows }: { rows: BookingStatusRow[] }) {
                     <span className="font-mono font-semibold text-ink tabular-nums">{formatINR(seg.volumePaise)}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <div className="flex-1 h-1.5 rounded-full bg-[#090416] overflow-hidden">
+                    <div className="flex-1 h-1.5 rounded-full bg-sand overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all duration-500"
                         style={{ width: `${Math.max(seg.pct, 4)}%`, backgroundColor: seg.stroke }}
@@ -603,19 +603,19 @@ export function BookingFunnelChart({ rows }: { rows: BookingStatusRow[] }) {
           </div>
 
           <div className="grid grid-cols-3 gap-2 pt-2 border-t border-border/70 text-center">
-            <div className="bg-[#0B061B] rounded-xl p-2.5 border border-border/60">
+            <div className="bg-canvas rounded-xl p-2.5 border border-border/60">
               <p className="text-[10px] uppercase text-muted">Avg Order Value</p>
-              <p className="text-sm font-bold text-ink tabular-nums mt-0.5">{formatINR(avgOrder)}</p>
+              <p className="text-sm font-serif font-medium text-ink tabular-nums mt-0.5">{formatINR(avgOrder)}</p>
             </div>
-            <div className="bg-[#0B061B] rounded-xl p-2.5 border border-border/60">
+            <div className="bg-canvas rounded-xl p-2.5 border border-border/60">
               <p className="text-[10px] uppercase text-muted">Confirmed Value</p>
-              <p className="text-sm font-bold text-emerald-300 tabular-nums mt-0.5">
+              <p className="text-sm font-bold text-verified tabular-nums mt-0.5">
                 {formatINR(segments.find((s) => s.key === 'confirmed')?.volumePaise || 0)}
               </p>
             </div>
-            <div className="bg-[#0B061B] rounded-xl p-2.5 border border-border/60">
+            <div className="bg-canvas rounded-xl p-2.5 border border-border/60">
               <p className="text-[10px] uppercase text-muted">Completed Value</p>
-              <p className="text-sm font-bold text-purple-300 tabular-nums mt-0.5">
+              <p className="text-sm font-bold text-marigold-dark tabular-nums mt-0.5">
                 {formatINR(segments.find((s) => s.key === 'completed')?.volumePaise || 0)}
               </p>
             </div>
@@ -657,24 +657,24 @@ export function VendorPerformanceGraph({ vendors }: { vendors: VendorMetricRow[]
   const activeVendor = hoveredIdx !== null && items[hoveredIdx] ? items[hoveredIdx] : items[0];
 
   return (
-    <div className="bg-surface border border-border rounded-2xl p-5 space-y-4 shadow-sm">
+    <div className="bg-surface border border-border rounded-2xl p-5 space-y-4 shadow-soft">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-sm font-bold text-ink">Vendor Benchmark &amp; Engagement Graph</h2>
+          <h2 className="text-sm font-serif font-medium text-ink">Vendor Benchmark &amp; Engagement Graph</h2>
           <p className="text-xs text-muted mt-0.5">Live vendor review volume, star ratings, and starting packages</p>
         </div>
-        <div className="inline-flex rounded-xl bg-[#0A0518] border border-border p-0.5 text-[11px] font-semibold">
+        <div className="inline-flex rounded-xl bg-canvas border border-border p-0.5 text-[11px] font-semibold">
           <button
             type="button"
             onClick={() => { setMetric('reviews'); setHoveredIdx(null); }}
-            className={`px-2.5 py-1 rounded-lg transition-colors ${metric === 'reviews' ? 'bg-purple-600/80 text-white' : 'text-muted hover:text-ink'}`}
+            className={`px-2.5 py-1 rounded-lg transition-colors ${metric === 'reviews' ? 'bg-marigold text-white' : 'text-muted hover:text-ink'}`}
           >
-            Reviews &amp; â˜…
+            Reviews &amp; ★
           </button>
           <button
             type="button"
             onClick={() => { setMetric('tariff'); setHoveredIdx(null); }}
-            className={`px-2.5 py-1 rounded-lg transition-colors ${metric === 'tariff' ? 'bg-purple-600/80 text-white' : 'text-muted hover:text-ink'}`}
+            className={`px-2.5 py-1 rounded-lg transition-colors ${metric === 'tariff' ? 'bg-marigold text-white' : 'text-muted hover:text-ink'}`}
           >
             Starting Price
           </button>
@@ -687,16 +687,16 @@ export function VendorPerformanceGraph({ vendors }: { vendors: VendorMetricRow[]
         </div>
       ) : (
         <>
-          <div className="bg-[#0B061B] border border-border/80 rounded-xl p-3">
+          <div className="bg-canvas border border-border/80 rounded-xl p-3">
             <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-56 overflow-visible" role="img" aria-label="Vendor benchmark column graph">
               <defs>
                 <linearGradient id="vendorBarGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#38BDF8" />
-                  <stop offset="100%" stopColor="#6366F1" />
+                  <stop offset="0%" stopColor="#2A171C" />
+                  <stop offset="100%" stopColor="#735960" />
                 </linearGradient>
                 <linearGradient id="vendorPendingGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#F59E0B" />
-                  <stop offset="100%" stopColor="#B45309" />
+                  <stop offset="0%" stopColor="#D97706" />
+                  <stop offset="100%" stopColor="#A84F04" />
                 </linearGradient>
               </defs>
 
@@ -708,8 +708,8 @@ export function VendorPerformanceGraph({ vendors }: { vendors: VendorMetricRow[]
                     : compactINR(Math.round(maxVal * t));
                 return (
                   <g key={t}>
-                    <line x1={padL} y1={y} x2={W - padR} y2={y} stroke="#251B47" strokeDasharray="3 4" />
-                    <text x={padL - 8} y={y + 4} textAnchor="end" fill="#94A3B8" fontSize="10" fontFamily="monospace">
+                    <line x1={padL} y1={y} x2={W - padR} y2={y} stroke="#EADCCB" strokeDasharray="3 4" />
+                    <text x={padL - 8} y={y + 4} textAnchor="end" fill="#735960" fontSize="10" fontFamily="monospace">
                       {label}
                     </text>
                   </g>
@@ -725,7 +725,7 @@ export function VendorPerformanceGraph({ vendors }: { vendors: VendorMetricRow[]
                 const isHover = hoveredIdx === idx;
                 const topLabel =
                   metric === 'reviews'
-                    ? `${v.rating_count || 0} (â˜…${(v.average_rating || 0).toFixed(1)})`
+                    ? `${v.rating_count || 0} (★${(v.average_rating || 0).toFixed(1)})`
                     : compactINR(rawVal);
 
                 return (
@@ -743,17 +743,17 @@ export function VendorPerformanceGraph({ vendors }: { vendors: VendorMetricRow[]
                       x={x + barW / 2}
                       y={y - 6}
                       textAnchor="middle"
-                      fill={isHover ? '#FDBA74' : '#CBD5E1'}
+                      fill={isHover ? '#D97706' : '#CBD5E1'}
                       fontSize="9"
                       fontWeight="600"
                       fontFamily="monospace"
                     >
                       {topLabel}
                     </text>
-                    <text x={x + barW / 2} y={H - 22} textAnchor="middle" fill="#E2E8F0" fontSize="10" fontWeight="600">
+                    <text x={x + barW / 2} y={H - 22} textAnchor="middle" fill="#2A171C" fontSize="10" fontWeight="600">
                       {shortLabel(v.display_name || 'Vendor', 9)}
                     </text>
-                    <text x={x + barW / 2} y={H - 8} textAnchor="middle" fill={isApproved ? '#34D399' : '#FBBF24'} fontSize="8.5">
+                    <text x={x + barW / 2} y={H - 8} textAnchor="middle" fill={isApproved ? '#0F6E52' : '#FBBF24'} fontSize="8.5">
                       {isApproved ? 'approved' : (v.verification_status || 'pending').replace('_', ' ')}
                     </text>
                   </g>
@@ -763,14 +763,14 @@ export function VendorPerformanceGraph({ vendors }: { vendors: VendorMetricRow[]
           </div>
 
           {activeVendor && (
-            <div className="bg-[#161030] border border-border/80 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="bg-surface-elevated border border-border/80 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-2">
                 <span className="font-semibold text-ink">{activeVendor.display_name}</span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">
-                  â˜… {Number(activeVendor.average_rating || 0).toFixed(1)} ({activeVendor.rating_count || 0} reviews)
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-gold-soft text-[#7A5414] border border-gold/35">
+                  ★ {Number(activeVendor.average_rating || 0).toFixed(1)} ({activeVendor.rating_count || 0} reviews)
                 </span>
               </div>
-              <span className="font-mono font-semibold text-sky-300 tabular-nums">
+              <span className="font-mono font-semibold text-ink tabular-nums">
                 Starts {formatINR(activeVendor.starting_price_paise || 0)}
               </span>
             </div>
@@ -812,21 +812,21 @@ export function SupplyPipelineDiagrams({
   const maxCityVendors = Math.max(...cities.map((c) => c.vendors || 0), 1);
 
   const funnelStages = [
-    { label: 'Events Planned', count: eventsCount, color: 'from-[#38BDF8] to-[#6366F1]' },
-    { label: 'Quotations Sent', count: quotationsCount, color: 'from-[#8B5CF6] to-[#A855F7]' },
-    { label: 'Bookings Locked', count: bookingsCount, color: 'from-[#A855F7] to-[#F97316]' },
-    { label: 'Orders Completed', count: completedBookingsCount, color: 'from-[#10B981] to-[#34D399]' },
+    { label: 'Events Planned', count: eventsCount, color: 'from-[#2A171C] to-[#735960]' },
+    { label: 'Quotations Sent', count: quotationsCount, color: 'from-[#5B1A2B] to-[#D97706]' },
+    { label: 'Bookings Locked', count: bookingsCount, color: 'from-[#D97706] to-[#D97706]' },
+    { label: 'Orders Completed', count: completedBookingsCount, color: 'from-[#0F6E52] to-[#0F6E52]' },
   ];
   const maxFunnel = Math.max(...funnelStages.map((f) => f.count), 1);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       {/* Vendor KYC Approval Gauge */}
-      <div className="bg-surface border border-border rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-sm">
+      <div className="bg-surface border border-border rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-soft">
         <div className="flex items-center gap-4">
           <div className="relative w-24 h-24 shrink-0">
             <svg viewBox="0 0 112 112" className="w-full h-full -rotate-90" role="img" aria-label="Vendor KYC approval rate gauge">
-              <circle cx="56" cy="56" r={ringRadius} fill="none" stroke="#1E163B" strokeWidth="12" />
+              <circle cx="56" cy="56" r={ringRadius} fill="none" stroke="#EADCCB" strokeWidth="12" />
               <circle
                 cx="56"
                 cy="56"
@@ -839,51 +839,51 @@ export function SupplyPipelineDiagrams({
               />
               <defs>
                 <linearGradient id="kycGaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#10B981" />
-                  <stop offset="100%" stopColor="#34D399" />
+                  <stop offset="0%" stopColor="#0F6E52" />
+                  <stop offset="100%" stopColor="#0F6E52" />
                 </linearGradient>
               </defs>
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="text-base font-bold text-ink tabular-nums">{approvedPct}%</span>
+              <span className="text-base font-serif font-medium text-ink tabular-nums">{approvedPct}%</span>
               <span className="text-[9px] text-muted uppercase">Verified</span>
             </div>
           </div>
 
           <div>
-            <h2 className="text-sm font-bold text-ink">Vendor KYC Gauge</h2>
+            <h2 className="text-sm font-serif font-medium text-ink">Vendor KYC Gauge</h2>
             <p className="text-xs text-muted mt-0.5">Readiness across {totalVendors} studios</p>
           </div>
         </div>
 
         <div className="grid grid-cols-3 gap-2 text-center">
-          <div className="bg-[#161030] border border-emerald-500/25 rounded-xl p-2">
-            <p className="text-base font-bold text-emerald-300 tabular-nums">{approvedVendors}</p>
+          <div className="bg-surface-elevated border border-emerald-500/25 rounded-xl p-2">
+            <p className="text-base font-bold text-verified tabular-nums">{approvedVendors}</p>
             <p className="text-[10px] text-muted uppercase">Approved</p>
           </div>
-          <div className="bg-[#161030] border border-amber-500/25 rounded-xl p-2">
+          <div className="bg-surface-elevated border border-amber-500/25 rounded-xl p-2">
             <p className="text-base font-bold text-amber-300 tabular-nums">{pendingVerifications}</p>
             <p className="text-[10px] text-muted uppercase">Queue</p>
           </div>
-          <div className="bg-[#161030] border border-border rounded-xl p-2">
-            <p className="text-base font-bold text-slate-300 tabular-nums">{otherCount}</p>
+          <div className="bg-surface-elevated border border-border rounded-xl p-2">
+            <p className="text-base font-bold text-ink tabular-nums">{otherCount}</p>
             <p className="text-[10px] text-muted uppercase">Other</p>
           </div>
         </div>
-        <div className="h-2 rounded-full bg-[#090416] overflow-hidden flex">
+        <div className="h-2 rounded-full bg-sand overflow-hidden flex">
           <div className="bg-emerald-400 h-full" style={{ width: `${approvedPct}%` }} />
           <div className="bg-amber-400 h-full" style={{ width: `${pendingPct}%` }} />
         </div>
       </div>
 
       {/* City Supply Density & Rating */}
-      <div className="bg-surface border border-border rounded-2xl p-5 space-y-3.5 shadow-sm">
+      <div className="bg-surface border border-border rounded-2xl p-5 space-y-3.5 shadow-soft">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-bold text-ink">City Supply &amp; Quality</h2>
+            <h2 className="text-sm font-serif font-medium text-ink">City Supply &amp; Quality</h2>
             <p className="text-xs text-muted mt-0.5">Approved hubs &amp; star scores</p>
           </div>
-          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-verified border border-emerald-500/30">
             {cities.length} {cities.length === 1 ? 'Hub' : 'Hubs'}
           </span>
         </div>
@@ -897,19 +897,19 @@ export function SupplyPipelineDiagrams({
               const widthPct = Math.max(Math.round(((city.vendors || 0) / maxCityVendors) * 100), 10);
               const rating = Number(city.avg_rating || 0);
               return (
-                <div key={`${cityName}-${i}`} className="bg-[#161030] border border-border/80 rounded-xl p-3 space-y-2">
+                <div key={`${cityName}-${i}`} className="bg-surface-elevated border border-border/80 rounded-xl p-3 space-y-2">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-ink">{cityName}</span>
                     <div className="flex items-center gap-2 tabular-nums">
-                      <span className="text-purple-200 font-semibold">{city.vendors} Vendors</span>
-                      <span className="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-400/30 font-semibold">
-                        â˜… {rating.toFixed(2)}
+                      <span className="text-marigold-dark font-semibold">{city.vendors} Vendors</span>
+                      <span className="px-2 py-0.5 rounded-md bg-gold-soft text-[#7A5414] border border-gold/35 font-semibold">
+                        ★ {rating.toFixed(2)}
                       </span>
                     </div>
                   </div>
-                  <div className="h-2 rounded-full bg-[#090416] overflow-hidden">
+                  <div className="h-2 rounded-full bg-sand overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#38BDF8] via-[#8B5CF6] to-[#F97316]"
+                      className="h-full rounded-full bg-gradient-to-r from-[#2A171C] via-[#5B1A2B] to-[#D97706]"
                       style={{ width: `${widthPct}%` }}
                     />
                   </div>
@@ -921,13 +921,13 @@ export function SupplyPipelineDiagrams({
       </div>
 
       {/* Event-to-Order Funnel Diagram */}
-      <div className="bg-surface border border-border rounded-2xl p-5 space-y-3.5 shadow-sm">
+      <div className="bg-surface border border-border rounded-2xl p-5 space-y-3.5 shadow-soft">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-bold text-ink">Conversion Funnel</h2>
+            <h2 className="text-sm font-serif font-medium text-ink">Conversion Funnel</h2>
             <p className="text-xs text-muted mt-0.5">Event planning to locked booking steps</p>
           </div>
-          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30">
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/15 text-ink border border-sky-400/30">
             Live Funnel
           </span>
         </div>
@@ -938,10 +938,10 @@ export function SupplyPipelineDiagrams({
             return (
               <div key={stage.label} className="space-y-1">
                 <div className="flex justify-between text-xs">
-                  <span className="text-slate-300 font-medium">{stage.label}</span>
-                  <span className="font-mono font-bold text-ink tabular-nums">{stage.count}</span>
+                  <span className="text-ink font-medium">{stage.label}</span>
+                  <span className="font-mono font-serif font-medium text-ink tabular-nums">{stage.count}</span>
                 </div>
-                <div className="h-3 rounded-lg bg-[#090416] border border-border/60 overflow-hidden p-0.5">
+                <div className="h-3 rounded-lg bg-sand border border-border/60 overflow-hidden p-0.5">
                   <div
                     className={`h-full rounded-md bg-gradient-to-r ${stage.color} transition-all duration-500`}
                     style={{ width: `${pct}%` }}

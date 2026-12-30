@@ -53,24 +53,24 @@ export function AdminSidebar() {
     .join('');
 
   return (
-    <aside className="w-64 h-screen shrink-0 bg-[#090416] text-slate-300 flex flex-col border-r border-purple-500/20 select-none">
+    <aside className="w-64 h-screen shrink-0 bg-sidebar text-[#F5EFE6] flex flex-col border-r border-white/10 select-none">
       {/* Pinned Brand Header */}
-      <div className="h-14 px-4 bg-[#090416] border-b border-purple-500/20 flex items-center justify-between gap-2 shrink-0">
+      <div className="h-14 px-4 bg-sidebar border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
         <img
           src="/admin/images/aayojan-logo.svg"
           alt="AAYOJAN"
           className="h-8 w-auto block"
         />
-        <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-orange-500/15 text-orange-300 border border-orange-400/25 shrink-0">
+        <span className="text-[10px] font-semibold uppercase tracking-[0.12em] px-2 py-0.5 rounded-full bg-gold/20 text-[#F2D59B] border border-gold/40 shrink-0">
           Admin
         </span>
       </div>
 
-      {/* Compact Navigation â€” No Visible Scrollbar Slider */}
-      <nav className="flex-1 overflow-y-auto no-scrollbar px-3 py-2.5 space-y-2.5">
+      {/* Compact Navigation */}
+      <nav aria-label="Admin navigation" className="flex-1 overflow-y-auto no-scrollbar px-3 py-3 space-y-3">
         {ADMIN_NAV_GROUPS.map((section) => (
           <div key={section.group} className="space-y-0.5">
-            <p className="px-2.5 pb-0.5 text-[9.5px] font-semibold uppercase tracking-widest text-slate-500">
+            <p className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A89A8E]">
               {section.group}
             </p>
             <div className="space-y-0.5">
@@ -82,13 +82,13 @@ export function AdminSidebar() {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                    className={`flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium transition-colors ${
                       active
-                        ? 'bg-gradient-to-r from-[#7C3AED]/25 to-[#F97316]/15 text-white border border-purple-400/35 shadow-[0_0_12px_rgba(124,58,237,0.18)]'
-                        : 'text-slate-400 hover:bg-white/5 hover:text-slate-100 border border-transparent'
+                        ? 'bg-marigold/20 text-white border border-marigold/45'
+                        : 'text-[#CFC3B8] hover:bg-white/[0.06] hover:text-white border border-transparent'
                     }`}
                   >
-                    <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-orange-300' : 'text-slate-500'}`} />
+                    <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-[#F29C84]' : 'text-[#A89A8E]'}`} />
                     <span className="truncate">{item.label}</span>
                   </Link>
                 );
@@ -99,23 +99,23 @@ export function AdminSidebar() {
       </nav>
 
       {/* Pinned Footer Card */}
-      <div className="p-3 border-t border-purple-500/20 bg-[#070312] space-y-2.5 shrink-0">
+      <div className="p-3 border-t border-white/10 bg-[#201219] space-y-2.5 shrink-0">
         <Link
           href="/"
-          className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#120C27] border border-purple-500/25 text-[11px] font-medium text-slate-300 hover:text-white hover:border-purple-400/50 transition-colors"
+          className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.06] border border-white/10 text-[11px] font-medium text-[#F5EFE6] hover:border-gold/50 transition-colors"
         >
           <span>Open Public Marketplace</span>
-          <ExternalLink className="w-3.5 h-3.5 text-orange-300" />
+          <ExternalLink className="w-3.5 h-3.5 text-[#F2D59B]" />
         </Link>
 
         <div className="flex items-center justify-between gap-2 px-1">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-7 h-7 rounded-full bg-purple-600/30 border border-purple-400/35 text-purple-200 text-[11px] font-bold flex items-center justify-center shrink-0">
+            <div className="w-7 h-7 rounded-full bg-gold/25 border border-gold/50 text-[#FAF5ED] text-[11px] font-serif font-semibold flex items-center justify-center shrink-0">
               {initials}
             </div>
             <div className="min-w-0">
               <p className="text-xs font-semibold text-white truncate">{admin?.full_name || 'Admin'}</p>
-              <p className="text-[10px] text-slate-400 uppercase tracking-wider truncate">
+              <p className="text-[10px] text-[#A89A8E] uppercase tracking-wider truncate">
                 {admin?.platform_role?.replace('_', ' ') || 'Super Admin'}
               </p>
             </div>
@@ -126,8 +126,9 @@ export function AdminSidebar() {
               await logout();
               router.push('/admin/login');
             }}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-white/5 transition-colors"
+            className="p-1.5 rounded-lg text-[#A89A8E] hover:text-rose-300 hover:bg-white/[0.08] transition-colors"
             title="Log out"
+            aria-label="Log out"
           >
             <LogOut className="w-4 h-4" />
           </button>
