@@ -3,6 +3,7 @@ import { sendSuccess } from '../../helpers/response.helper.js';
 import { getQuery } from '../../middlewares/validation.middleware.js';
 import {
   getCategoryTree,
+  getPublicNavigation,
   listPublicCms,
   listPublicLocations,
   searchApprovedVendors,
@@ -25,5 +26,10 @@ export const FrontendSearchController = {
   cms: async (request: ApiRequest, reply: ApiReply) => {
     const q = request.query as { category?: string };
     return sendSuccess(reply, await listPublicCms(q.category));
+  },
+
+  navigation: async (request: ApiRequest, reply: ApiReply) => {
+    const q = request.query as { slug?: string };
+    return sendSuccess(reply, await getPublicNavigation(q?.slug));
   },
 };

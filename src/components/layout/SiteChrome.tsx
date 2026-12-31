@@ -17,7 +17,11 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   return (
     <AuthProvider>
       <Navbar />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1">
+        <div key={pathname} className="page-enter">
+          {children}
+        </div>
+      </main>
       <Footer />
     </AuthProvider>
   );

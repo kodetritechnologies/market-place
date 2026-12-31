@@ -17,7 +17,7 @@ export default function GuidePage() {
   }, []);
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-10">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-7">
       <div className="space-y-2 border-b border-border pb-6">
         <span className="eyebrow">AAYOJAN Editorial</span>
         <h1 className="font-serif text-3xl sm:text-5xl font-bold text-ink">Indore Planning Guides &amp; Playbooks</h1>

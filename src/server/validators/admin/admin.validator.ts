@@ -94,6 +94,27 @@ export const adminSettingsUpdateSchema = z.object({
   description: z.string().trim().max(500).optional(),
 });
 
+export const navLinkItemSchema = z.object({
+  id: z.string().trim().min(1).max(80),
+  label: z.string().trim().min(1).max(80),
+  href: z.string().trim().min(1).max(500),
+  open_in_new_tab: z.boolean().optional().default(false),
+  is_active: z.boolean().optional().default(true),
+});
+
+export const navigationGroupSchema = z.object({
+  id: z.string().trim().min(1).max(80),
+  name: z.string().trim().min(1).max(80),
+  slug: z.string().trim().min(1).max(80),
+  is_active: z.boolean().optional().default(true),
+  created_at: z.string().trim().optional(),
+  items: z.array(navLinkItemSchema).default([]),
+});
+
+export const adminNavigationUpdateSchema = z.object({
+  navigations: z.array(navigationGroupSchema).max(50),
+});
+
 export const adminSubscriptionPlanSchema = z.object({
   code: z.string().trim().min(2).max(60),
   name: z.string().trim().min(2).max(100),

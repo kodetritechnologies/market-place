@@ -4,6 +4,8 @@ export const marketplaceService = {
   getCategories: () => apiRequest<{ categories: any[]; flat: any[] }>('/categories'),
   getLocations: () => apiRequest<{ launch_city: string; launch_localities: any[]; cities: any[]; all: any[] }>('/locations'),
   getCms: (category?: string) => apiRequest<any[]>(`/cms${category ? `?category=${encodeURIComponent(category)}` : ''}`),
+  getNavigation: (slug = 'home') =>
+    apiRequest<{ navigation: { id: string; name: string; slug: string } | null; items: import('@/constants/headerNav').NavLinkItem[] | null; is_default: boolean }>(`/navigation?slug=${encodeURIComponent(slug)}`),
   searchVendors: (params: Record<string, string | number | undefined>) => {
     const sp = new URLSearchParams();
     for (const [k, v] of Object.entries(params)) {

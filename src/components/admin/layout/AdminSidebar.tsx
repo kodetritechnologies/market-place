@@ -1,17 +1,16 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import {
   BarChart3,
   Briefcase,
   CalendarRange,
-  ExternalLink,
+  ChevronDown,
   FileText,
   Layers,
   LayoutDashboard,
-  LogOut,
   MapPin,
   MessageSquareWarning,
   ScrollText,
@@ -22,7 +21,6 @@ import {
   Wallet,
 } from 'lucide-react';
 import { ADMIN_NAV_GROUPS } from '@/constants/adminNav';
-import { useAdminAuth } from '@/hooks/useAdminAuth';
 
 const NAV_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   dashboard: LayoutDashboard,
@@ -43,14 +41,22 @@ const NAV_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
 
 export function AdminSidebar() {
   const pathname = usePathname();
-  const router = useRouter();
-  const { admin, logout } = useAdminAuth();
 
-  const initials = (admin?.full_name || 'AD')
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((p) => p[0]?.toUpperCase() || '')
-    .join('');
+  const [openDropdowns, setOpenDropdowns] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    const next: Record<string, boolean> = {};
+    for (const section of ADMIN_NAV_GROUPS) {
+      for (const item of section.items) {
+        if (item.children?.some((c) => pathname === c.href || pathname.startsWith(`${c.href}/`))) {
+          next[item.href] = true;
+        }
+      }
+    }
+    if (Object.keys(next).length > 0) {
+      setOpenDropdowns((prev) => ({ ...prev, ...next }));
+    }
+  }, [pathname]);
 
   return (
     <aside className="w-64 h-screen shrink-0 bg-sidebar text-[#F5EFE6] flex flex-col border-r border-white/10 select-none">
@@ -75,8 +81,68 @@ export function AdminSidebar() {
             </p>
             <div className="space-y-0.5">
               {section.items.map((item) => {
-                const active = pathname === item.href;
                 const Icon = NAV_ICONS[item.icon] ?? LayoutDashboard;
+
+                if (item.children && item.children.length > 0) {
+                  const childActive = item.children.some((c) => pathname === c.href);
+                  const isOpen = Boolean(openDropdowns[item.href]);
+
+                  return (
+                    <div key={item.href} className="space-y-0.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setOpenDropdowns((prev) => ({ ...prev, [item.href]: !prev[item.href] }))
+                        }
+                        aria-expanded={isOpen}
+                        className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium transition-colors ${
+                          childActive
+                            ? 'bg-white/[0.08] text-white border border-marigold/35'
+                            : 'text-[#CFC3B8] hover:bg-white/[0.06] hover:text-white border border-transparent'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2.5 min-w-0">
+                          <Icon className={`w-3.5 h-3.5 shrink-0 ${childActive ? 'text-[#F29C84]' : 'text-[#A89A8E]'}`} />
+                          <span className="truncate">{item.label}</span>
+                        </span>
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 shrink-0 text-[#A89A8E] transition-transform duration-200 ${
+                            isOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+
+                      {isOpen && (
+                        <div className="ml-4 pl-2.5 border-l border-white/10 space-y-0.5 py-0.5">
+                          {item.children.map((child) => {
+                            const active = pathname === child.href;
+                            return (
+                              <Link
+                                key={child.href}
+                                href={child.href}
+                                aria-current={active ? 'page' : undefined}
+                                className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-colors ${
+                                  active
+                                    ? 'bg-marigold/20 text-white border border-marigold/45'
+                                    : 'text-[#BFB2A7] hover:bg-white/[0.06] hover:text-white border border-transparent'
+                                }`}
+                              >
+                                <span
+                                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                                    active ? 'bg-[#F29C84]' : 'bg-[#7E6F64]'
+                                  }`}
+                                />
+                                <span className="truncate">{child.label}</span>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
+                const active = pathname === item.href;
                 return (
                   <Link
                     key={item.href}
@@ -97,43 +163,6 @@ export function AdminSidebar() {
           </div>
         ))}
       </nav>
-
-      {/* Pinned Footer Card */}
-      <div className="p-3 border-t border-white/10 bg-[#201219] space-y-2.5 shrink-0">
-        <Link
-          href="/"
-          className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.06] border border-white/10 text-[11px] font-medium text-[#F5EFE6] hover:border-gold/50 transition-colors"
-        >
-          <span>Open Public Marketplace</span>
-          <ExternalLink className="w-3.5 h-3.5 text-[#F2D59B]" />
-        </Link>
-
-        <div className="flex items-center justify-between gap-2 px-1">
-          <div className="flex items-center gap-2 min-w-0">
-            <div className="w-7 h-7 rounded-full bg-gold/25 border border-gold/50 text-[#FAF5ED] text-[11px] font-serif font-semibold flex items-center justify-center shrink-0">
-              {initials}
-            </div>
-            <div className="min-w-0">
-              <p className="text-xs font-semibold text-white truncate">{admin?.full_name || 'Admin'}</p>
-              <p className="text-[10px] text-[#A89A8E] uppercase tracking-wider truncate">
-                {admin?.platform_role?.replace('_', ' ') || 'Super Admin'}
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={async () => {
-              await logout();
-              router.push('/admin/login');
-            }}
-            className="p-1.5 rounded-lg text-[#A89A8E] hover:text-rose-300 hover:bg-white/[0.08] transition-colors"
-            title="Log out"
-            aria-label="Log out"
-          >
-            <LogOut className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
     </aside>
   );
 }

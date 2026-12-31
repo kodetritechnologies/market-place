@@ -208,3 +208,42 @@ export async function listPublicCms(category?: string) {
   if (category) filter.category = category;
   return col('cms_contents').find(filter).sort({ updated_at: -1 }).toArray();
 }
+
+export async function getPublicNavigation(slug = 'home') {
+  const doc = await col('platform_settings').findOne({ key: 'cms_navigations' });
+  const rawGroups = Array.isArray(doc?.value) ? doc.value : null;
+  if (!rawGroups) {
+    return { navigation: null, items: null, is_default: true };
+  }
+
+  const cleanSlug = slug.trim().toLowerCase();
+  const group =
+    rawGroups.find((g: any) => g && g.is_active !== false && String(g.slug ?? '').trim().toLowerCase() === cleanSlug) ||
+    (cleanSlug === 'home' ? rawGroups.find((g: any) => g && g.is_active !== false) : null);
+
+  if (!group) {
+    return { navigation: null, items: null, is_default: true };
+  }
+
+  const activeItems = Array.isArray(group.items)
+    ? group.items
+        .filter((l: any) => l && l.is_active !== false && String(l.label ?? '').trim() && String(l.href ?? '').trim())
+        .map((l: any) => ({
+          id: String(l.id || l.label),
+          label: String(l.label).trim(),
+          href: String(l.href).trim(),
+          open_in_new_tab: Boolean(l.open_in_new_tab),
+          is_active: true,
+        }))
+    : [];
+
+  return {
+    navigation: {
+      id: String(group.id || group.slug),
+      name: String(group.name || '').trim(),
+      slug: String(group.slug || '').trim(),
+    },
+    items: activeItems,
+    is_default: false,
+  };
+}

@@ -4,7 +4,7 @@ import { ArrowRight, Award, CheckCircle2, Lock } from 'lucide-react';
 
 export default function AboutPage() {
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-14">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
       <div className="space-y-4 max-w-3xl">
         <span className="eyebrow">About AAYOJAN</span>
         <h1 className="font-serif text-3xl sm:text-5xl font-bold text-ink leading-[1.1]">

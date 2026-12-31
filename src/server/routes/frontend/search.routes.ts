@@ -8,6 +8,7 @@ export async function frontendSearchRoutes(app: ApiRouter) {
   app.get('/categories', FrontendSearchController.categories);
   app.get('/locations', FrontendSearchController.locations);
   app.get('/cms', FrontendSearchController.cms);
+  app.get('/navigation', FrontendSearchController.navigation);
   app.get(
     '/search/vendors',
     { preHandler: pipeline(validateQuery(vendorSearchQuerySchema)) },

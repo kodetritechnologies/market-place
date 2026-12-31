@@ -1,23 +1,56 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Calendar, LogOut, Menu, ShieldCheck, Store, User, X } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { APP_CONSTANTS } from '@/constants/navigation';
+import { DEFAULT_HEADER_LINKS, NavLinkItem } from '@/constants/headerNav';
+import { marketplaceService } from '@/services/marketplace.service';
 
-const NAV_ITEMS = [
-  { href: '/vendors', label: 'Explore Studios' },
-  { href: '/categories', label: 'Categories' },
-  { href: '/guide', label: 'Editorial' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Support' },
-] as const;
-
-function isRouteActive(pathname: string, href: string) {
+function isRouteActive(pathname: string, href?: string) {
+  if (!href) return false;
   if (href === '/') return pathname === '/';
-  return pathname === href || pathname.startsWith(`${href}/`);
+  if (href.startsWith('http://') || href.startsWith('https://')) return false;
+  const basePath = href.split('?')[0];
+  return pathname === basePath || pathname.startsWith(`${basePath}/`);
+}
+
+function NavAnchor({
+  href,
+  openInNewTab,
+  className,
+  onClick,
+  ariaCurrent,
+  children,
+}: {
+  href: string;
+  openInNewTab?: boolean;
+  className?: string;
+  onClick?: () => void;
+  ariaCurrent?: 'page';
+  children: React.ReactNode;
+}) {
+  const isExternal = href.startsWith('http://') || href.startsWith('https://');
+  if (isExternal || openInNewTab) {
+    return (
+      <a
+        href={href}
+        target={openInNewTab ? '_blank' : undefined}
+        rel={openInNewTab ? 'noreferrer' : undefined}
+        className={className}
+        onClick={onClick}
+      >
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={className} onClick={onClick} aria-current={ariaCurrent}>
+      {children}
+    </Link>
+  );
 }
 
 export function Navbar() {
@@ -25,13 +58,61 @@ export function Navbar() {
   const pathname = usePathname() || '/';
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [navLinks, setNavLinks] = useState<NavLinkItem[]>(DEFAULT_HEADER_LINKS);
+  const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 12);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    const loadNav = () => {
+      marketplaceService
+        .getNavigation('home')
+        .then((res) => {
+          if (!cancelled && Array.isArray(res?.items)) {
+            setNavLinks(res.items);
+          }
+        })
+        .catch(() => {
+          // Keep default links on error
+        });
+    };
+
+    loadNav();
+    window.addEventListener('focus', loadNav);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('focus', loadNav);
+    };
+  }, []);
 
   const isVendor =
     user?.vendor_profile || user?.active_org_role?.includes('vendor') || user?.active_org_role === 'company_owner';
   const isAdmin = user?.platform_role === 'super_admin' || user?.platform_role === 'platform_ops';
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FFFCF8]/95 backdrop-blur-xl border-b border-border text-ink">
+    <header
+      className={`sticky top-0 z-40 bg-[#FFFCF8]/95 backdrop-blur-xl border-b text-ink transition-all duration-300 ${
+        scrolled ? 'border-border shadow-[0_6px_24px_-12px_rgba(35,23,28,0.18)]' : 'border-border/80'
+      }`}
+    >
+      {/* Subtle GPU-composited scroll progress hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-marigold/80 transition-transform duration-150 ease-out motion-reduce:hidden"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
         {/* Minimal Editorial Brand Lockup */}
         <Link
@@ -52,15 +133,16 @@ export function Navbar() {
           </span>
         </Link>
 
-        {/* Centered Editorial Nav */}
+        {/* Centered Editorial Nav (Dynamic from CMS Navigation slug="home") */}
         <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1 text-[13px] font-medium">
-          {NAV_ITEMS.map((item) => {
+          {navLinks.map((item) => {
             const active = isRouteActive(pathname, item.href);
             return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? 'page' : undefined}
+              <NavAnchor
+                key={item.id}
+                href={item.href || '/'}
+                openInNewTab={item.open_in_new_tab}
+                ariaCurrent={active ? 'page' : undefined}
                 className={`px-3.5 py-2 rounded-full transition-colors whitespace-nowrap ${
                   active
                     ? 'bg-sand text-ink font-semibold'
@@ -68,7 +150,7 @@ export function Navbar() {
                 }`}
               >
                 {item.label}
-              </Link>
+              </NavAnchor>
             );
           })}
         </nav>
@@ -183,19 +265,20 @@ export function Navbar() {
       {/* Mobile Drawer */}
       {open && (
         <div className="md:hidden border-t border-border bg-white px-4 py-5 space-y-1 text-sm shadow-lift">
-          {NAV_ITEMS.map((item) => {
+          {navLinks.map((item) => {
             const active = isRouteActive(pathname, item.href);
             return (
-              <Link
-                key={item.href}
-                href={item.href}
+              <NavAnchor
+                key={item.id}
+                href={item.href || '/'}
+                openInNewTab={item.open_in_new_tab}
                 onClick={() => setOpen(false)}
                 className={`block py-2.5 px-4 rounded-xl transition-colors ${
                   active ? 'bg-sand text-ink font-semibold' : 'text-muted hover:text-ink hover:bg-sand/50 font-medium'
                 }`}
               >
                 {item.label}
-              </Link>
+              </NavAnchor>
             );
           })}
 

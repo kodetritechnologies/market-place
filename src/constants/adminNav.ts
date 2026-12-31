@@ -1,4 +1,21 @@
-export const ADMIN_NAV_GROUPS = [
+export interface AdminNavChildItem {
+  href: string;
+  label: string;
+}
+
+export interface AdminNavItem {
+  href: string;
+  label: string;
+  icon: string;
+  children?: readonly AdminNavChildItem[];
+}
+
+export interface AdminNavGroup {
+  group: string;
+  items: readonly AdminNavItem[];
+}
+
+export const ADMIN_NAV_GROUPS: readonly AdminNavGroup[] = [
   {
     group: 'Executive',
     items: [
@@ -28,12 +45,28 @@ export const ADMIN_NAV_GROUPS = [
     group: 'Trust & Governance',
     items: [
       { href: '/admin/moderation', label: 'Moderation & Disputes', icon: 'moderation' },
-      { href: '/admin/cms', label: 'CMS & Broadcasts', icon: 'cms' },
+      {
+        href: '/admin/cms',
+        label: 'CMS',
+        icon: 'cms',
+        children: [
+          { href: '/admin/cms', label: 'Editorial & Broadcasts' },
+          { href: '/admin/cms/navigation', label: 'Navigation' },
+        ],
+      },
       { href: '/admin/audit', label: 'Audit Logs & RBAC', icon: 'audit' },
-      { href: '/admin/settings', label: 'Platform Settings', icon: 'settings' },
+      {
+        href: '/admin/settings',
+        label: 'Settings',
+        icon: 'settings',
+        children: [
+          { href: '/admin/settings', label: 'Platform Settings' },
+          { href: '/admin/settings/payments', label: 'Payment Gateways' },
+        ],
+      },
     ],
   },
-] as const;
+];
 
 export const ADMIN_DEMO_CREDENTIALS = {
   email: 'admin@aayojan.kodetri.com',

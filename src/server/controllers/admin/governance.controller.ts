@@ -3,6 +3,7 @@ import { sendSuccess } from '../../helpers/response.helper.js';
 import { getBody, getQuery } from '../../middlewares/validation.middleware.js';
 import {
   broadcastAdminNotification,
+  getAdminNavigation,
   listAdminAuditLogs,
   listAdminCms,
   listAdminDisputes,
@@ -13,6 +14,7 @@ import {
   listAdminSupportTickets,
   moderateAdminPortfolio,
   moderateAdminReview,
+  saveAdminNavigation,
   updateAdminDispute,
   updateAdminSetting,
   updateAdminSupportTicket,
@@ -94,5 +96,14 @@ export const AdminGovernanceController = {
   updateSetting: async (request: ApiRequest, reply: ApiReply) => {
     const body = getBody<any>(request);
     return sendSuccess(reply, await updateAdminSetting(request.auth!, body));
+  },
+
+  getNavigation: async (_request: ApiRequest, reply: ApiReply) => {
+    return sendSuccess(reply, await getAdminNavigation());
+  },
+
+  saveNavigation: async (request: ApiRequest, reply: ApiReply) => {
+    const body = getBody<any>(request);
+    return sendSuccess(reply, await saveAdminNavigation(request.auth!, body));
   },
 };

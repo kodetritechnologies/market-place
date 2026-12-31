@@ -9,6 +9,7 @@ import {
   adminBroadcastSchema,
   adminCmsUpsertSchema,
   adminModerateItemSchema,
+  adminNavigationUpdateSchema,
   adminPaginationQuerySchema,
   adminSettingsUpdateSchema,
   adminUpdateDisputeSchema,
@@ -30,6 +31,8 @@ export async function adminGovernanceRoutes(app: ApiRouter) {
 
   app.get('/cms', { preHandler: pipeline(requireAuth, requireAdmin()) }, AdminGovernanceController.listCms);
   app.post('/cms', { preHandler: pipeline(requireAuth, requireAdmin(), validateBody(adminCmsUpsertSchema)) }, AdminGovernanceController.upsertCms);
+  app.get('/navigation', { preHandler: pipeline(requireAuth, requireAdmin()) }, AdminGovernanceController.getNavigation);
+  app.put('/navigation', { preHandler: pipeline(requireAuth, requireAdmin(), validateBody(adminNavigationUpdateSchema)) }, AdminGovernanceController.saveNavigation);
 
   app.post('/notifications/broadcast', { preHandler: pipeline(requireAuth, requireAdmin(), validateBody(adminBroadcastSchema)) }, AdminGovernanceController.broadcast);
 

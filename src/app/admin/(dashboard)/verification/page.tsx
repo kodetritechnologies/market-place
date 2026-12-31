@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { adminService } from '@/services/admin/admin.service';
@@ -48,7 +48,7 @@ export default function VerificationQueuePage() {
                   <AdminStatusBadge status={v.verification_status} />
                 </div>
                 <p className="text-xs text-muted mt-0.5">
-                  {v.vendor_type} Â· {v.primary_city_name} Â· GST: {v.verification?.gst_number || 'Unregistered'}
+                  {v.vendor_type} · {v.primary_city_name} · GST: {v.verification?.gst_number || 'Unregistered'}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -66,7 +66,7 @@ export default function VerificationQueuePage() {
                   <p key={i} className="text-muted">&bull; {d.title} ({d.document_type}): <span className="font-mono">{d.file_reference}</span></p>
                 )) || <p className="text-muted">No documents submitted yet.</p>}
                 {v.verification?.bank_details && (
-                  <p className="pt-1 text-ink">Bank: {v.verification.bank_details.bank_name} Â· IFSC {v.verification.bank_details.ifsc_code} Â· ****{v.verification.bank_details.account_number_last4}</p>
+                  <p className="pt-1 text-ink">Bank: {v.verification.bank_details.bank_name} · IFSC {v.verification.bank_details.ifsc_code} · ****{v.verification.bank_details.account_number_last4}</p>
                 )}
               </div>
 
@@ -74,7 +74,7 @@ export default function VerificationQueuePage() {
                 <p className="font-semibold text-ink">Verification Audit History</p>
                 {v.verification?.audit_history?.slice(-3).map((h: any, idx: number) => (
                   <p key={idx} className="text-muted">
-                    {h.previous_status} &rarr; <strong>{h.new_status}</strong> ({formatDateTimeIN(h.timestamp)}) {h.notes ? `â€” ${h.notes}` : ''}
+                    {h.previous_status} &rarr; <strong>{h.new_status}</strong> ({formatDateTimeIN(h.timestamp)}) {h.notes ? `— ${h.notes}` : ''}
                   </p>
                 )) || <p className="text-muted">No prior reviews logged.</p>}
               </div>

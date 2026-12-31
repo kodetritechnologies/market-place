@@ -265,10 +265,15 @@ export async function listAdminRoles() {
 
 const SECRET_SETTING_KEYS = new Set(['razorpay_key_secret', 'razorpay_webhook_secret']);
 
+function isSecretSettingKey(key: string): boolean {
+  if (SECRET_SETTING_KEYS.has(key)) return true;
+  return /_(secret|salt_key|api_secret|private_key)$/i.test(key);
+}
+
 export async function listAdminSettings() {
   const docs = await col('platform_settings').find().sort({ key: 1 }).toArray();
   return docs.map((d) => {
-    if (SECRET_SETTING_KEYS.has(d.key)) {
+    if (isSecretSettingKey(d.key)) {
       const hasValue = Boolean(String(d.value ?? '').trim());
       return {
         ...d,
@@ -286,7 +291,7 @@ export async function updateAdminSetting(
   input: { key: string; value: unknown; description?: string }
 ) {
   const now = new Date();
-  const isSecret = SECRET_SETTING_KEYS.has(input.key);
+  const isSecret = isSecretSettingKey(input.key);
   await col('platform_settings').updateOne(
     { key: input.key },
     {
@@ -314,4 +319,64 @@ export async function updateAdminSetting(
     return { ...saved, value: hasValue ? '••••••••' : '', is_secret: true, is_configured: hasValue };
   }
   return saved;
+}
+
+export async function getAdminNavigation() {
+  const doc = await col('platform_settings').findOne({ key: 'cms_navigations' });
+  if (!doc || !Array.isArray(doc.value)) {
+    return { navigations: null, is_default: true, updated_at: null };
+  }
+  return {
+    navigations: doc.value,
+    is_default: false,
+    updated_at: doc.updated_at ?? null,
+  };
+}
+
+export async function saveAdminNavigation(
+  auth: AuthContext,
+  input: {
+    navigations: Array<{
+      id: string;
+      name: string;
+      slug: string;
+      is_active?: boolean;
+      created_at?: string;
+      items: Array<{ id: string; label: string; href: string; open_in_new_tab?: boolean; is_active?: boolean }>;
+    }>;
+  }
+) {
+  const now = new Date();
+  const normalizedNavigations = input.navigations.map((nav) => ({
+    ...nav,
+    created_at: nav.created_at || now.toISOString(),
+  }));
+  await col('platform_settings').updateOne(
+    { key: 'cms_navigations' },
+    {
+      $set: {
+        value: normalizedNavigations,
+        description: 'CMS navigation groups (name, slug, items)',
+        updated_by: auth.userId,
+        updated_at: now,
+      },
+      $setOnInsert: { _id: new ObjectId(), key: 'cms_navigations' },
+    },
+    { upsert: true }
+  );
+
+  await recordAuditLog({
+    actorId: auth.userId,
+    actorRole: auth.platformRole,
+    action: 'cms.navigation.updated',
+    entityType: 'platform_setting',
+    entityId: 'cms_navigations',
+    newValues: { count: normalizedNavigations.length },
+  });
+
+  return {
+    navigations: normalizedNavigations,
+    is_default: false,
+    updated_at: now,
+  };
 }

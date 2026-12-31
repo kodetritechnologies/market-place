@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { adminService } from '@/services/admin/admin.service';
@@ -59,7 +59,7 @@ export default function AdminModerationPage() {
           {disputes.map((d) => (
             <div key={d._id} className="bg-surface border border-border rounded-xl p-4 flex justify-between items-center text-xs">
               <div>
-                <p className="font-semibold">{d.category} â€” {d.reason}</p>
+                <p className="font-semibold">{d.category} — {d.reason}</p>
                 {d.resolution && <p className="text-muted">Resolution: {d.resolution}</p>}
               </div>
               <div className="flex items-center gap-2">
@@ -89,8 +89,8 @@ export default function AdminModerationPage() {
           {tickets.map((t) => (
             <div key={t._id} className="bg-surface border border-border rounded-xl p-4 flex justify-between items-center text-xs">
               <div>
-                <p className="font-mono font-semibold text-accent">{t.ticket_number} Â· {t.subject}</p>
-                <p className="text-muted">{t.name} ({t.email}) â€” {t.description}</p>
+                <p className="font-mono font-semibold text-accent">{t.ticket_number} · {t.subject}</p>
+                <p className="text-muted">{t.name} ({t.email}) — {t.description}</p>
               </div>
               <div className="flex items-center gap-2">
                 <AdminStatusBadge status={t.status} />

@@ -4,7 +4,7 @@ import { QuickSupportForm } from '@/components/forms/QuickSupportForm';
 
 export default function ContactPage() {
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
       <div className="lg:col-span-5 space-y-8">
         <div className="space-y-2.5">
           <span className="eyebrow">Support &amp; Trust Desk</span>

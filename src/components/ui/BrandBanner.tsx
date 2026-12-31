@@ -19,6 +19,7 @@ export function BrandBanner({
   imageSrc,
   imageAlt,
   variant = 'editorial',
+  fullWidth = false,
 }: {
   eyebrow: string;
   title: React.ReactNode;
@@ -28,6 +29,7 @@ export function BrandBanner({
   imageSrc?: string;
   imageAlt?: string;
   variant?: 'editorial' | 'obsidian' | 'plaster';
+  fullWidth?: boolean;
 }) {
   if (variant === 'plaster') {
     return (
@@ -53,7 +55,13 @@ export function BrandBanner({
   }
 
   return (
-    <section className="relative rounded-[2rem] bg-brand-dark text-[#FFFDF8] overflow-hidden border border-gold/25 min-h-[260px] flex items-center animate-fade-up">
+    <section
+      className={`relative bg-brand-dark text-[#FFFDF8] overflow-hidden flex items-center animate-fade-up ${
+        fullWidth
+          ? 'w-full min-h-[240px] sm:min-h-[270px] border-b border-gold/25'
+          : 'rounded-[2rem] border border-gold/25 min-h-[260px]'
+      }`}
+    >
       {imageSrc && (
         <>
           <img
@@ -68,7 +76,13 @@ export function BrandBanner({
       {!imageSrc && (
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_85%_20%,rgba(217,119,6,0.28),transparent_50%)]" />
       )}
-      <div className="relative z-10 w-full px-7 py-10 sm:px-12 sm:py-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div
+        className={`relative z-10 w-full flex flex-col lg:flex-row lg:items-end justify-between gap-6 ${
+          fullWidth
+            ? 'max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12'
+            : 'px-7 py-10 sm:px-12 sm:py-14'
+        }`}
+      >
         <div className="max-w-2xl space-y-3">
           <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-marigold-light">
             <span className="w-5 h-px bg-marigold-light" aria-hidden="true" />

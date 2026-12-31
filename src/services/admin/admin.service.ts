@@ -58,6 +58,10 @@ export const adminService = {
     adminApiRequest(`/admin/support-tickets/${id}`, { method: 'PATCH', body: { status, resolution_notes } }),
   listCms: () => adminApiRequest<any[]>('/admin/cms'),
   upsertCms: (body: any) => adminApiRequest('/admin/cms', { method: 'POST', body }),
+  getNavigation: () =>
+    adminApiRequest<{ navigations: import('@/constants/headerNav').NavigationGroup[] | null; is_default: boolean; updated_at: string | null }>('/admin/navigation'),
+  saveNavigation: (navigations: import('@/constants/headerNav').NavigationGroup[]) =>
+    adminApiRequest<{ navigations: import('@/constants/headerNav').NavigationGroup[]; is_default: boolean; updated_at: string }>('/admin/navigation', { method: 'PUT', body: { navigations } }),
   broadcastNotification: (body: { title: string; message: string; target_role: 'all' | 'customer' | 'vendor' }) =>
     adminApiRequest<{ delivered_count: number }>('/admin/notifications/broadcast', { method: 'POST', body }),
   listAuditLogs: () => adminApiRequest<{ items: any[] }>('/admin/audit-logs?limit=100'),

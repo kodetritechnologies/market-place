@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { adminService } from '@/services/admin/admin.service';
@@ -91,7 +91,7 @@ export default function AdminCmsPage() {
               <span className="font-bold text-sm">{c.title}</span>
               <AdminStatusBadge status={c.status} />
             </div>
-            <p className="text-muted">/{c.slug} Â· {c.category}</p>
+            <p className="text-muted">/{c.slug} · {c.category}</p>
             <p>{c.summary}</p>
           </div>
         ))}
